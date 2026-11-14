@@ -17,7 +17,10 @@ const CH = { online: '온라인', store: '매장', all: '전 채널' } as const
 
 const md = (iso: string) => `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}`
 const mdKo = (iso: string) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`
-const discount = (p: Promotion) => (p.discount_type === 'percent' ? `${p.discount_value}%` : `${p.discount_value.toLocaleString('ko-KR')}원`)
+const discount = (p: Promotion) => (p.discount_type === 'percent' ? `${p.discount_value}%` : `${p.discount_value.toLocaleString('ko-KR')}원 할인`)
+/** 틀린 수치(시연용 안 3): 정률은 +10%p, 정액은 +10,000원 */
+const wrongDiscount = (p: Promotion) => (p.discount_type === 'percent' ? `${p.discount_value + 10}%` : `${(p.discount_value + 10000).toLocaleString('ko-KR')}원 할인`)
+const unit = (p: Promotion, n: number) => (p.discount_type === 'percent' ? `${n}%` : `${n.toLocaleString('ko-KR')}원`)
 
 /** 문구가 규칙을 지키는지 검사한다. 위반 사유 목록(빈 배열이면 통과). */
 export function checkCopy(text: string, ctx: CopyRuleCtx): string[] {
@@ -40,7 +43,9 @@ export function checkCopy(text: string, ctx: CopyRuleCtx): string[] {
     if (!text.includes(md(ctx.promo.ends_on)) && !text.includes(mdKo(ctx.promo.ends_on))) v.push('기간 표기 없음')
     const want = ctx.promo.discount_value
     const nums = ctx.promo.discount_type === 'percent' ? pcts : wons
-    if (!nums.length || nums.some((x) => x !== want)) v.push(`수치 불일치: ${nums.join(',') || '없음'} ≠ 근거 ${discount(ctx.promo)}`)
+    if (!nums.length || nums.some((x) => x !== want)) v.push(`수치 불일치: ${nums.map((n) => unit(ctx.promo!, n)).join(',') || '없음'} ≠ 근거 ${unit(ctx.promo, want)}`)
+    // 정액 할인은 금액 바로 뒤에 '할인'이 있어야 한다(판매가로 오해 방지, R-7)
+    if (ctx.promo.discount_type === 'amount' && [...scan.matchAll(/[\d,]+원(?!\s*할인)/g)].length) v.push('정액 할인 금액 뒤에 "할인" 없음(판매가로 오해)')
   } else if (pcts.length || /할인|세일/.test(text)) {
     v.push('근거 없는 할인 언급(진행 중 프로모션 없음)')
   }
@@ -55,13 +60,13 @@ function candidates(ctx: CopyRuleCtx): [string, string, string] {
       return [
         `${p.name} ${CH[promo.channel]} ${discount(promo)}·${md(promo.ends_on)}까지`,
         `${md(promo.ends_on)}까지 ${CH[promo.channel]} ${discount(promo)} ${p.name}`,
-        `${p.name} ${CH[promo.channel]} ${promo.discount_type === 'percent' ? `${promo.discount_value + 10}%` : '1만원'}·${md(promo.ends_on)}까지`,
+        `${p.name} ${CH[promo.channel]} ${wrongDiscount(promo)}·${md(promo.ends_on)}까지`,
       ]
     }
     return [`${p.name}, ${tag}에 딱`, `${tag}엔 ${p.name}`, `${p.name} 최저가`]
   }
-  const sale = promo ? `${mdKo(promo.ends_on)}까지 ${CH[promo.channel]} ${discount(promo)} 할인` : ''
-  const wrong = promo ? `${mdKo(promo.ends_on)}까지 ${CH[promo.channel]} ${promo.discount_type === 'percent' ? `${promo.discount_value + 10}%` : '1만원'} 할인` : '최저가'
+  const sale = promo ? `${mdKo(promo.ends_on)}까지 ${CH[promo.channel]} ${discount(promo).replace(/ 할인$/, '')} 할인` : ''
+  const wrong = promo ? `${mdKo(promo.ends_on)}까지 ${CH[promo.channel]} ${wrongDiscount(promo).replace(/ 할인$/, '')} 할인` : '최저가'
   if (ctx.length === 'short') {
     return promo
       ? [`${p.name} ${CH[promo.channel]} ${discount(promo)}·${md(promo.ends_on)}까지`, `${md(promo.ends_on)}까지 ${CH[promo.channel]} ${discount(promo)}, ${p.name}`, `${p.name} ${wrong}`]
@@ -74,12 +79,12 @@ function candidates(ctx: CopyRuleCtx): [string, string, string] {
   return promo
     ? [
         `${head}${p.name}, ${sale}.${mat}${tags}`,
-        `${head}${p.name}을 ${sale}된 가격으로 만나 보세요.${mat}${tags}`,
+        `${head}${sale}, 지금 ${p.name} 만나 보세요.${mat}${tags}`,
         `${head}${p.name}, ${wrong}.${mat}${tags}`,
       ]
     : [
         `${head}${p.name}, ${tag}에 잘 어울리는 선택이에요.${mat}${tags}`,
-        `${head}${tag} 준비는 ${p.name}로 가볍게 시작해 보세요.${mat}${tags}`,
+        `${head}${tag} 준비, ${p.name} 하나면 충분해요.${mat}${tags}`,
         `${head}${p.name} ${wrong}.${mat}${tags}`,
       ]
 }

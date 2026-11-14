@@ -1,0 +1,97 @@
+# W1-P3-03 재검수 2 — RUN_TS 2611141650
+
+$ npm --prefix app/services/web run build
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.40 kB[22m[1m[22m[2m │ gzip:  0.31 kB[22m
+[2mdist/[22m[35massets/index-ucYwlmEH.css  [39m[1m[2m  6.49 kB[22m[1m[22m[2m │ gzip:  1.78 kB[22m
+[2mdist/[22m[36massets/index-CmaGiXDx.js   [39m[1m[2m134.31 kB[22m[1m[22m[2m │ gzip: 52.55 kB[22m
+[32m✓ built in 981ms[39m
+exit 0
+
+$ npm --prefix app/services/web test
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m195 passed[39m[22m[90m (195)[39m
+
+$ npm --prefix app/services/web run capture
+> retail-chatbot-web@0.1.0 capture
+> playwright test -c playwright.config.ts
+Running 5 tests using 1 worker
+  ✓  1 capture.spec.ts:50:3 › SCR-01 캡처 (5.5s)
+  ✓  2 capture.spec.ts:50:3 › SCR-02 캡처 (885ms)
+  ✓  3 capture.spec.ts:50:3 › SCR-03 캡처 (4.1s)
+  ✓  4 capture.spec.ts:50:3 › SCR-04 캡처 (1.0s)
+  ✓  5 capture.spec.ts:74:1 › SCR-01 오류 → 다시 시도 경로 (2.4s)
+  5 passed (19.2s)
+
+$ CAPTURE_TAMPER=chat-send-offscreen npx playwright test -g "SCR-01 캡처"
+    Error: SCR-01 chat-send 가 뷰포트 안에 완전히 있어야 함
+    [31mTimed out 5000ms waiting for [39m[2mexpect([22m[31mlocator[39m[2m).[22mtoBeInViewport[2m()[22m
+      61 |       await expect(loc, `${s.id} ${key} 가 보여야 함`).toBeVisible()
+    > 62 |       await expect(loc, `${s.id} ${key} 가 뷰포트 안에 완전히 있어야 함`).toBeInViewport({ ratio: 1 })
+      64 |       expect(b.x >= 0 && b.y >= 0 && b.x + b.width <= VW && b.y + b.height <= VH, `${s.id} ${key} bbox ${JSON.stringify(b)} 가 ${VW}×${VH} 안`).toBe(true)
+
+$ CAPTURE_TAMPER=agent-chip-hidden npx playwright test -g "SCR-01 캡처"
+    Error: SCR-01 agent-chip 가 보여야 함
+    [31mTimed out 5000ms waiting for [39m[2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m
+    > 61 |       await expect(loc, `${s.id} ${key} 가 보여야 함`).toBeVisible()
+      62 |       await expect(loc, `${s.id} ${key} 가 뷰포트 안에 완전히 있어야 함`).toBeInViewport({ ratio: 1 })
+      64 |       expect(b.x >= 0 && b.y >= 0 && b.x + b.width <= VW && b.y + b.height <= VH, `${s.id} ${key} bbox ${JSON.stringify(b)} 가 ${VW}×${VH} 안`).toBe(true)
+
+$ uv run --with python-pptx==1.0.2 app/tools/gen_screen_spec_pptx.py
+생성: P3_설계\W1-P3-03_화면설계서.pptx (슬라이드 6)
+
+$ uv run --with python-pptx==1.0.2 app/tools/gen_screen_spec_pptx.py --verify
+# verify — W1-P3-03_화면설계서.pptx
+
+| 검사 | 결과 | 값 |
+|---|---|---|
+| 슬라이드 수 = 2 + 화면 수 | PASS | 6 (기대 6) |
+| 표지(제목·문서 ID·버전·작성일·변경 이력) | PASS | OK |
+| 화면 목록(화면 ID 행 = 명세) | PASS | ['SCR-01', 'SCR-02', 'SCR-03', 'SCR-04'] |
+| SCR-01 슬라이드 | PASS | 이미지 해시 일치 · 표 9행 · 배지 9(이미지 밖·겹침 없음) · 테두리·지시선 일치 · 지시선 겹침 0 · 이벤트/API/FR 일치 |
+| SCR-02 슬라이드 | PASS | 이미지 해시 일치 · 표 6행 · 배지 6(이미지 밖·겹침 없음) · 테두리·지시선 일치 · 지시선 겹침 0 · 이벤트/API/FR 일치 |
+| SCR-03 슬라이드 | PASS | 이미지 해시 일치 · 표 9행 · 배지 9(이미지 밖·겹침 없음) · 테두리·지시선 일치 · 지시선 겹침 0 · 이벤트/API/FR 일치 |
+| SCR-04 슬라이드 | PASS | 이미지 해시 일치 · 표 5행 · 배지 5(이미지 밖·겹침 없음) · 테두리·지시선 일치 · 지시선 겹침 0 · 이벤트/API/FR 일치 |
+
+| 슬라이드 | 화면 | 이미지 | 표 행 | 번호 배지 |
+|---|---|---|---|---|
+| 1 | 표지 | - | - | - |
+| 2 | 화면 목록 | - | - | - |
+| 3 | SCR-01 | 1 | 9 | 9 |
+| 4 | SCR-02 | 1 | 6 | 6 |
+| 5 | SCR-03 | 1 | 9 | 9 |
+| 6 | SCR-04 | 1 | 5 | 5 |
+
+| 화면 | 지시선 겹침(서로 다른 지시선, > 0.01in) |
+|---|---|
+| SCR-01 | 0 |
+| SCR-02 | 0 |
+| SCR-03 | 0 |
+| SCR-04 | 0 |
+
+종합: PASS
+
+$ uv run --with python-pptx==1.0.2 app/tools/test_gen_screen_spec.py
+| 사례 | 기대 | 결과 |
+|---|---|---|
+| 원본 | PASS | PASS |
+| Q1 배지 전부 (0,0) | FAIL | FAIL |
+| Q2 배지 번호 전부 1 | FAIL | FAIL |
+| Q3 SCR-01에 SCR-02 이미지 | FAIL | FAIL |
+| Q4 이벤트/API/FR 내용 비움 | FAIL | FAIL |
+| Q5 배지 슬라이드 밖 | FAIL | FAIL |
+| N1 배지를 캡처 위로(가림) | FAIL | FAIL |
+| N2 테두리 위치 어긋남 | FAIL | FAIL |
+| N3 표 삭제 | FAIL | FAIL |
+| N4 배지 1개 삭제 | FAIL | FAIL |
+| N5 화면 슬라이드 삭제 | FAIL | FAIL |
+| N6 표지 버전·작성일 삭제 | FAIL | FAIL |
+| N7 지시선 세로 구간을 공용 차선으로(겹침) | FAIL | FAIL |
+| U1 세로 공용 차선 포갬 | 1 | 1건 |
+| U2 가로 포갬(같은 높이) | 1 | 1건 |
+| U3 엇갈림(교차)은 겹침 아님 | 0 | 0건 |
+| U4 끝점만 맞닿음 | 0 | 0건 |
+| U5 차선 간격 0.03in 평행 | 0 | 0건 |
+
+종합: PASS

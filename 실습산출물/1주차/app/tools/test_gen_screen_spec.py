@@ -98,23 +98,54 @@ def t_cover_no_version(p):
             sh.text_frame.paragraphs[0].runs[0].text = "문서"
 
 
+def t_shared_lane(p):            # qc 재검수: 예전 배치처럼 세로 구간을 한 x(공용 차선)로 모으면 겹침으로 FAIL
+    for sl in (p.slides[3], p.slides[4]):
+        sh = {x.name: x for x in sl.shapes}
+        v = [x for n, x in sh.items() if n.startswith("leader-") and n.endswith("-2")]
+        side_x = {}
+        for x in v:
+            key = x.begin_x < g.IMG_LEFT                     # 왼쪽/오른쪽 묶음
+            side_x.setdefault(key, x.begin_x)
+            x.begin_x = x.end_x = side_x[key]
+
+
 CASES = [
     ("Q1 배지 전부 (0,0)", t_markers_origin), ("Q2 배지 번호 전부 1", t_marker_text), ("Q3 SCR-01에 SCR-02 이미지", t_wrong_image),
     ("Q4 이벤트/API/FR 내용 비움", t_empty_info), ("Q5 배지 슬라이드 밖", t_markers_offslide),
     ("N1 배지를 캡처 위로(가림)", t_marker_on_image), ("N2 테두리 위치 어긋남", t_outline_shift),
     ("N3 표 삭제", t_drop_table), ("N4 배지 1개 삭제", t_drop_marker), ("N5 화면 슬라이드 삭제", t_drop_slide),
     ("N6 표지 버전·작성일 삭제", t_cover_no_version),
+    ("N7 지시선 세로 구간을 공용 차선으로(겹침)", t_shared_lane),
 ]
+NEED = {"N7 지시선 세로 구간을 공용 차선으로(겹침)": "지시선끼리 겹침"}   # FAIL 사유까지 확인할 사례
 
 
-def verdict(path: Path) -> str:
+def verdict(path: Path, need: str | None = None) -> str:
     buf = io.StringIO()
     with redirect_stdout(buf):
         try:
             g.verify(path)
         except Exception as e:  # noqa: BLE001  — 검증기가 죽으면 그것도 결함으로 본다
             return f"예외 {e}"
-    return "PASS" if "종합: PASS" in buf.getvalue() else "FAIL"
+    out = buf.getvalue()
+    if "종합: PASS" in out:
+        return "PASS"
+    return "FAIL" if need is None or need in out else f"FAIL(사유 '{need}' 없음)"
+
+
+def unit_overlap() -> list[tuple[str, bool, str]]:
+    """leader_overlaps 단위 시험: 같은 x 세로 구간 포갬·같은 y 가로 포갬은 잡고, 엇갈림·끝점 맞닿음은 잡지 않는다."""
+    I = 914400
+    rows = []
+    def case(name, leaders, want):
+        got = len(g.leader_overlaps(leaders))
+        rows.append((name, got == want, f"{got}건(기대 {want})"))
+    case("U1 세로 공용 차선 포갬", {1: [((0, 0), (I, 0)), ((I, 0), (I, 2 * I))], 2: [((0, I), (I, I)), ((I, I), (I, 3 * I))]}, 1)
+    case("U2 가로 포갬(같은 높이)", {1: [((0, I), (3 * I, I))], 2: [((2 * I, I), (5 * I, I))]}, 1)
+    case("U3 엇갈림(교차)은 겹침 아님", {1: [((0, I), (3 * I, I))], 2: [((I, 0), (I, 3 * I))]}, 0)
+    case("U4 끝점만 맞닿음", {1: [((0, I), (I, I))], 2: [((I, I), (2 * I, I))]}, 0)
+    case("U5 차선 간격 0.03in 평행", {1: [((I, 0), (I, 2 * I))], 2: [((I + int(0.03 * I), 0), (I + int(0.03 * I), 2 * I))]}, 0)
+    return rows
 
 
 def main() -> int:
@@ -130,9 +161,12 @@ def main() -> int:
             prs = Presentation(str(tmp))
             fn(prs)
             prs.save(str(tmp))
-            v = verdict(tmp)
+            v = verdict(tmp, NEED.get(name))
             print(f"| {name} | FAIL | {v} |")
             ok &= v == "FAIL"
+    for name, good, val in unit_overlap():
+        print(f"| {name} | {val.split('(기대 ')[1].rstrip(')')} | {val.split('(')[0]} |")
+        ok &= good
     print(f"\n종합: {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 

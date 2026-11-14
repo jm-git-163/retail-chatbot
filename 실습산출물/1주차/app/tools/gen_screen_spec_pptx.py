@@ -37,6 +37,9 @@ GUTTER_R = (IMG_LEFT + IMG_W + Inches(0.1), IMG_LEFT + IMG_W + Inches(0.5))
 BADGE = Inches(0.26)
 GAP = Inches(0.06)
 TOL = Inches(0.02)
+LANE = Inches(0.03)        # 지시선 세로 구간 사이 간격(배지마다 자기 차선)
+STAGGER = Inches(0.035)    # 가로 진입 높이가 겹칠 때 아래로 미는 간격
+MIN_OVERLAP = Inches(0.01) # 다른 지시선끼리 같은 직선 위에서 이만큼 넘게 겹치면 FAIL
 
 
 def load_spec() -> dict:
@@ -61,6 +64,8 @@ def layout(sc: dict, boxes: dict, vw: int, vh: int) -> list[dict]:
     지시선: 배지 → 여백 안 세로 이동 → 대상 요소 '윗 테두리' 높이로 가로 진입.
     가로 구간이 다른 요소를 지나더라도 값 텍스트(세로 가운데)가 아니라 테두리 높이를 지나게 한다.
     좌·우는 가로 구간이 가로지르는 다른 요소 수가 적은 쪽(같으면 가까운 쪽)을 고른다.
+    겹침 방지: 세로 구간은 배지마다 다른 x(차선), 가로 진입 높이가 다른 지시선과 STAGGER 안이면
+    대상 테두리 안에서 아래로 민다 → 서로 다른 지시선이 같은 직선 위에 포개지지 않는다(verify 가 검사).
     """
     scale = IMG_W / vw
     img_h = int(vh * scale)
@@ -86,7 +91,15 @@ def layout(sc: dict, boxes: dict, vw: int, vh: int) -> list[dict]:
         cl, cr = crossings(c["no"], "L"), crossings(c["no"], "R")
         near_left = (rx - IMG_LEFT) <= (img_r - (rx + rw))
         side = "L" if (cl, not near_left) < (cr, near_left) else "R"
-        items.append({"no": c["no"], "rect": rects[c["no"]], "side": side, "ty": ry + Emu(9000), "y": ry + Emu(9000) - BADGE // 2})
+        items.append({"no": c["no"], "rect": rects[c["no"]], "side": side, "ty": ry + Emu(9000)})
+    placed: list[dict] = []
+    for it in sorted(items, key=lambda i: (i["ty"], i["no"])):  # 진입 높이 엇갈리기(테두리 안에서만)
+        rx, ry, rw, rh = it["rect"]
+        while any(abs(it["ty"] - q["ty"]) < STAGGER for q in placed) and it["ty"] + STAGGER <= ry + rh - Emu(9000):
+            it["ty"] += STAGGER
+        placed.append(it)
+    for it in items:
+        it["y"] = it["ty"] - BADGE // 2
     for side in ("L", "R"):                                # 같은 쪽 배지: 높이순(같으면 번호순)으로 겹치지 않게 배치
         col = sorted((i for i in items if i["side"] == side), key=lambda i: (round(i["y"] / BADGE), i["no"]))
         lo, hi = IMG_TOP, IMG_TOP + img_h - BADGE
@@ -95,20 +108,67 @@ def layout(sc: dict, boxes: dict, vw: int, vh: int) -> list[dict]:
         for k in range(len(col) - 1, -1, -1):
             it = col[k]
             it["y"] = min(it["y"], hi if k == len(col) - 1 else col[k + 1]["y"] - BADGE - GAP)
-    for it in items:
-        g = GUTTER_L if it["side"] == "L" else GUTTER_R
-        it["badge"] = (g[0] + (g[1] - g[0] - BADGE) // 2, it["y"], BADGE, BADGE)
-        bx, by, bw, bh = it["badge"]
-        rx, ry, rw, rh = it["rect"]
-        cy = by + bh // 2
-        if it["side"] == "L":
-            gx = IMG_LEFT - Inches(0.04)
-            pts = [(bx + bw, cy), (gx, cy), (gx, it["ty"]), (rx, it["ty"])]
-        else:
-            gx = img_r + Inches(0.04)
-            pts = [(bx, cy), (gx, cy), (gx, it["ty"]), (rx + rw, it["ty"])]
-        it["leader"] = list(zip(pts[:-1], pts[1:]))         # 3구간
+    for side in ("L", "R"):
+        col = [i for i in items if i["side"] == side]
+        g = GUTTER_L if side == "L" else GUTTER_R
+        bx0 = g[0] + (g[1] - g[0] - BADGE) // 2
+        # 차선 폭: 배지 가장자리와 캡처 가장자리 사이(양끝 0.02in 여유)를 배지 수로 나눈다(최대 LANE)
+        room = (IMG_LEFT - (bx0 + BADGE)) if side == "L" else (bx0 - img_r)
+        step = min(LANE, (room - Inches(0.04)) // max(len(col) - 1, 1))
+
+        def route(order: list[dict]) -> dict[int, list]:
+            out = {}
+            for k, it in enumerate(order):                    # k = 0 이 캡처에 가장 가까운 차선
+                rx, ry, rw, rh = it["rect"]
+                cy = it["y"] + BADGE // 2
+                if side == "L":
+                    gx = IMG_LEFT - Inches(0.02) - k * step
+                    pts = [(bx0 + BADGE, cy), (gx, cy), (gx, it["ty"]), (rx, it["ty"])]
+                else:
+                    gx = img_r + Inches(0.02) + k * step
+                    pts = [(bx0, cy), (gx, cy), (gx, it["ty"]), (rx + rw, it["ty"])]
+                out[it["no"]] = list(zip(pts[:-1], pts[1:]))  # 3구간
+            return out
+
+        # 차선 순서 후보 중 겹침 0 → 교차 최소인 것을 고른다(결정적: 후보 순서·번호로 동률 해소)
+        rise = lambda i: i["ty"] - (i["y"] + BADGE // 2)     # noqa: E731
+        orders = [sorted(col, key=f) for f in (
+            lambda i: (i["y"], i["no"]), lambda i: (-i["y"], i["no"]),
+            lambda i: (abs(rise(i)), i["no"]), lambda i: (-abs(rise(i)), i["no"]),
+            lambda i: (i["ty"], i["no"]), lambda i: (-i["ty"], i["no"]))]
+        best = min((route(o) for o in orders), key=lambda r: (len(leader_overlaps(r)), leader_crossings(r)))
+        for it in col:
+            it["badge"] = (bx0, it["y"], BADGE, BADGE)
+            it["leader"] = best[it["no"]]
     return items
+
+
+def leader_crossings(leaders: dict[int, list]) -> int:
+    """서로 다른 지시선의 가로·세로 구간이 끝점이 아닌 곳에서 엇갈리는 횟수(보기 좋은 차선 선택용)."""
+    hs = [(no, min(a[0], b[0]), max(a[0], b[0]), a[1]) for no, ss in leaders.items() for a, b in ss if a[1] == b[1] and a[0] != b[0]]
+    vs = [(no, min(a[1], b[1]), max(a[1], b[1]), a[0]) for no, ss in leaders.items() for a, b in ss if a[0] == b[0] and a[1] != b[1]]
+    return sum(1 for n1, x0, x1, y in hs for n2, y0, y1, x in vs if n1 != n2 and x0 < x < x1 and y0 < y < y1)
+
+
+def leader_overlaps(leaders: dict[int, list]) -> list[str]:
+    """서로 다른 지시선의 구간이 같은 가로/세로 직선 위에서 MIN_OVERLAP 넘게 포개진 곳 목록."""
+    segs = [(no, a, b) for no, ss in leaders.items() for a, b in ss]
+    out = []
+    for i in range(len(segs)):
+        for j in range(i + 1, len(segs)):
+            n1, (ax, ay), (bx, by) = segs[i]
+            n2, (cx, cy), (dx, dy) = segs[j]
+            if n1 == n2:
+                continue
+            if abs(ay - by) <= TOL and abs(cy - dy) <= TOL and abs(ay - cy) <= TOL:      # 둘 다 같은 높이의 가로
+                ov = min(max(ax, bx), max(cx, dx)) - max(min(ax, bx), min(cx, dx))
+            elif abs(ax - bx) <= TOL and abs(cx - dx) <= TOL and abs(ax - cx) <= TOL:    # 둘 다 같은 x의 세로
+                ov = min(max(ay, by), max(cy, dy)) - max(min(ay, by), min(cy, dy))
+            else:
+                continue
+            if ov > MIN_OVERLAP:
+                out.append(f"{n1}↔{n2} {ov / 914400:.2f}in")
+    return sorted(set(out))
 
 
 def text(slide, x, y, w, h, s, size=12, bold=False, color=None, align=None, name=None):
@@ -241,6 +301,7 @@ def verify(out: Path = OUT) -> int:
         checks.append(("화면 목록(화면 ID 행 = 명세)", ids == [x["id"] for x in spec["screens"]], str(ids)))
     vw, vh = spec["viewport"]
     rows_out = []
+    overlaps_out: list[tuple[str, int]] = []
     for i, sc in enumerate(spec["screens"]):
         name = f"{sc['id']} 슬라이드"
         if 2 + i >= len(prs.slides):
@@ -297,6 +358,7 @@ def verify(out: Path = OUT) -> int:
             for b in range(a + 1, len(badge_rects)):
                 if overlap(badge_rects[a], badge_rects[b]):
                     bad.append("배지끼리 겹침")
+        actual: dict[int, list] = {}
         for no, e in expect.items():
             o = sh.get(f"outline-{no}")
             if o is None or any(abs(v - w) > TOL for v, w in zip((o.left, o.top, o.width, o.height), e["rect"])):
@@ -304,6 +366,8 @@ def verify(out: Path = OUT) -> int:
             elif o.fill.type is not None and o.fill.type != 5:   # 5 = MSO_FILL.BACKGROUND(채우기 없음)
                 bad.append(f"테두리 {no} 채우기 있음")
             segs = [sh.get(f"leader-{no}-{k}") for k in (1, 2, 3)]
+            if all(x is not None for x in segs):
+                actual[no] = [((x.begin_x, x.begin_y), (x.end_x, x.end_y)) for x in segs]
             if any(x is None for x in segs):
                 bad.append(f"지시선 {no} 구간 누락")
             else:
@@ -316,6 +380,10 @@ def verify(out: Path = OUT) -> int:
                 rx, ry, rw, rh = e["rect"]
                 if not (ry <= ey <= ry + rh and (abs(ex - rx) <= TOL or abs(ex - (rx + rw)) <= TOL)):
                     bad.append(f"지시선 {no} 이 테두리에 닿지 않음")
+        ov = leader_overlaps(actual)                         # 실제 도형 좌표로 계산
+        if ov:
+            bad.append(f"지시선끼리 겹침 {len(ov)}건: {', '.join(ov[:5])}")
+        overlaps_out.append((sc["id"], len(ov)))
         for head, items, _ in info_blocks(sc):
             box = sh.get(f"info-{head}")
             want_txt = head + "\n" + "\n".join(f"· {x}" for x in items)
@@ -323,7 +391,7 @@ def verify(out: Path = OUT) -> int:
                 bad.append(f"{head} 칸 ≠ 명세")
         rows_out.append((sc["id"], len(markers), len(tables[0].rows) - 1 if tables else 0, len(pics)))
         checks.append((name, not bad, "; ".join(sorted(set(bad))) or
-                       f"이미지 해시 일치 · 표 {len(sc['components'])}행 · 배지 {len(markers)}(이미지 밖·겹침 없음) · 테두리·지시선 일치 · 이벤트/API/FR 일치"))
+                       f"이미지 해시 일치 · 표 {len(sc['components'])}행 · 배지 {len(markers)}(이미지 밖·겹침 없음) · 테두리·지시선 일치 · 지시선 겹침 0 · 이벤트/API/FR 일치"))
     ok = all(c[1] for c in checks)
     print(f"# verify — {out.name}\n\n| 검사 | 결과 | 값 |\n|---|---|---|")
     for nm, p, v in checks:
@@ -332,6 +400,9 @@ def verify(out: Path = OUT) -> int:
     print("| 1 | 표지 | - | - | - |\n| 2 | 화면 목록 | - | - | - |")
     for k, (sid, m, r, p) in enumerate(rows_out):
         print(f"| {3 + k} | {sid} | {p} | {r} | {m} |")
+    print("\n| 화면 | 지시선 겹침(서로 다른 지시선, > 0.01in) |\n|---|---|")
+    for sid, k in overlaps_out:
+        print(f"| {sid} | {k} |")
     print(f"\n종합: {'PASS' if ok else 'FAIL'}")
     return 0 if ok else 1
 
