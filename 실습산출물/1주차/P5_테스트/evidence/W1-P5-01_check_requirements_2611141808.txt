@@ -1,0 +1,43 @@
+$ python app/tools/check_requirements.py
+# check_requirements — W1-P2-01_요구사항정본.md
+FR=20 AC=45 NFR=10
+
+| 검사 | 기준 | 결과 | 값 |
+|---|---|---|---|
+| FR 건수 | 15~20 | PASS | 20 |
+| NFR 건수 | 8~10 | PASS | 10 |
+| FR 필수 열 공란 | 0 | PASS | 0 |
+| FR 우선순위 MoSCoW | 모두 유효 | PASS | OK |
+| FR별 AC ≥ 1 | 누락 0 | PASS | 0 |
+| FR별 AC ≤ 3 | 초과 0 | PASS | 0 |
+| AC의 FR 참조 유효 | 고아 0 | PASS | 0 |
+| AC ID 형식 AC-FR번호-n | 불일치 0 | PASS | 0 |
+| AC EARS 구조(정규식) 일치(선언=판정) | 불일치 0 | PASS | 0 |
+| 비EARS 문장 | 0 | PASS | 0 |
+| AC 모호어 | 0 | PASS | 0 |
+| 시나리오별 FR ≥ 1 | 미매핑 0 | PASS | 0 |
+| 추적표 = FR 표 시나리오 열 | 차이 0 | PASS | 0 |
+| NFR 목표값·측정 방법 | 누락 0 | PASS | 0 |
+
+| EARS 패턴 | 개수 |
+|---|---|
+| Ubiquitous | 10 |
+| Event-driven | 19 |
+| State-driven | 3 |
+| Unwanted | 13 |
+| Optional | 0 |
+| NON-EARS | 0 |
+
+| 시나리오 | FR 수 | FR |
+|---|---|---|
+| S1 | 11 | FR-01, FR-02, FR-03, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-20 |
+| S2 | 11 | FR-04, FR-05, FR-06, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-20 |
+| S3 | 9 | FR-07, FR-08, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18 |
+| S4 | 11 | FR-09, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19 |
+
+종합: PASS
+(exit=0)
+
+$ python app/tools/check_requirements.py --selftest
+selftest 18/18 PASS
+(exit=0)

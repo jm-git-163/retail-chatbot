@@ -1,0 +1,27 @@
+# check_architecture — 1주차
+
+| 검사 | 기준 | 결과 | 값 |
+|---|---|---|---|
+| A1 모든 FR → 서비스 ≥ 1 | 20건·미매핑 0 | PASS | 20건 |
+| A2 서비스 이름 유효 | 0 | PASS | 0 |
+| A3 정본 5.2 행렬 = 정본 FR 표 | 차이 0 | PASS | 0 |
+| A4 설계서 §8 = 정본 FR 표 | 차이 0 | PASS | 0 |
+| B1 시퀀스 3개(5.1 S1·5.2 S3·5.3 S4) | 3개 | PASS | 3 |
+| B2 시퀀스 흐름(Gateway 2종 송수신·반환 경로·직통 금지·critic 선행) | 위반 0 | PASS | 0 |
+| C1 판별자 매핑 6종 | agent·token·reset·citation·done·error | PASS | OK |
+| C2 이벤트별 필수 필드·type enum | 위반 0 | PASS | 0 |
+| D1 설계서 §6.1 이벤트·필드·error 코드 = chat.yaml(양방향) | 차이 0 | PASS | 0 |
+| D2 인용 종류: §6.1 citation kind = Citation.kind ⊇ DocType ∪ {promotion, graph} | 차이 0 | PASS | 6종 |
+| E1 스트림 응답 = text/event-stream | chat·agent | PASS | OK |
+| F1 라우팅 표·SSE 타임아웃 해제 | 위반 0 | PASS | OK |
+| G1 ADR ≥ 4건·결정/근거/기각 대안(≥2)/결과 | 위반 0 | PASS | 4건 OK |
+| H1 뒤 단계 계약(W1-P3-02·03, W1-P4-02~05) | 누락 0 | PASS | OK |
+| I1 외부 경로 ⊂ 게이트웨이 접두사·내부 전용은 /api 아님 | 위반 0 | PASS | 0 |
+
+| 시퀀스 | 위반 | 메시지 수 |
+|---|---|---|
+| 5.1 S1 상품 추천 | 없음 | 35 |
+| 5.2 S3 정책 FAQ | 없음 | 40 |
+| 5.3 S4 홍보 문구 | 없음 | 39 |
+
+종합: PASS

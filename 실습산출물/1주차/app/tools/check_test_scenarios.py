@@ -1,18 +1,20 @@
 """테스트 시나리오(W1-P5-01) 정합성 검사.
 
-검사 항목(T1~T12)
+검사 항목(T1~T14)
   T1  시나리오 ID 형식 TS-{S1|S2|S3|S4|CM}-{2자리} (제목) + 본문에서 참조한 TS ID가 실제 시나리오
   T2  시나리오 ID 중복 0
-  T3  필수 항목: 층 ∈ {단위, 통합, E2E}, 목적·전제·실행 단계 비어 있지 않음, 단계 표 열 구성, 단계 번호 01부터 연속, 기대 결과 비어 있지 않음
+  T3  필수 항목: 층 ∈ {단위, 통합, E2E}, 목적·전제·실행 단계·단계별 조작·기대 결과가 자리표시자(빈칸·—·-·TBD)가 아님, 단계 표 열 구성, 단계 번호 01부터 연속
   T4  관련 AC ≥ 1 이고 모두 정본에 존재, 관련 NFR 이 정본에 존재(형식 오류 포함)
-  T5  Must AC 커버리지 100% (정본 FR 우선순위 기준)
-  T6  §4.1 커버리지 표 = §3 에서 도출한 AC→테스트ID, §4.2 미매핑 표 = 매핑 0인 AC
+  T5  Must AC 커버리지(ID 매핑) 100% (정본 FR 우선순위 기준). 조항 단위 부분 검증 수는 값으로 보고
+  T6  §4.1 커버리지 표 = §3 에서 도출한 AC→테스트ID·조항 검증 구분, §4.2 표: 미매핑 행 = 매핑 0인 AC, 부분 검증 행 = 매핑된 AC, 사유·담당 필수
   T7  E2E ≥ 4 이고 S1~S4 각 1개 이상
   T8  E2E 단계마다 캡처 이름 {테스트ID}_{단계 2자리}_{설명}.png, ID·단계 번호 일치, 캡처 이름 중복 0
-  T9  E2E 단계마다 data-testid ≥ 1, 모두 screen_spec.json 의 testid 또는 scope 값
+  T9  E2E 단계마다 로케이터 ≥ 1. 백틱 값은 screen_spec.json 의 testid·scope 이거나 역할 로케이터 role=<역할>[name="…"] (screen_spec 밖 testid 는 FAIL)
   T10 정본 §5.2 테스트ID 열 ↔ 시나리오 문서(그 FR의 AC를 관련 AC로 가진 시나리오) 양방향 일치
   T11 §5 NFR 표 = 정본 NFR 전체, 측정 시나리오 = 시나리오의 관련 NFR(양방향), 미매핑 행은 실행 단계·비고 필수
   T12 §0·§2·§4.1 생성 블록 = §3 에서 다시 만든 표
+  T13 층 ↔ 실행 단계: 단위 → W1-P4-01~05, 통합 → W1-P5-02·W1-P7-01, E2E → W1-P8-01
+  T14 정본 줄끝 = CRLF 전용(LF 단독 줄 0) — 정본의 기존 줄끝 유지
 
 사용 (산출물 루트 실습산출물/1주차 에서):
   python app/tools/check_test_scenarios.py [--doc 시나리오.md] [--req 정본.md] [--screens screen_spec.json] [--out 결과.txt]
@@ -40,6 +42,10 @@ E2E_HEAD = ["단계", "조작", "data-testid", "기대 결과", "캡처"]
 STEP_HEAD = ["단계", "조작", "기대 결과"]
 REQUIRED_FIELDS = ["층", "목적", "전제", "관련 AC", "관련 NFR", "실행 단계"]
 GEN_BLOCKS = ["SUMMARY", "INDEX", "COVERAGE"]
+PLACEHOLDER_RX = re.compile(r"^\s*(|—|–|-|TBD|tbd|N/A|미정)\s*$")
+ROLE_RX = re.compile(r'^role=[a-z]+(\[name="[^"]+"\])?$')
+STAGE_RX = {"단위": re.compile(r"^W1-P4-0[1-5]$"), "통합": re.compile(r"^W1-P(5-02|7-01)$"), "E2E": re.compile(r"^W1-P8-01$")}
+GAP_KINDS = ["미매핑", "부분 검증"]
 
 
 # ---------------------------------------------------------------- 공통 파싱
@@ -142,7 +148,8 @@ def parse_doc(text: str) -> dict:
     unm = {}
     for t in tables(between(text, r"^### 4\.2", r"^## 5\.")):
         if t[0] and t[0][0] == "AC ID":
-            unm = {r[0]: r for r in t[1:]}
+            head = t[0]
+            unm = {r[0]: dict(zip(head, r + [""] * (len(head) - len(r)))) for r in t[1:]}
     nfr_tab = {}
     for t in tables(between(text, r"^## 5\.", r"^## 6\.")):
         if t[0] and t[0][0] == "NFR":
@@ -201,10 +208,15 @@ def render(doc: dict, req: dict) -> dict[str, str]:
     lines.append("| 합계 | " + " | ".join(map(str, tot)) + f" | {sum(tot)} |")
     must = [a for a, v in req["ac"].items() if v["prio"] == "Must"]
     must_cov = [a for a in must if d["ac"][a]]
+    partial = [a for a, r in doc["unmapped"].items() if r.get("구분") == "부분 검증"]
+    must_full = [a for a in must_cov if a not in partial]
+    must_part = [a for a in must if a in partial]
     all_cov = [a for a in req["ac"] if d["ac"][a]]
     caps = sum(len(s["steps"]) for s in sc if s["fields"].get("층") == "E2E")
     pct = (100 * len(must_cov) // len(must)) if must else 0
-    lines += ["", f"- Must AC 커버리지: **{len(must_cov)}/{len(must)} ({pct}%)** · 전체 AC {len(all_cov)}/{len(req['ac'])}"
+    lines += ["", f"- Must AC: **ID 매핑 {len(must_cov)}/{len(must)} ({pct}%)** · 조항 단위 완전 {len(must_full)}/{len(must)}"
+              + (f"(부분 검증 {', '.join(must_part)} — §4.2)" if must_part else "")
+              + f" · 전체 AC ID 매핑 {len(all_cov)}/{len(req['ac'])}"
               f" · NFR 측정 시나리오 연결 {sum(1 for n in req['nfr'] if d['nfr'][n])}/{len(req['nfr'])}",
               f"- E2E 단계(= 캡처 파일) 합계: **{caps}** — W1-P8-01 판정 \"캡처 파일 수 = 시나리오 단계 수 합계\"의 기대값",
               "- 실행 상태: 전 시나리오 **미실행**(R-6 — 이 문서는 설계이며 PASS 는 실행 과제에서 판정)"]
@@ -213,17 +225,19 @@ def render(doc: dict, req: dict) -> dict[str, str]:
     for s in sc:
         idx.append(f"| {s['id']} | {s['title']} | {s['fields'].get('층', '')} | {', '.join(acs_of(s))} | "
                    f"{s['fields'].get('실행 단계', '')} |")
-    cov = ["| AC ID | FR | 우선순위 | 테스트ID | 건수 |", "|---|---|---|---|---|"]
+    cov = ["| AC ID | FR | 우선순위 | 테스트ID | 건수 | 조항 검증 |", "|---|---|---|---|---|---|"]
     for a, v in req["ac"].items():
         ids = d["ac"][a]
-        cov.append(f"| {a} | {v['fr']} | {v['prio']} | {', '.join(ids) if ids else '—'} | {len(ids)} |")
+        kind = "미매핑" if not ids else ("부분 검증" if a in partial else "완전")
+        cov.append(f"| {a} | {v['fr']} | {v['prio']} | {', '.join(ids) if ids else '—'} | {len(ids)} | {kind} |")
     return {"SUMMARY": summary, "INDEX": "\n".join(idx) + "\n", "COVERAGE": "\n".join(cov) + "\n"}
 
 
 # ---------------------------------------------------------------- 검사
 def run(doc_path: Path, req_path: Path, screens_path: Path) -> tuple[list[tuple[str, str, bool, str]], dict]:
     doc = parse_doc(doc_path.read_text(encoding="utf-8"))
-    req = parse_req(req_path.read_text(encoding="utf-8"))
+    req_raw = req_path.read_bytes()
+    req = parse_req(req_raw.decode("utf-8"))
     tids = screen_testids(json.loads(screens_path.read_text(encoding="utf-8")))
     sc = doc["scenarios"]
     ids = [s["id"] for s in sc]
@@ -246,7 +260,7 @@ def run(doc_path: Path, req_path: Path, screens_path: Path) -> tuple[list[tuple[
     for s in sc:
         f = s["fields"]
         miss = [k for k in REQUIRED_FIELDS if k not in f]
-        empty = [k for k in ("목적", "전제", "실행 단계") if k in f and not f[k].strip()]
+        empty = [k for k in ("목적", "전제", "실행 단계") if k in f and PLACEHOLDER_RX.match(f[k])]
         if miss or empty:
             bad.append(f"{s['id']}(항목 {','.join(miss + empty)})")
         if f.get("층") not in LAYERS:
@@ -261,7 +275,8 @@ def run(doc_path: Path, req_path: Path, screens_path: Path) -> tuple[list[tuple[
         nums = [st["단계"] for st in s["steps"]]
         if nums != [f"{i:02d}" for i in range(1, len(nums) + 1)]:
             bad.append(f"{s['id']}(단계 번호 {nums})")
-        bad += [f"{s['id']}#{st['단계']}(기대 결과 비어 있음)" for st in s["steps"] if not st["기대 결과"].strip()]
+        bad += [f"{s['id']}#{st['단계']}(기대 결과 자리표시자)" for st in s["steps"] if PLACEHOLDER_RX.match(st["기대 결과"])]
+        bad += [f"{s['id']}#{st['단계']}(조작 자리표시자)" for st in s["steps"] if PLACEHOLDER_RX.match(st["조작"])]
     add("T3", "필수 항목·층·단계 표", "위반 0", bad)
     # T4
     bad = []
@@ -276,8 +291,11 @@ def run(doc_path: Path, req_path: Path, screens_path: Path) -> tuple[list[tuple[
     # T5
     must = [a for a, v in req["ac"].items() if v["prio"] == "Must"]
     unc = [a for a in must if not d["ac"][a]]
-    C.append(("T5 Must AC 커버리지", "100%", not unc and bool(must),
-              f"{len(must) - len(unc)}/{len(must)}" + (f" 미매핑 {', '.join(unc)}" if unc else "")))
+    part_must = [a for a in must if doc["unmapped"].get(a, {}).get("구분") == "부분 검증"]
+    C.append(("T5 Must AC 커버리지(ID 매핑)", "100%", not unc and bool(must),
+              f"ID 매핑 {len(must) - len(unc)}/{len(must)}" + (f" 미매핑 {', '.join(unc)}" if unc else "")
+              + f" · 조항 단위 완전 {len(must) - len(unc) - len(part_must)}/{len(must)}"
+              + (f"(부분 {', '.join(part_must)})" if part_must else "")))
     # T6
     bad = []
     for a in req["ac"]:
@@ -285,10 +303,21 @@ def run(doc_path: Path, req_path: Path, screens_path: Path) -> tuple[list[tuple[
             bad.append(f"{a}(표 {doc['coverage'].get(a, '없음')} ≠ 도출 {d['ac'][a]})")
     bad += [f"{a}(정본에 없는 행)" for a in doc["coverage"] if a not in req["ac"]]
     zero = {a for a in req["ac"] if not d["ac"][a]}
-    bad += [f"{a}(미매핑인데 §4.2 에 없음)" for a in sorted(zero - set(doc["unmapped"]))]
-    bad += [f"{a}(매핑됐는데 §4.2 에 있음)" for a in sorted(set(doc["unmapped"]) - zero)]
-    bad += [f"{a}(§4.2 사유 비어 있음)" for a, r in doc["unmapped"].items() if len(r) < 3 or not r[2].strip()]
-    add("T6", "커버리지 표·미매핑 표 = 도출값", "차이 0", bad)
+    unm_rows = {a: r for a, r in doc["unmapped"].items() if r.get("구분") == "미매핑"}
+    bad += [f"{a}(미매핑인데 §4.2 에 미매핑 행 없음)" for a in sorted(zero - set(unm_rows))]
+    bad += [f"{a}(매핑됐는데 §4.2 에 미매핑 행)" for a in sorted(set(unm_rows) - zero)]
+    for a, r in doc["unmapped"].items():
+        if a not in req["ac"]:
+            bad.append(f"{a}(§4.2 정본에 없는 AC)")
+        if r.get("구분") not in GAP_KINDS:
+            bad.append(f"{a}(§4.2 구분 '{r.get('구분')}')")
+        if r.get("구분") == "부분 검증" and a in zero:
+            bad.append(f"{a}(부분 검증인데 매핑 0)")
+        if r.get("우선순위") != req["ac"].get(a, {}).get("prio"):
+            bad.append(f"{a}(§4.2 우선순위 '{r.get('우선순위')}')")
+        if PLACEHOLDER_RX.match(r.get("사유", "")) or PLACEHOLDER_RX.match(r.get("담당", "")):
+            bad.append(f"{a}(§4.2 사유·담당 비어 있음)")
+    add("T6", "커버리지 표·미매핑/부분 검증 표 = 도출값", "차이 0", bad)
     # T7
     e2e = [s for s in sc if s["fields"].get("층") == "E2E"]
     per = {g: sum(1 for s in e2e if group_of(s["id"]) == g) for g in ["S1", "S2", "S3", "S4"]}
@@ -310,7 +339,7 @@ def run(doc_path: Path, req_path: Path, screens_path: Path) -> tuple[list[tuple[
             seen[raw] = f"{s['id']}#{st['단계']}"
     add("T8", "E2E 캡처 이름 형식·일치·중복", "위반 0", bad)
     # T9
-    bad, used = [], set()
+    bad, used, roles = [], set(), set()
     for s in e2e:
         for st in s["steps"]:
             cell = st.get("data-testid", "")
@@ -321,10 +350,15 @@ def run(doc_path: Path, req_path: Path, screens_path: Path) -> tuple[list[tuple[
             if leftover:
                 bad.append(f"{s['id']}#{st['단계']}(백틱 밖 값 '{leftover}')")
             for t in found:
+                if t.startswith("role="):
+                    roles.add(t)
+                    if not ROLE_RX.match(t):
+                        bad.append(f"{s['id']}#{st['단계']}(역할 로케이터 형식 '{t}')")
+                    continue
                 used.add(t)
                 if t not in tids:
                     bad.append(f"{s['id']}#{st['단계']}:{t}")
-    add("T9", "E2E data-testid ⊂ screen_spec(testid·scope)", "위반 0", bad)
+    add("T9", "E2E data-testid ⊂ screen_spec(testid·scope) · 역할 로케이터 형식", "위반 0", bad)
     # T10
     bad = []
     if not req["trace_has_col"]:
@@ -363,6 +397,17 @@ def run(doc_path: Path, req_path: Path, screens_path: Path) -> tuple[list[tuple[
     exp = render(doc, req)
     bad = [name for name in GEN_BLOCKS if doc["gen"][name] != exp[name]]
     add("T12", "생성 블록(§0·§2·§4.1) = §3 재계산", "차이 0", bad)
+    # T13
+    bad = []
+    for s in sc:
+        layer, stage = s["fields"].get("층"), s["fields"].get("실행 단계", "").strip()
+        if layer in STAGE_RX and not STAGE_RX[layer].match(stage):
+            bad.append(f"{s['id']}({layer}·{stage})")
+    add("T13", "층 ↔ 실행 단계", "위반 0", bad)
+    # T14
+    n_crlf = req_raw.count(b"\r\n")
+    n_lf = req_raw.count(b"\n") - n_crlf
+    C.append(("T14 정본 줄끝 CRLF 유지", "LF 단독 0·CRLF > 0", n_lf == 0 and n_crlf > 0, f"CRLF {n_crlf} · LF 단독 {n_lf}"))
 
     stats = {
         "scenarios": len(sc),
@@ -371,7 +416,8 @@ def run(doc_path: Path, req_path: Path, screens_path: Path) -> tuple[list[tuple[
         "e2e_per_group": per, "e2e_steps": sum(len(s["steps"]) for s in e2e),
         "must": len(must), "must_covered": len(must) - len(unc),
         "ac": len(req["ac"]), "ac_covered": sum(1 for a in req["ac"] if d["ac"][a]),
-        "testids_used": sorted(used), "testids_spec": len(tids),
+        "testids_used": sorted(used), "testids_spec": len(tids), "role_locators": sorted(roles),
+        "must_partial": part_must,
     }
     return C, stats
 
@@ -380,8 +426,9 @@ def report(C, stats, doc_path: Path) -> str:
     out = [f"# check_test_scenarios — {doc_path.name}",
            f"시나리오={stats['scenarios']} 층={stats['by_layer']} 그룹={stats['by_group']}",
            f"E2E S별={stats['e2e_per_group']} E2E 단계(캡처)={stats['e2e_steps']}",
-           f"Must AC={stats['must_covered']}/{stats['must']} 전체 AC={stats['ac_covered']}/{stats['ac']}",
-           f"사용한 data-testid {len(stats['testids_used'])}종 / screen_spec testid·scope {stats['testids_spec']}종",
+           f"Must AC ID 매핑={stats['must_covered']}/{stats['must']} 조항 단위 완전={stats['must_covered'] - len(stats['must_partial'])}/{stats['must']}"
+           f" 부분={stats['must_partial']} 전체 AC ID 매핑={stats['ac_covered']}/{stats['ac']}",
+           f"사용한 data-testid {len(stats['testids_used'])}종 / screen_spec testid·scope {stats['testids_spec']}종 · 역할 로케이터 {stats['role_locators']}",
            "", "| 검사 | 기준 | 결과 | 값 |", "|---|---|---|---|"]
     for name, crit, ok, val in C:
         out.append(f"| {name} | {crit} | {'PASS' if ok else 'FAIL'} | {val} |")

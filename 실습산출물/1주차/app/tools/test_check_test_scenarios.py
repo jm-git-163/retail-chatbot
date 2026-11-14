@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_test_scenarios as cts  # noqa: E402
 
 DOC, REQ, SCR = "doc.md", "req.md", "screens.json"
+GAP_HEAD = "| AC ID | 우선순위 | 구분 | 사유 | 담당 |\n|---|---|---|---|---|\n"
 
 
 def _rw(root: Path, name: str, fn) -> None:
@@ -73,10 +74,9 @@ CASES = [
     ("N10 정본에 없는 AC", "T4", [in_block("TS-S1-03", "| 관련 AC | AC-FR01-1 |", "| 관련 AC | AC-FR01-1, AC-FR99-1 |")]),
     ("N11 정본에 없는 NFR", "T4", [in_block("TS-CM-25", "| 관련 NFR | NFR-01 |", "| 관련 NFR | NFR-11 |")]),
     ("N12 관련 AC 비움", "T4", [in_block("TS-CM-23", "| 관련 AC | AC-FR18-1, AC-FR18-2 |", "| 관련 AC | — |")]),
-    ("N13 Must AC(AC-FR10-2) 매핑 제거", "T5", [in_block("TS-S4-04", "| 관련 AC | AC-FR10-1, AC-FR10-2 |", "| 관련 AC | AC-FR10-1 |")]),
+    ("N13 Must AC(AC-FR07-3, 매핑 1건) 매핑 제거", "T5", [in_block("TS-S3-01", "| 관련 AC | AC-FR07-1, AC-FR07-2, AC-FR07-3, AC-FR13-2, AC-FR14-1 |", "| 관련 AC | AC-FR07-1, AC-FR07-2, AC-FR13-2, AC-FR14-1 |")]),
     ("N14 커버리지 표 행 변조", "T6", [sub(DOC, "| AC-FR18-2 | FR-18 | Should | TS-CM-11, TS-CM-23 | 2 |", "| AC-FR18-2 | FR-18 | Should | TS-CM-11 | 1 |")]),
-    ("N15 매핑된 AC 를 미매핑 표에 기재", "T6", [sub(DOC, "| AC ID | 우선순위 | 사유 | 담당 |\n|---|---|---|---|\n",
-                                               "| AC ID | 우선순위 | 사유 | 담당 |\n|---|---|---|---|\n| AC-FR01-1 | Must | 시험 | 시험 |\n")]),
+    ("N15 매핑된 AC 를 미매핑 표에 기재", "T6", [sub(DOC, GAP_HEAD, GAP_HEAD + "| AC-FR01-1 | Must | 미매핑 | 시험 | 시험 |\n")]),
     ("N16 S3 E2E 를 통합으로(S3 E2E 0)", "T7", [in_block("TS-S3-01", "| 층 | E2E |", "| 층 | 통합 |")]),
     ("N17 캡처 단계 번호 불일치", "T8", [sub(DOC, "`TS-S1-01_03_추천카드.png`", "`TS-S1-01_04_추천카드.png`")]),
     ("N18 캡처 시나리오 ID 불일치", "T8", [sub(DOC, "`TS-S2-01_02_할인안내.png`", "`TS-S2-02_02_할인안내.png`")]),
@@ -92,8 +92,25 @@ CASES = [
     ("N28 NFR 측정 시나리오 불일치", "T11", [sub(DOC, "| NFR-01 | TS-CM-25 | W1-P7-01 |", "| NFR-01 | TS-CM-24 | W1-P7-01 |")]),
     ("N29 미매핑 NFR 비고 비움", "T11", [sub(DOC, "| NFR-10 | — | W1-P6-01 | 빌드 파일·매니페스트 정규식 검사(`latest`·`^`·`~`·`>=`)라 빌드 과제 몫 |",
                                          "| NFR-10 | — | W1-P6-01 |  |")]),
-    ("N30 요약 표 수치 변조", "T12", [sub(DOC, "| E2E | 2 | 1 | 1 | 3 | 2 | 9 |", "| E2E | 2 | 1 | 1 | 3 | 2 | 10 |")]),
+    ("N30 요약 표 수치 변조", "T12", [sub(DOC, "| E2E | 2 | 1 | 1 | 3 | 3 | 10 |", "| E2E | 2 | 1 | 1 | 3 | 3 | 11 |")]),
     ("N31 목록 표 제목 변조", "T12", [sub(DOC, "| TS-S1-02 | 조건 불일치 → 없음 안내·완화 제안 |", "| TS-S1-02 | 조건 불일치 |")]),
+    # 개정 2 추가 규칙
+    ("N32 목적 TBD", "T3", [in_block("TS-S2-03", "| 목적 | `/search/graph` 가", "| 목적 | TBD |\n| 메모 | `/search/graph` 가")]),
+    ("N33 기대 결과 —", "T3", [in_block("TS-S4-06", "| 30자 통과, 31자 `held_units`(C-4) |", "| — |")]),
+    ("N34 E2E 조작 칸 비움", "T3", [in_block("TS-S3-01", "| 03 | `citation-list` 의 첫 칩에 마우스 올리기 |", "| 03 |  |")]),
+    ("N35 전제 -", "T3", [in_block("TS-CM-06", "| 전제 | 테스트용 LiteLLM 설정", "| 전제 | - |\n| 메모 | 테스트용 LiteLLM 설정")]),
+    ("N36 E2E 실행 단계 W1-P5-02", "T13", [in_block("TS-S1-02", "| 실행 단계 | W1-P8-01 |", "| 실행 단계 | W1-P5-02 |")]),
+    ("N37 단위 실행 단계 W1-P5-02", "T13", [in_block("TS-S1-05", "| 실행 단계 | W1-P4-04 |", "| 실행 단계 | W1-P5-02 |")]),
+    ("N38 통합 실행 단계 W1-P8-01", "T13", [in_block("TS-S2-02", "| 실행 단계 | W1-P5-02 |", "| 실행 단계 | W1-P8-01 |")]),
+    ("N39 정본 전체 LF 변환(검수관 M9)", "T14", [lambda root: _rw(root, REQ, lambda t: t.replace("\r\n", "\n"))]),
+    ("N40 정본 한 줄만 LF", "T14", [lambda root: _rw(root, REQ, lambda t: t.replace("## 6. 용어집\r\n", "## 6. 용어집\n", 1))]),
+    ("N41 screen_spec 밖 웹 코드 testid(retry-button)", "T9", [in_block("TS-CM-27", "| `chat-send`, `role=alert`, `role=button[name=\"다시 시도\"]`, `feedback`, `product-cards` |",
+                                                                  "| `chat-send`, `stream-error`, `retry-button`, `feedback`, `product-cards` |")]),
+    ("N42 역할 로케이터 형식 오류", "T9", [in_block("TS-CM-27", "| `role=button[name=\"다시 시도\"]`, `msg-text`,", "| `role=Button[name=다시 시도]`, `msg-text`,")]),
+    ("N43 §4.2 구분 값 오류", "T6", [sub(DOC, "| AC-FR12-2 | Must | 부분 검증 |", "| AC-FR12-2 | Must | 일부 |")]),
+    ("N44 §4.2 담당 비움", "T6", [sub(DOC, "| W1-P4-04(세트 작성·TBD-13) → W1-P5-02(측정) |", "| — |")]),
+    ("N45 §4.2 우선순위 불일치", "T6", [sub(DOC, "| AC-FR12-2 | Must | 부분 검증 |", "| AC-FR12-2 | Should | 부분 검증 |")]),
+    ("N46 부분 검증 행 삭제(요약·커버리지 표와 불일치)", "T12", [drop_line(DOC, "| AC-FR12-2 | Must | 부분 검증 |")]),
 ]
 
 

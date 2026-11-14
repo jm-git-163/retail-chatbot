@@ -1,0 +1,24 @@
+# check_test_scenarios — W1-P5-01_테스트시나리오.md
+시나리오=62 층={'단위': 27, '통합': 25, 'E2E': 10} 그룹={'S1': 8, 'S2': 8, 'S3': 8, 'S4': 11, 'CM': 27}
+E2E S별={'S1': 2, 'S2': 1, 'S3': 1, 'S4': 3} E2E 단계(캡처)=34
+Must AC ID 매핑=31/31 조항 단위 완전=30/31 부분=['AC-FR12-2'] 전체 AC ID 매핑=45/45
+사용한 data-testid 29종 / screen_spec testid·scope 32종 · 역할 로케이터 ['role=alert', 'role=button[name="다시 시도"]']
+
+| 검사 | 기준 | 결과 | 값 |
+|---|---|---|---|
+| T1 시나리오 ID 형식·본문 참조 | 위반 0 | PASS | 0 |
+| T2 시나리오 ID 중복 | 0 | PASS | 0 |
+| T3 필수 항목·층·단계 표 | 위반 0 | PASS | 0 |
+| T4 관련 AC·NFR 이 정본에 존재 | 위반 0 | PASS | 0 |
+| T5 Must AC 커버리지(ID 매핑) | 100% | PASS | ID 매핑 31/31 · 조항 단위 완전 30/31(부분 AC-FR12-2) |
+| T6 커버리지 표·미매핑/부분 검증 표 = 도출값 | 차이 0 | PASS | 0 |
+| T7 E2E ≥ 4 · S1~S4 각 ≥ 1 | 충족 | PASS | E2E 10 · S1=2 S2=1 S3=1 S4=3 |
+| T8 E2E 캡처 이름 형식·일치·중복 | 위반 0 | PASS | 0 |
+| T9 E2E data-testid ⊂ screen_spec(testid·scope) · 역할 로케이터 형식 | 위반 0 | PASS | 0 |
+| T10 정본 추적표 테스트ID ↔ 시나리오 양방향 | 차이 0 | PASS | 0 |
+| T11 NFR → 측정 시나리오 표 | 차이 0 | PASS | 0 |
+| T12 생성 블록(§0·§2·§4.1) = §3 재계산 | 차이 0 | PASS | 0 |
+| T13 층 ↔ 실행 단계 | 위반 0 | PASS | 0 |
+| T14 정본 줄끝 CRLF 유지 | LF 단독 0·CRLF > 0 | PASS | CRLF 200 · LF 단독 0 |
+
+종합: PASS

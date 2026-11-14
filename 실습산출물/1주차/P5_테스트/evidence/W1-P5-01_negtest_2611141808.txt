@@ -1,0 +1,58 @@
+# test_check_test_scenarios — 음성 시험
+
+규칙별 변조 수: T1=3 T2=1 T3=9 T4=3 T5=1 T6=5 T7=1 T8=4 T9=5 T10=3 T11=3 T12=3 T13=3 T14=2
+
+| 시험 | 기대 | 결과 | FAIL 난 검사 |
+|---|---|---|---|
+| P1 원본 사본 | 전 검사 PASS | PASS | - |
+| P2 --sync 멱등·줄끝 유지 | 바이트 동일, 정본 CRLF·문서 LF 유지 | PASS | 동일=True 정본CRLF=True 문서LF=True |
+| N01 ID 그룹 S5 | T1 FAIL | PASS | T1, T6, T10, T12 |
+| N02 ID 번호 1자리 | T1 FAIL | PASS | T1, T6, T10, T11, T12 |
+| N03 본문이 없는 시나리오 참조 | T1 FAIL | PASS | T1 |
+| N04 ID 중복 | T2 FAIL | PASS | T1, T2, T6, T10, T12 |
+| N05 층 값 오류 | T3 FAIL | PASS | T3, T12 |
+| N06 목적 행 삭제 | T3 FAIL | PASS | T3 |
+| N07 단계 번호 건너뜀 | T3 FAIL | PASS | T3, T8 |
+| N08 E2E 단계 표 열 이름 | T3 FAIL | PASS | T3, T9 |
+| N09 기대 결과 비움 | T3 FAIL | PASS | T3 |
+| N10 정본에 없는 AC | T4 FAIL | PASS | T4, T12 |
+| N11 정본에 없는 NFR | T4 FAIL | PASS | T4, T11, T12 |
+| N12 관련 AC 비움 | T4 FAIL | PASS | T4, T6, T10, T12 |
+| N13 Must AC(AC-FR07-3, 매핑 1건) 매핑 제거 | T5 FAIL | PASS | T5, T6, T12 |
+| N14 커버리지 표 행 변조 | T6 FAIL | PASS | T6, T12 |
+| N15 매핑된 AC 를 미매핑 표에 기재 | T6 FAIL | PASS | T6 |
+| N16 S3 E2E 를 통합으로(S3 E2E 0) | T7 FAIL | PASS | T3, T7, T12, T13 |
+| N17 캡처 단계 번호 불일치 | T8 FAIL | PASS | T8 |
+| N18 캡처 시나리오 ID 불일치 | T8 FAIL | PASS | T8 |
+| N19 캡처 확장자 jpg | T8 FAIL | PASS | T8 |
+| N20 캡처 설명에 공백 | T8 FAIL | PASS | T8 |
+| N21 screen_spec 에 없는 testid | T9 FAIL | PASS | T9 |
+| N22 E2E 단계 testid 비움 | T9 FAIL | PASS | T9 |
+| N23 screen_spec 에서 feedback testid 삭제 | T9 FAIL | PASS | T9 |
+| N24 정본 테스트ID 칸 누락 | T10 FAIL | PASS | T10 |
+| N25 정본 테스트ID 칸에 엉뚱한 ID | T10 FAIL | PASS | T10 |
+| N26 정본 테스트ID 열 이름 변경 | T10 FAIL | PASS | T10 |
+| N27 NFR-09 행 삭제 | T11 FAIL | PASS | T11 |
+| N28 NFR 측정 시나리오 불일치 | T11 FAIL | PASS | T11 |
+| N29 미매핑 NFR 비고 비움 | T11 FAIL | PASS | T11 |
+| N30 요약 표 수치 변조 | T12 FAIL | PASS | T12 |
+| N31 목록 표 제목 변조 | T12 FAIL | PASS | T12 |
+| N32 목적 TBD | T3 FAIL | PASS | T3 |
+| N33 기대 결과 — | T3 FAIL | PASS | T3 |
+| N34 E2E 조작 칸 비움 | T3 FAIL | PASS | T3 |
+| N35 전제 - | T3 FAIL | PASS | T3 |
+| N36 E2E 실행 단계 W1-P5-02 | T13 FAIL | PASS | T12, T13 |
+| N37 단위 실행 단계 W1-P5-02 | T13 FAIL | PASS | T12, T13 |
+| N38 통합 실행 단계 W1-P8-01 | T13 FAIL | PASS | T12, T13 |
+| N39 정본 전체 LF 변환(검수관 M9) | T14 FAIL | PASS | T14 |
+| N40 정본 한 줄만 LF | T14 FAIL | PASS | T14 |
+| N41 screen_spec 밖 웹 코드 testid(retry-button) | T9 FAIL | PASS | T9 |
+| N42 역할 로케이터 형식 오류 | T9 FAIL | PASS | T9 |
+| N43 §4.2 구분 값 오류 | T6 FAIL | PASS | T6, T12 |
+| N44 §4.2 담당 비움 | T6 FAIL | PASS | T6 |
+| N45 §4.2 우선순위 불일치 | T6 FAIL | PASS | T6 |
+| N46 부분 검증 행 삭제(요약·커버리지 표와 불일치) | T12 FAIL | PASS | T12 |
+
+음성 46/46 · 양성 2/2
+종합: PASS
+동기화: doc.md(줄끝 '\n'), req.md §5.2 테스트ID(줄끝 '\r\n')
