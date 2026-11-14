@@ -13,15 +13,15 @@
 프로모션 안내(S2)의 질문은 관계를 여러 단계 따라가야 답할 수 있다.
 
 - "이 셔츠(P-1023)에 적용되는 할인?" → 프로모션은 상품에 직접 걸리기도 하고 **카테고리**에 걸리기도 한다. `(Promotion)-[:APPLIES_TO]->(Category)<-[:IN_CATEGORY]-(Product)` 를 따라가야 한다.
-- "이 브랜드는 어느 매장에 있어?" → `(Brand)<-[:CARRIES]-(Store)` 같은 관계를 따라간다.
-- "이 셔츠랑 같이 사면 좋은 것?" → 함께 구매 관계를 따라간다.
+- "이 브랜드는 어느 매장에 있어?" → `(Brand)<-[:OF_BRAND]-(Product)<-[:STOCKS]-(Store)` 2홉을 따라간다.
+- "이 셔츠랑 같이 사면 좋은 것?" → `(Product)-[:PAIRS_WITH]->(Product)` 를 따라간다.
 
 이런 질문은 문서 조각을 찾는 Hybrid RAG(ADR-002)로는 경로를 보장할 수 없다. 답의 근거로 **어떤 관계를 거쳐 왔는지(경로)** 를 보여 줘야 한다(FR-14).
 
 ## 결정
 
-- **Neo4j**(단일 인스턴스, 인증은 Secret)를 그래프 저장소로 쓴다. 상품 중심 그래프: `(Product)-[:IN_CATEGORY]->(Category)`, `(Product)-[:OF_BRAND]->(Brand)`, `(Promotion)-[:APPLIES_TO]->(Product|Category)`, `(Store)-[:CARRIES]->(Brand)` 등(정확한 스키마는 W1-P3-02).
-- retrieval-service의 `POST /search/graph` 가 질문에서 상품·브랜드·카테고리 이름을 키워드로 찾는다. 그다음 **미리 정한 Cypher 템플릿**(product_promotions, category_promotions, product_co_purchase, brand_stores)만 실행한다. LLM이 Cypher를 생성하지 않는다.
+- **Neo4j**(단일 인스턴스, 인증은 Secret)를 그래프 저장소로 쓴다. 상품 중심 그래프(W1-P3-02 프롬프트가 고정한 관계 그대로): `(Product)-[:IN_CATEGORY]->(Category)`, `(Product)-[:OF_BRAND]->(Brand)`, `(Promotion)-[:APPLIES_TO]->(Product|Category)`, `(Product)-[:PAIRS_WITH]->(Product)`, `(Store)-[:STOCKS]->(Product)`. 고유 제약·속성은 W1-P3-02.
+- retrieval-service의 `POST /search/graph` 가 질문에서 상품·브랜드·카테고리 이름을 키워드로 찾는다. 그다음 **미리 정한 Cypher 템플릿**만 실행한다: product_promotions(상품→APPLIES_TO, 직접·카테고리 경유), category_promotions, product_co_purchase(PAIRS_WITH), brand_stores(Brand←OF_BRAND←Product←STOCKS←Store). LLM이 Cypher를 생성하지 않는다.
 - 결과는 사실 목록(subject·relation·object)과 경로로 반환한다. 경로는 citation `kind: graph` 의 `path` 로 화면에 보인다.
 - 그래프는 **파생 읽기 모델**이다. 원본은 시드·catalog 스키마이고 `/ingest/seed` 가 MERGE(멱등)로 채운다. 할인율·기간 같은 최종 수치는 catalog-service 진행 중 프로모션 API로 다시 확인한다(FR-04·05).
 

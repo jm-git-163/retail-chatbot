@@ -26,7 +26,8 @@ paths:
       summary: 질문을 라우팅·처리하고 이벤트를 SSE로 보낸다
       description: |
         이벤트 순서와 형식은 chat.yaml StreamEvent 와 같다. 종단 마감 90초(초과 시 error UPSTREAM_TIMEOUT).
-        router(chat-small) → 워커 에이전트(chat-large) → critic(최대 2회 되돌림) → responder.
+        router(chat-small, user_type 입력) → 워커 에이전트(chat-large) → critic(규칙 C-1~C-5) → responder(게이트 스트리밍).
+        재생성 상한 — S4 안마다 1회(AC-FR10-2·11-2), S1~S3 합계 2회, 남은 예산 ≥ 25초일 때만(설계서 §6.3, AC 우선).
       parameters:
         - name: X-Request-Id
           in: header
@@ -101,6 +102,13 @@ components:
           enum: [instagram, web_banner]
         tone:
           type: string
+        length:
+          type: string
+          enum: [short, medium, long]
+        pii_masked:
+          type: boolean
+          default: false
+          description: chat-service가 개인정보를 마스킹했으면 true → 응답 앞에 입력 금지 안내(AC-FR17-2)
         history:
           type: array
           description: 같은 대화의 최근 턴(최대 6). 지시어 해석용(FR-20)

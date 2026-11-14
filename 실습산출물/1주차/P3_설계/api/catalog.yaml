@@ -34,9 +34,10 @@ paths:
           description: 키워드(상품명·설명)
           schema:
             type: string
-        - name: category
+        - name: categoryId
           in: query
           required: false
+          description: 카테고리 ID(이름 → ID 변환은 GET /api/catalog/categories)
           schema:
             type: string
         - name: material
@@ -177,9 +178,10 @@ paths:
       summary: 매장 목록
       parameters:
         - $ref: '#/components/parameters/RequestId'
-        - name: brandId
+        - name: productId
           in: query
           required: false
+          description: 이 상품을 취급(STOCKS)하는 매장만
           schema:
             type: string
         - $ref: '#/components/parameters/Page'
@@ -404,8 +406,9 @@ components:
           type: string
         region:
           type: string
-        brand_ids:
+        product_ids:
           type: array
+          description: 취급 상품(그래프 STOCKS 관계의 원본)
           items:
             type: string
     StorePage:

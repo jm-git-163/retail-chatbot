@@ -1,0 +1,72 @@
+# W1-P3-01 개정1 RUN_TS=2611141514
+$ uv run --with pyyaml app/tools/check_architecture.py
+# check_architecture — 1주차
+
+| 검사 | 기준 | 결과 | 값 |
+|---|---|---|---|
+| A1 모든 FR → 서비스 ≥ 1 | 20건·미매핑 0 | PASS | 20건 |
+| A2 서비스 이름 유효 | 0 | PASS | 0 |
+| A3 정본 5.2 행렬 = 정본 FR 표 | 차이 0 | PASS | 0 |
+| A4 설계서 §8 = 정본 FR 표 | 차이 0 | PASS | 0 |
+| B1 시퀀스 3개(5.1 S1·5.2 S3·5.3 S4) | 3개 | PASS | 3 |
+| B2 시퀀스 흐름(Gateway 2종 송수신·반환 경로·직통 금지·critic 선행) | 위반 0 | PASS | 0 |
+| C1 판별자 매핑 6종 | agent·token·reset·citation·done·error | PASS | OK |
+| C2 이벤트별 필수 필드·type enum | 위반 0 | PASS | 0 |
+| D1 설계서 §6.1 이벤트·필드·error 코드 = chat.yaml(양방향) | 차이 0 | PASS | 0 |
+| E1 스트림 응답 = text/event-stream | chat·agent | PASS | OK |
+| F1 라우팅 표·SSE 타임아웃 해제 | 위반 0 | PASS | OK |
+| G1 ADR ≥ 4건·결정/근거/기각 대안(≥2)/결과 | 위반 0 | PASS | 4건 OK |
+| H1 뒤 단계 계약(W1-P3-02·03, W1-P4-02~05) | 누락 0 | PASS | OK |
+| I1 외부 경로 ⊂ 게이트웨이 접두사·내부 전용은 /api 아님 | 위반 0 | PASS | 0 |
+
+| 시퀀스 | 위반 | 메시지 수 |
+|---|---|---|
+| 5.1 S1 상품 추천 | 없음 | 31 |
+| 5.2 S3 정책 FAQ | 없음 | 30 |
+| 5.3 S4 홍보 문구 | 없음 | 35 |
+
+종합: PASS
+exit=0
+
+$ uv run --with pyyaml app/tools/test_check_architecture.py  (음성 시험)
+| 사례 | 기대 | 결과 | FAIL한 검사 |
+|---|---|---|---|
+| 원본 | PASS | PASS | |
+| N1 S3: SCG를 자기 메시지만 남기고 브라우저→chat 직행 | FAIL | FAIL | B2 |
+| N2 S4: LiteLLM 응답을 모두 O->>O로, AI->>AI 1줄만 | FAIL | FAIL | B2 |
+| N3 TokenEvent seq·text 삭제 | FAIL | FAIL | C2 |
+| N4 DoneEvent needs_check·citations 필수 해제 | FAIL | FAIL | C2 |
+| N5 /api/chat/stream 응답을 application/json으로 | FAIL | FAIL | E1 |
+| N6 SSE 라우트 타임아웃 해제 삭제 | FAIL | FAIL | F1 |
+| N7 §6.1 error 행의 code 필드 삭제 | FAIL | FAIL | D1 |
+| N8 AgentRequest.user_type을 integer로 | FAIL | FAIL | H1 |
+| N9 ADR-002 기각 대안 절 삭제 | FAIL | FAIL | G1 |
+| N10 TokenEvent type enum을 agent로 | FAIL | FAIL | C2 |
+| N11 §8 FR-13에서 api-gateway 제거 | FAIL | FAIL | A4 |
+| N12 정본 FR-08 담당 서비스 공란 | FAIL | FAIL | A1,A3,A4 |
+| N13 S1: critic 단계 삭제(검증 전 token) | FAIL | FAIL | B2 |
+| N14 S3: orchestrator→브라우저 직통 이벤트 | FAIL | FAIL | B2 |
+| N15 reset 이벤트 판별자 매핑 삭제 | FAIL | FAIL | C1 |
+| N16 ChatRequest.length 삭제(SCR-03 길이) | FAIL | FAIL | H1 |
+| N17 피드백 조회 GET 삭제(SCR-04) | FAIL | FAIL | H1 |
+| N18 §6.1 token 행에 스키마에 없는 필드 추가 | FAIL | FAIL | D1 |
+
+탐지 18/18 · 종합: PASS
+exit=0
+
+$ node parse.mjs (mermaid 11.17.2 + jsdom 25.0.1, mermaid.parse 문법 검사 — 렌더링 아님)
+block 0 (flowchart LR): OK {"diagramType":"flowchart-v2","config":{}}
+block 1 (sequenceDiagram): OK {"diagramType":"sequence","config":{}}
+block 2 (sequenceDiagram): OK {"diagramType":"sequence","config":{}}
+block 3 (sequenceDiagram): OK {"diagramType":"sequence","config":{}}
+negative control: ERROR as expected
+blocks=4 errors=0
+exit=0
+
+$ python app/tools/check_requirements.py (정본 v0.6)
+FR=20 AC=45 NFR=10
+종합: PASS
+$ gen_requirements_xlsx.py → --verify
+생성: P2_분석\W1-P2-02_요구사항명세서.xlsx  (FR 20 · AC 45 · NFR 10)
+| 전체 셀 = 정본(6개 시트 모든 행·열) | 차이 0 | PASS | 0 |
+종합: PASS
