@@ -34,7 +34,8 @@ import org.springframework.web.reactive.function.client.WebClientResponseExcepti
  * <ul>
  * <li>이벤트는 받는 즉시 하나씩 내보낸다(concatMap — 모으지 않는다).</li>
  * <li>token 누적·reset 반영·citation 수집 → done 에서 assistant 메시지 저장 후 conversation_id·message_id 보강.</li>
- * <li>종단 마감 초과 → error UPSTREAM_TIMEOUT, 하위 연결 실패 → error INTERNAL, 중간 끊김 → error LLM_STREAM_INTERRUPTED.</li>
+ * <li>종단 마감 초과 → error UPSTREAM_TIMEOUT, 하위 연결 실패·HTTP 오류 → error INTERNAL, 중간 끊김 → error LLM_STREAM_INTERRUPTED.
+ * intent 를 아는 상태에서 끊김·마감이면 부분 답변을 needs_check=true 로 저장한다.</li>
  * <li>done/error 하나로 끝나면 하위 구독을 취소한다. 클라이언트가 끊어도 취소가 하위로 전파된다.</li>
  * </ul>
  */
@@ -42,6 +43,10 @@ import org.springframework.web.reactive.function.client.WebClientResponseExcepti
 public class ChatStreamService {
 
 	private static final Logger log = LoggerFactory.getLogger(ChatStreamService.class);
+
+	/** 부분 답변을 저장하는 오류 코드. */
+	private static final java.util.Set<String> PARTIAL_SAVE_CODES = java.util.Set.of("LLM_STREAM_INTERRUPTED",
+			"UPSTREAM_TIMEOUT");
 
 	private final AgentClient agentClient;
 
@@ -89,12 +94,15 @@ public class ChatStreamService {
 		}
 		return switch (signal) {
 			case Signal.Ping ping -> Flux.just(ServerSentEvent.<String>builder().comment("ping").build());
-			case Signal.Timeout timeout -> Flux.just(error(state, "UPSTREAM_TIMEOUT",
+			case Signal.Timeout timeout -> savePartialThen(state, "UPSTREAM_TIMEOUT", error(state, "UPSTREAM_TIMEOUT",
 					"응답 시간(" + this.properties.stream().deadline().toSeconds() + "초)을 넘었습니다. 다시 시도해 주세요.",
 					true));
-			case Signal.Eof eof -> Flux.just(error(state, "LLM_STREAM_INTERRUPTED",
-					"답변 스트림이 중간에 끊겼습니다. 다시 시도해 주세요.", true));
-			case Signal.Failure failure -> Flux.just(failure(state, failure.error()));
+			case Signal.Eof eof -> savePartialThen(state, "LLM_STREAM_INTERRUPTED", error(state,
+					"LLM_STREAM_INTERRUPTED", "답변 스트림이 중간에 끊겼습니다. 다시 시도해 주세요.", true));
+			case Signal.Failure failure -> {
+				ServerSentEvent<String> error = failure(state, failure.error());
+				yield savePartialThen(state, parse(error.data()).path("code").asString(""), error);
+			}
 			case Signal.Upstream upstream -> onUpstream(state, upstream.event());
 		};
 	}
@@ -114,8 +122,10 @@ public class ChatStreamService {
 			case "error" -> {
 				state.finished = true;
 				JsonNode node = parse(data);
-				withMdc(state.requestId, () -> log.warn("orchestrator error 이벤트 중계 code={} retryable={}",
-						node.path("code").asString("?"), node.path("retryable").asString("?")));
+				String code = node.path("code").asString("?");
+				withMdc(state.requestId, () -> log.warn("orchestrator error 이벤트 중계 code={} retryable={}", code,
+						node.path("retryable").asString("?")));
+				return savePartialThen(state, code, event(state, name, data));
 			}
 			case "token" -> {
 				JsonNode node = parse(data);
@@ -191,13 +201,34 @@ public class ChatStreamService {
 		return event(state, "done", this.jsonMapper.writeValueAsString(done));
 	}
 
+	/**
+	 * 오류로 끝나는 턴의 부분 답변 저장(설계서 §2 "모든 종료 분기에서 메시지 저장").
+	 * router 를 지나 intent 를 알 때(lastIntent)만, 생성 도중 끊김·마감 초과 오류에 한해 지금까지 받은 token 을
+	 * needs_check=true 로 저장한다. intent 를 모르면 DDL(message_assistant_intent)상 저장할 수 없으므로 저장하지 않는다 —
+	 * 그 user 메시지는 짝이 없어 최근 턴(history)에서 빠진다.
+	 */
+	private Publisher<ServerSentEvent<String>> savePartialThen(RelayState state, String code,
+			ServerSentEvent<String> terminal) {
+		if (state.lastIntent == null || !PARTIAL_SAVE_CODES.contains(code)) {
+			return Flux.just(terminal);
+		}
+		return Mono.fromCallable(() -> {
+			UUID id = this.history.saveAssistant(state.conversationId, state.content(), state.lastIntent,
+					this.jsonMapper.writeValueAsString(state.citations), null, true, null, state.requestId);
+			withMdc(state.requestId, () -> log.info("부분 답변 저장 code={} intent={} tokens={} message={}", code,
+					state.lastIntent, state.tokens.size(), id));
+			return terminal;
+		}).subscribeOn(Schedulers.boundedElastic()).onErrorResume((ex) -> {
+			withMdc(state.requestId, () -> log.error("부분 답변 저장 실패: {}", ex.getClass().getName(), ex));
+			return Mono.just(terminal);
+		});
+	}
+
 	private ServerSentEvent<String> failure(RelayState state, Throwable ex) {
 		if (ex instanceof WebClientResponseException response) {
 			int status = response.getStatusCode().value();
 			withMdc(state.requestId, () -> log.warn("orchestrator HTTP {} 응답", status));
-			if (status >= 400 && status < 500) {
-				return error(state, "BAD_REQUEST", "요청을 처리할 수 없습니다(orchestrator HTTP " + status + ").", false);
-			}
+			// chat-service 가 이미 같은 제약으로 검증한 요청이라 하위 4xx 도 내부 계약 불일치로 본다(429 포함, 재시도 가능).
 			return error(state, "INTERNAL", "답변 서비스 오류입니다(orchestrator HTTP " + status + "). 다시 시도해 주세요.", true);
 		}
 		withMdc(state.requestId, () -> log.warn("orchestrator 스트림 실패 received={} cause={}", state.received,

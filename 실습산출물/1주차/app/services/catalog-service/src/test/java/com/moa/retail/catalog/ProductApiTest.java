@@ -139,6 +139,50 @@ class ProductApiTest extends IntegrationTestBase {
 		assertThat(r.json()).containsEntry("code", "BAD_REQUEST").containsKey("message").containsKey("request_id");
 	}
 
+	/**
+	 * 가격 경계(F5): 시드에 가격이 경계값과 정확히 같은 상품이 있어야 {@code <=}/{@code >=} 가 {@code <}/{@code >} 로 바뀐 것을 잡는다.
+	 * 경계값은 시드에서 가장 많이 겹치는 가격을 골라 쓴다(현재 시드 기준 45,000원 3개).
+	 */
+	@Test
+	void priceBoundsAreInclusive() {
+		Map<Integer, Long> byPrice = SeedFixture.products()
+			.stream()
+			.collect(java.util.stream.Collectors.groupingBy((p) -> ((Number) p.get("price")).intValue(),
+					java.util.stream.Collectors.counting()));
+		int boundary = byPrice.entrySet()
+			.stream()
+			.max(Map.Entry.<Integer, Long>comparingByValue().thenComparing(Map.Entry.comparingByKey()))
+			.orElseThrow()
+			.getKey();
+		List<String> atBoundary = SeedFixture.products()
+			.stream()
+			.filter((p) -> ((Number) p.get("price")).intValue() == boundary)
+			.map((p) -> (String) p.get("id"))
+			.sorted()
+			.toList();
+		assertThat(atBoundary).hasSizeGreaterThanOrEqualTo(2);
+		String b = String.valueOf(boundary);
+
+		// maxPrice = 경계: 경계 가격 상품 포함
+		List<String> maxExpected = SeedFixture.expectedProductIds(null, null, null, null, null, boundary);
+		Resp max = get("/api/catalog/products", "maxPrice", b, "size", "100");
+		assertThat(max.itemIds()).isEqualTo(maxExpected).containsAll(atBoundary);
+		assertThat(max.total()).isEqualTo(maxExpected.size());
+
+		// minPrice = 경계: 경계 가격 상품 포함
+		List<String> minExpected = SeedFixture.expectedProductIds(null, null, null, null, boundary, null);
+		Resp min = get("/api/catalog/products", "minPrice", b, "size", "100");
+		assertThat(min.itemIds()).isEqualTo(minExpected).containsAll(atBoundary);
+		assertThat(min.total()).isEqualTo(minExpected.size());
+
+		// minPrice = maxPrice = 경계: 정확히 경계 가격 상품만
+		List<String> exactExpected = SeedFixture.expectedProductIds(null, null, null, null, boundary, boundary);
+		assertThat(exactExpected).isEqualTo(atBoundary);
+		Resp exact = get("/api/catalog/products", "minPrice", b, "maxPrice", b, "size", "100");
+		assertThat(exact.itemIds()).isEqualTo(atBoundary);
+		assertThat(exact.total()).isEqualTo(atBoundary.size());
+	}
+
 	@Test
 	void boundaryValuesAreAccepted() {
 		assertThat(get("/api/catalog/products", "size", "100").status()).isEqualTo(200);

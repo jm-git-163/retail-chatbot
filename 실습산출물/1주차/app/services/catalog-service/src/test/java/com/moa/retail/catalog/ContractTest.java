@@ -40,7 +40,8 @@ class ContractTest extends IntegrationTestBase {
 			.enable(SerializationFeature.INDENT_OUTPUT)
 			.build()
 			.writeValueAsString(r.body());
-		Files.writeString(OUTPUT, pretty + "\n", StandardCharsets.UTF_8);
+		// 줄 끝 LF 고정(OS 기본 줄바꿈과 무관)
+		Files.writeString(OUTPUT, pretty.replace("\r\n", "\n") + "\n", StandardCharsets.UTF_8);
 		return r.json();
 	}
 

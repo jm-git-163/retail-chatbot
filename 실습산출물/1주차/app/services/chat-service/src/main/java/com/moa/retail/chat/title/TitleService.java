@@ -85,6 +85,10 @@ public class TitleService {
 		OpenAiChatOptions options = OpenAiChatOptions.builder()
 			.model(this.properties.title().model())
 			.customHeaders(Map.of(RequestIdFilter.HEADER, requestId))
+			// 설계서 §3.3: 본문 metadata.request_id. OpenAiChatOptions.metadata 는 Spring AI 2.0.1 설정 메타데이터
+			// (spring.ai.openai.chat.metadata: Map<String,String>)에 있는 옵션이고, 요청 본문 metadata 로 나가는 것은
+			// TitleSpringAiGatewayTest 가 가짜 게이트웨이에서 확인한다.
+			.metadata(Map.of("request_id", requestId))
 			.build();
 		Prompt prompt = new Prompt(List.of(new SystemMessage(SYSTEM_PROMPT), new UserMessage(maskedQuestion)),
 				options);

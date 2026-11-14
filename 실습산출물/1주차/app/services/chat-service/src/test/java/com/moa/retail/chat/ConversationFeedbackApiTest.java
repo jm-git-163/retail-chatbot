@@ -14,12 +14,19 @@ import tools.jackson.databind.json.JsonMapper;
 import com.moa.retail.chat.support.IntegrationTestBase;
 import com.moa.retail.chat.support.SseClient;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.health.actuate.endpoint.HealthEndpointGroup;
+import org.springframework.boot.health.actuate.endpoint.HealthEndpointGroups;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** 대화 목록·메시지·피드백·통계 API — chat.yaml 필드·상태 코드·Problem 형식. */
 class ConversationFeedbackApiTest extends IntegrationTestBase {
 
 	private static final JsonMapper JSON = JsonMapper.builder().build();
+
+	@Autowired
+	HealthEndpointGroups healthGroups;
 
 	private UUID convOld;
 
@@ -265,10 +272,35 @@ class ConversationFeedbackApiTest extends IntegrationTestBase {
 	}
 
 	@Test
-	void 준비_상태_엔드포인트() throws Exception {
+	void 준비_상태_엔드포인트는_DB를_포함한다() throws Exception {
 		HttpResponse<String> response = get("/actuator/health/readiness");
 		assertThat(response.statusCode()).isEqualTo(200);
 		assertThat(JSON.readTree(response.body()).get("status").asString()).isEqualTo("UP");
+		HealthEndpointGroup readiness = this.healthGroups.get("readiness");
+		assertThat(readiness).isNotNull();
+		assertThat(readiness.isMember("db")).isTrue();
+		assertThat(readiness.isMember("readinessState")).isTrue();
+	}
+
+	private String requestIdEcho(String requestId) throws Exception {
+		return SseClient.send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + this.port + "/api/chat/conversations"))
+			.header("X-Request-Id", requestId)
+			.timeout(Duration.ofSeconds(10))
+			.GET()
+			.build()).headers().firstValue("X-Request-Id").orElseThrow();
+	}
+
+	@Test
+	void 요청_ID는_1에서_64자_허용문자만_받고_아니면_UUID로_바꾼다() throws Exception {
+		String max = "a".repeat(64);
+		assertThat(requestIdEcho(max)).isEqualTo(max);
+		assertThat(requestIdEcho("Req.1_a:b-c")).isEqualTo("Req.1_a:b-c");
+		String tooLong = "a".repeat(65);
+		String replaced = requestIdEcho(tooLong);
+		assertThat(replaced).isNotEqualTo(tooLong);
+		assertThat(UUID.fromString(replaced).toString()).isEqualTo(replaced);
+		String badChars = requestIdEcho("bad id/<script>");
+		assertThat(UUID.fromString(badChars).toString()).isEqualTo(badChars);
 	}
 
 }

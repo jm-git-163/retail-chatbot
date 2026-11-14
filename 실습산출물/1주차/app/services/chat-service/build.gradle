@@ -44,6 +44,8 @@ dependencies {
 	testImplementation 'org.springframework.ai:spring-ai-spring-boot-testcontainers'
 	testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
 	testImplementation 'org.testcontainers:testcontainers-postgresql'
+	// SSE 이벤트 JSON 을 chat.yaml StreamEvent 스키마로 검증(Jackson 3 기반 3.x 라인)
+	testImplementation 'com.networknt:json-schema-validator:3.0.9'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

@@ -151,6 +151,7 @@ class DefaultConfigTest {
 
         Files.createDirectories(DUMP.getParent());
         String json = JsonMapper.builder().build().writerWithDefaultPrettyPrinter().writeValueAsString(root);
-        Files.writeString(DUMP, json + System.lineSeparator(), StandardCharsets.UTF_8);
+        // 줄 끝은 OS 와 무관하게 LF 로 고정
+        Files.writeString(DUMP, json.replace("\r\n", "\n") + "\n", StandardCharsets.UTF_8);
     }
 }

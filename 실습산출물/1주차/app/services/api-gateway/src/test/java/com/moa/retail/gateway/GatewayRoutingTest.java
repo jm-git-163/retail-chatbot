@@ -169,9 +169,8 @@ class GatewayRoutingTest {
 
     @Test
     void requestIdReplacedWhenInvalid() {
-        String tooLong = "a".repeat(129);
         String badChars = "bad id <script>";
-        for (String given : List.of(tooLong, badChars)) {
+        for (String given : List.of("a".repeat(129), badChars)) {
             CATALOG.reset();
             HttpResponse<String> resp = http.send(http.request("/api/catalog/products")
                     .header("X-Request-Id", given).GET().build());
@@ -182,12 +181,33 @@ class GatewayRoutingTest {
         }
     }
 
+    /** 상한 64자(chat-service request_id VARCHAR(64)와 같음): 64자는 유지. */
     @Test
-    void requestIdBoundaryLength128IsKept() {
-        String given = "b".repeat(128);
-        HttpResponse<String> resp = http.send(http.request("/api/catalog/products")
+    void requestIdBoundaryLength64IsKept() {
+        String given = "b".repeat(64);
+        HttpResponse<String> resp = http.send(http.request("/api/chat/conversations")
                 .header("X-Request-Id", given).GET().build());
-        assertThat(resp.headers().firstValue("X-Request-Id")).hasValue(given);
+
+        assertThat(resp.headers().allValues("X-Request-Id")).containsExactly(given);
+        assertThat(CHAT.requestsWithPath("/api/chat/conversations").get(0).requestIds()).containsExactly(given);
+    }
+
+    /** 65자·70자는 새 UUID 로 바뀌고, 하위 요청 헤더와 응답 헤더에 같은 새 값이 들어간다. */
+    @Test
+    void requestIdOver64IsReplacedConsistently() {
+        for (int len : List.of(65, 70)) {
+            CHAT.reset();
+            String given = "c".repeat(len);
+            HttpResponse<String> resp = http.send(http.request("/api/chat/conversations")
+                    .header("X-Request-Id", given).GET().build());
+
+            List<String> responseIds = resp.headers().allValues("X-Request-Id");
+            assertThat(responseIds).as("len=%d", len).hasSize(1);
+            String id = responseIds.get(0);
+            assertThat(id).as("len=%d", len).isNotEqualTo(given).matches(UUID_PATTERN);
+            assertThat(CHAT.requestsWithPath("/api/chat/conversations").get(0).requestIds())
+                    .as("len=%d", len).containsExactly(id);
+        }
     }
 
     // ---------- 구조화 로그 ----------
@@ -201,20 +221,35 @@ class GatewayRoutingTest {
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(3);
         while (System.nanoTime() < deadline) {
             lines = jsonLinesContaining(output.getOut(), given);
-            boolean access = lines.stream().anyMatch(n -> n.path("message").asString("").startsWith("request "));
-            boolean upstream = lines.stream().anyMatch(n -> n.path("message").asString("").startsWith("upstream completed"));
+            boolean access = lines.stream().anyMatch(n -> n.path("msg").asString("").startsWith("request "));
+            boolean upstream = lines.stream().anyMatch(n -> n.path("msg").asString("").startsWith("upstream completed"));
             if (access && upstream) {
                 break;
             }
             Thread.sleep(50);
         }
+        // 설계서 §7 로그 필드: ts·level·service·requestId·msg 가 최상위에 있고, ECS 필드는 없어야 한다
+        assertThat(lines).isNotEmpty();
+        assertThat(lines).allSatisfy(n -> {
+            assertThat(n.path("ts").isString()).as("ts").isTrue();
+            assertThat(java.time.Instant.parse(n.path("ts").asString())).isNotNull();
+            assertThat(n.path("level").asString("")).isEqualTo("INFO");
+            assertThat(n.path("service").asString("")).isEqualTo("api-gateway");
+            assertThat(n.path("requestId").asString("")).isEqualTo(given);
+            assertThat(n.path("msg").isString()).as("msg").isTrue();
+            assertThat(n.has("@timestamp")).as("@timestamp(ECS/logstash 원래 이름)").isFalse();
+            assertThat(n.has("message")).as("message(원래 이름)").isFalse();
+            assertThat(n.has("log")).as("log.level(ECS)").isFalse();
+            assertThat(n.has("ecs")).as("ecs.version(ECS)").isFalse();
+            assertThat(n.path("service").isObject()).as("service.name(ECS)").isFalse();
+        });
         // 접근 로그(명시적 MDC)와 하위 응답 로그(Reactor Context → MDC 자동 전파) 둘 다 requestId 필드를 가져야 한다
         assertThat(lines).anySatisfy(n -> {
-            assertThat(n.path("message").asString("")).startsWith("request ");
+            assertThat(n.path("msg").asString("")).startsWith("request ");
             assertThat(n.path("requestId").asString("")).isEqualTo(given);
         });
         assertThat(lines).anySatisfy(n -> {
-            assertThat(n.path("message").asString("")).startsWith("upstream completed route=chat");
+            assertThat(n.path("msg").asString("")).startsWith("upstream completed route=chat");
             assertThat(n.path("requestId").asString("")).isEqualTo(given);
         });
     }

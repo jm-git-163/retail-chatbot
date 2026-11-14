@@ -31,7 +31,8 @@ public class RequestIdFilter extends OncePerRequestFilter {
 
 	public static final String ATTRIBUTE = RequestIdFilter.class.getName() + ".requestId";
 
-	private static final Pattern ALLOWED = Pattern.compile("[A-Za-z0-9._:-]{1,128}");
+	/** 서비스 공통 정책: 1~64자 [A-Za-z0-9._:-], 아니면 새 UUID(chat-service DDL request_id VARCHAR(64) 와 맞춤). */
+	private static final Pattern ALLOWED = Pattern.compile("[A-Za-z0-9._:-]{1,64}");
 
 	private static final Logger log = LoggerFactory.getLogger(RequestIdFilter.class);
 

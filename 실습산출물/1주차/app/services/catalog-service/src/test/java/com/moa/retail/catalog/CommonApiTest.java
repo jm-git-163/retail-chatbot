@@ -60,6 +60,19 @@ class CommonApiTest extends IntegrationTestBase {
 		assertThatNoException().isThrownBy(() -> UUID.fromString(invalid.header("X-Request-Id")));
 	}
 
+	/** 요청 ID 길이 정책(F3): 64자는 그대로, 65자·70자는 새 UUID. */
+	@Test
+	void requestIdLengthLimitIs64() {
+		String id64 = "a".repeat(64);
+		assertThat(get("/api/catalog/categories", Map.of("X-Request-Id", id64)).header("X-Request-Id")).isEqualTo(id64);
+		for (int len : new int[] { 65, 70 }) {
+			String tooLong = "b".repeat(len);
+			String echoed = get("/api/catalog/categories", Map.of("X-Request-Id", tooLong)).header("X-Request-Id");
+			assertThat(echoed).as(len + "자").isNotEqualTo(tooLong);
+			assertThatNoException().isThrownBy(() -> UUID.fromString(echoed));
+		}
+	}
+
 	@Test
 	void errorProblemCarriesSameRequestId() {
 		Resp r = get("/api/catalog/products/P-0000", Map.of("X-Request-Id", "err-check-1"));

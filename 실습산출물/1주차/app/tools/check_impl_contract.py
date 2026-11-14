@@ -5,10 +5,12 @@
   E1 경로·메서드 집합 일치(계약에만 있음 / 구현에만 있음 모두 불일치)
   E2 파라미터 (name, in, required) 집합 일치
   E3 응답 코드 집합 일치
-  E4 요청 본문 스키마: 속성 이름 집합·required 집합 일치($ref·allOf 펼침, 1단계 + 배열 items)
+  E4 요청 본문 스키마: 재귀 비교($ref·allOf 펼침, 중첩 객체·배열 items·페이지 래퍼 안쪽까지) — 속성 이름·required·type·enum·nullable
   E5 응답 본문 스키마(코드별, application/json): 위와 같음
   G1 게이트웨이: 계약의 모든 엔드포인트가 정확히 한 라우트(순서 우선)에 매칭되고 메서드가 허용되며 대상이 맞는 서비스
-판정하지 않는 것: 타입·format·pattern·enum 값·설명(springdoc 생성 차이가 커서 서비스별 ContractTest 에 맡김), 런타임 동작.
+  G2 SSE: POST /api/chat/stream 이 걸리는 라우트의 metadata.response-timeout 이 음수(해제)이고, 그 밖의 엔드포인트 라우트는 해제되지 않음
+판정하지 않는 것: format(int32/int64)·pattern·길이·최소·최대 제약·설명(springdoc 생성 차이), 경로가 참조하지 않는 스키마
+(chat 의 StreamEvent 계열 — springdoc 에 없음), 런타임 동작.
 """
 from __future__ import annotations
 
@@ -56,13 +58,46 @@ def deref(doc: dict, node, seen=None):
     return node
 
 
-def shape(doc: dict, schema) -> dict:
-    """비교용 모양: {props, required, items(배열이면 원소 모양)}."""
+def shape(doc: dict, schema, depth: int = 0) -> dict:
+    """비교용 모양(재귀): 객체 = {props: {이름: 모양}, required}, 배열 = {array: 원소 모양},
+    스칼라 = {type, enum, nullable}. format·pattern·길이 제약·설명은 비교하지 않는다(springdoc 생성 차이)."""
     s = deref(doc, schema or {})
+    if depth > 8:
+        return {"depth": "cut"}
     if s.get("type") == "array" or "items" in s:
-        return {"array": shape(doc, s.get("items", {}))}
-    props = s.get("properties", {})
-    return {"props": sorted(props), "required": sorted(set(s.get("required", [])))}
+        return {"array": shape(doc, s.get("items", {}), depth + 1)}
+    if s.get("properties") or s.get("type") == "object":
+        props = s.get("properties", {})
+        return {"props": {k: shape(doc, v, depth + 1) for k, v in sorted(props.items())},
+                "required": sorted(set(s.get("required", [])))}
+    out = {"type": s.get("type")}
+    if "enum" in s:
+        out["enum"] = sorted(str(x) for x in s["enum"] if x is not None)
+    out["nullable"] = bool(s.get("nullable", False))
+    return out
+
+
+def diff_shape(a, b, path: str = "") -> list[str]:
+    """두 모양의 차이를 경로와 함께 나열(최대 5개 메시지로 요약은 호출자가)."""
+    if a == b:
+        return []
+    if not (isinstance(a, dict) and isinstance(b, dict)):
+        return [f"{path or '/'}: {a} ≠ {b}"]
+    out = []
+    if "props" in a and "props" in b:
+        ka, kb = set(a["props"]), set(b["props"])
+        if ka - kb:
+            out.append(f"{path or '/'}: 구현에 없는 속성 {sorted(ka - kb)}")
+        if kb - ka:
+            out.append(f"{path or '/'}: 계약에 없는 속성 {sorted(kb - ka)}")
+        if a["required"] != b["required"]:
+            out.append(f"{path or '/'}: required 계약 {a['required']} ≠ 구현 {b['required']}")
+        for k in sorted(ka & kb):
+            out += diff_shape(a["props"][k], b["props"][k], f"{path}.{k}")
+        return out
+    if "array" in a and "array" in b:
+        return diff_shape(a["array"], b["array"], f"{path}[]")
+    return [f"{path or '/'}: 계약 {a} ≠ 구현 {b}"]
 
 
 def params(doc: dict, op: dict, path_item: dict) -> set:
@@ -117,10 +152,10 @@ def compare(contract: dict, impl: dict) -> list[dict]:
                 diffs.append(f"E3 응답 코드 계약 {sorted(cr)} ≠ 구현 {sorted(ir)}")
             cb, ib = body(contract, cop), body(impl, iop)
             if cb != ib:
-                diffs.append(f"E4 요청 본문 계약 {cb} ≠ 구현 {ib}")
+                diffs += [f"E4 요청 본문 {d}" for d in diff_shape(cb, ib)][:5]
             for code in sorted(set(cr) & set(ir)):
                 if cr[code] != ir[code]:
-                    diffs.append(f"E5 응답 {code} 계약 {cr[code]} ≠ 구현 {ir[code]}")
+                    diffs += [f"E5 응답 {code} {d}" for d in diff_shape(cr[code], ir[code])][:5]
         rows.append({"endpoint": f"{m} {path}", "contract": key in ce, "impl": key in ie, "ok": not diffs, "diffs": diffs})
     return rows
 
@@ -146,6 +181,16 @@ def check_routes(routes: dict, contracts: dict[str, dict]) -> list[dict]:
                 diffs.append("G1 매칭 라우트 없음")
             elif want_host[name] not in hit["uri"]:
                 diffs.append(f"G1 대상 {hit['uri']} ≠ {want_host[name]}")
+            if hit is not None:
+                try:
+                    rt = float(hit.get("metadata", {}).get("response-timeout", "nan"))
+                except (TypeError, ValueError):
+                    rt = float("nan")
+                is_sse = (m, path) == ("POST", "/api/chat/stream")
+                if is_sse and not rt < 0:
+                    diffs.append(f"G2 SSE 라우트 {hit['id']} 응답 타임아웃 해제 아님(response-timeout={hit.get('metadata', {}).get('response-timeout')})")
+                if not is_sse and rt < 0:
+                    diffs.append(f"G2 일반 라우트 {hit['id']} 응답 타임아웃이 해제됨")
             rows.append({"endpoint": f"{m} {path}", "route": hit["id"] if hit else "-", "ok": not diffs, "diffs": diffs})
     return rows
 

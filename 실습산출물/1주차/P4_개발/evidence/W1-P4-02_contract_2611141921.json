@@ -1,0 +1,190 @@
+{
+  "chat": [
+    {
+      "endpoint": "GET /api/chat/conversations",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/chat/conversations/{conversationId}/messages",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/chat/feedback",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "POST /api/chat/feedback",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/chat/feedback/stats",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "POST /api/chat/stream",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    }
+  ],
+  "catalog": [
+    {
+      "endpoint": "GET /api/catalog/categories",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/policies",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/policies/{docId}",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/products",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/products/{productId}",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/promotions",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/promotions/{promotionId}",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/stores",
+      "contract": true,
+      "impl": true,
+      "ok": true,
+      "diffs": []
+    }
+  ],
+  "gateway": [
+    {
+      "endpoint": "GET /api/chat/conversations",
+      "route": "chat",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/chat/conversations/{conversationId}/messages",
+      "route": "chat",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/chat/feedback",
+      "route": "chat",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "POST /api/chat/feedback",
+      "route": "chat",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/chat/feedback/stats",
+      "route": "chat",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "POST /api/chat/stream",
+      "route": "chat-stream",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/categories",
+      "route": "catalog",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/policies",
+      "route": "catalog",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/policies/{docId}",
+      "route": "catalog",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/products",
+      "route": "catalog",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/products/{productId}",
+      "route": "catalog",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/promotions",
+      "route": "catalog",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/promotions/{promotionId}",
+      "route": "catalog",
+      "ok": true,
+      "diffs": []
+    },
+    {
+      "endpoint": "GET /api/catalog/stores",
+      "route": "catalog",
+      "ok": true,
+      "diffs": []
+    }
+  ]
+}

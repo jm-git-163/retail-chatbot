@@ -149,11 +149,25 @@ public class ChatHistoryService {
 			.toList();
 	}
 
+	/**
+	 * 최근 N턴(FR-20). 답변이 저장되지 않은(짝 없는) user 메시지는 뺀다 — router 이전 오류로 끝난 턴이나
+	 * 같은 질문 재시도 때문에 user 턴이 연속으로 들어가지 않게 한다.
+	 */
 	private List<HistoryTurn> recentHistory(UUID conversationId) {
-		List<MessageEntity> recent = new ArrayList<>(this.messages.findByConversationIdOrderBySeqDesc(conversationId,
-				Limit.of(this.properties.stream().historyTurns())));
+		int turns = this.properties.stream().historyTurns();
+		List<MessageEntity> recent = new ArrayList<>(
+				this.messages.findByConversationIdOrderBySeqDesc(conversationId, Limit.of(turns * 4)));
 		Collections.reverse(recent);
-		return recent.stream().map(this::toHistoryTurn).toList();
+		List<MessageEntity> paired = new ArrayList<>();
+		for (int i = 0; i < recent.size(); i++) {
+			MessageEntity m = recent.get(i);
+			boolean answered = i + 1 < recent.size() && "assistant".equals(recent.get(i + 1).getRole());
+			if (!"user".equals(m.getRole()) || answered) {
+				paired.add(m);
+			}
+		}
+		List<MessageEntity> last = paired.subList(Math.max(0, paired.size() - turns), paired.size());
+		return last.stream().map(this::toHistoryTurn).toList();
 	}
 
 	private HistoryTurn toHistoryTurn(MessageEntity m) {

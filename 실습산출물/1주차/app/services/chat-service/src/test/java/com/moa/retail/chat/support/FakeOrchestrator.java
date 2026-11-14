@@ -81,6 +81,7 @@ public final class FakeOrchestrator {
 			switch (scenario) {
 				case "http503" -> plain(exchange, 503, "{\"code\":\"UNAVAILABLE\",\"message\":\"down\"}");
 				case "http400" -> plain(exchange, 400, "{\"code\":\"BAD_REQUEST\",\"message\":\"bad\"}");
+				case "http429" -> plain(exchange, 429, "{\"code\":\"RATE_LIMITED\",\"message\":\"slow down\"}");
 				default -> sse(exchange, scenario);
 			}
 		}
@@ -104,6 +105,12 @@ public final class FakeOrchestrator {
 		ByteArrayOutputStream buffer = new ByteArrayOutputStream();
 		OutputStream out = buffered ? buffer : raw;
 		try {
+			if ("nointent".equals(scenario)) {
+				// router 가 끝나기 전(intent 모름)에 끊긴다
+				send(out, 0, "agent", "{\"type\":\"agent\",\"node\":\"router\",\"status\":\"start\"}");
+				sleep(TOKEN_GAP_MS);
+				return;
+			}
 			send(out, 0, "agent", "{\"type\":\"agent\",\"node\":\"router\",\"status\":\"end\",\"intent\":\"S1\"}");
 			switch (scenario) {
 				case "stall" -> {

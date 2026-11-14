@@ -117,6 +117,8 @@ class TitleSpringAiGatewayTest {
 		assertThat(call.authorization()).isEqualTo("Bearer sk-test-placeholder");
 		assertThat(call.requestId()).isEqualTo("gw-req-1");
 		assertThat(call.body().get("model").asString()).isEqualTo("chat-small");
+		// 설계서 §3.3: 본문 metadata.request_id
+		assertThat(call.body().at("/metadata/request_id").asString()).isEqualTo("gw-req-1");
 		assertThat(call.body().toString()).contains("여름 출근용 린넨 셔츠 추천해 줘");
 	}
 

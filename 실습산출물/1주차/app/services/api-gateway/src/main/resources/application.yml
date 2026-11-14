@@ -73,8 +73,13 @@ management:
 logging:
   structured:
     format:
-      # JSON 한 줄 로그(Spring Boot structured logging). MDC 값(requestId)이 최상위 필드로 들어간다
-      console: ${LOG_FORMAT_CONSOLE:ecs}
-    ecs:
-      service:
-        name: api-gateway
+      # JSON 한 줄 로그(Spring Boot structured logging, logstash 형식). 설계서 §7 필드 ts·level·service·requestId·msg 에 맞춘다
+      # (chat-service 와 같은 방식). MDC 값(requestId)은 최상위 필드로 들어간다
+      console: ${LOG_FORMAT_CONSOLE:logstash}
+    json:
+      rename:
+        '[@timestamp]': ts
+        message: msg
+      add:
+        service: api-gateway
+      exclude: '@version,level_value'

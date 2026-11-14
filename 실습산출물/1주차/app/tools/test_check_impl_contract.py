@@ -76,12 +76,56 @@ def r_route_method(r):         # G1
             x["methods"] = ["GET"]
 
 
+def comp(d, name):
+    return d["components"]["schemas"][name]
+
+
+def m_nested_rename(d):        # E5 재귀(페이지 래퍼 안쪽) — 검수관 T1
+    props = comp(d, "Conversation")["properties"]
+    props["name"] = props.pop("title")
+
+
+def m_enum_change(d):          # E5 재귀 enum — 검수관 T6
+    props = comp(d, "Message")["properties"]
+    role = props["role"]
+    role.setdefault("enum", []).append("system")
+
+
+def m_type_change(d):          # E5 재귀 type — 검수관 T7
+    comp(d, "Message")["properties"]["created_at"] = {"type": "integer"}
+
+
+def m_nullable_change(d):      # E5 재귀 nullable
+    for name, s in d["components"]["schemas"].items():
+        for k, v in s.get("properties", {}).items():
+            if isinstance(v, dict) and v.get("nullable"):
+                v["nullable"] = False
+                return
+    raise AssertionError("nullable 속성이 없음 — 사례가 헛돎")
+
+
+def r_drop_sse_route(r):       # G2 — 검수관 T4
+    r["routes"] = [x for x in r["routes"] if x["id"] != "chat-stream"]
+
+
+def r_drop_sse_timeout(r):     # G2 — 검수관 T5
+    for x in r["routes"]:
+        if x["id"] == "chat-stream":
+            x["metadata"].pop("response-timeout", None)
+
+
 CASES = [
     ("E1 구현에서 경로 삭제", "catalog", m_drop_path), ("E1 계약에 없는 경로 추가", "catalog", m_extra_path),
     ("E2 page required=true", "catalog", m_param_required), ("E2 파라미터 q 삭제", "catalog", m_drop_param),
     ("E3 404 응답 삭제", "catalog", m_drop_404), ("E5 응답 속성 이름 변경", "catalog", m_rename_resp_prop),
     ("E4 요청 required 에서 message 제거", "chat", m_chat_body_required),
     ("G1 catalog 라우트 대상 변경", "routes", r_route_target), ("G1 POST 허용 라우트 없음", "routes", r_route_method),
+    ("E5 페이지 래퍼 안 Conversation.title → name(T1)", "chat", m_nested_rename),
+    ("E5 Message.role enum 에 system 추가(T6)", "chat", m_enum_change),
+    ("E5 Message.created_at 타입 integer(T7)", "chat", m_type_change),
+    ("E5 nullable 속성을 nullable:false 로", "chat", m_nullable_change),
+    ("G2 chat-stream 라우트 삭제(T4)", "routes", r_drop_sse_route),
+    ("G2 SSE 응답 타임아웃 해제 삭제(T5)", "routes", r_drop_sse_timeout),
 ]
 
 
