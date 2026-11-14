@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 형태 1: Gradle(JUnit5) — 루트 testsuite, @DisplayName 이 testcase name. 손계산: 총 3 · 통과 2 · 건너뜀 1 · 소요 0.412(루트 time) -->
+<testsuite name="com.example.gateway.RouteTest" tests="3" skipped="1" failures="0" errors="0" timestamp="2026-11-15T00:00:00" hostname="pc" time="0.412">
+  <properties/>
+  <testcase name="TS-S1-03 라우트 매칭()" classname="com.example.gateway.RouteTest" time="0.1"/>
+  <testcase name="headerFilter()" classname="com.example.gateway.RouteTest" time="0.2"/>
+  <testcase name="disabledCase()" classname="com.example.gateway.RouteTest" time="0.0">
+    <skipped/>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

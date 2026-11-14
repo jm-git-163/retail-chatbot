@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 형태 2: pytest(>=5.1) — 루트 testsuites(속성 없음) > testsuite name=pytest. 손계산: 총 4 · 통과 1 · 실패 1 · 오류 1 · 건너뜀 1 · 소요 1.250(최상위 testsuite time) -->
+<testsuites><testsuite name="pytest" errors="1" failures="1" skipped="1" tests="4" time="1.250" timestamp="2026-11-15T00:00:01" hostname="pc">
+<testcase classname="tests.test_rrf" name="test_ts_s1_04_rrf_order" time="0.300"/>
+<testcase classname="tests.test_chunk" name="test_chunking" time="0.400"><failure message="assert 3 == 4">def test_chunking():
+&gt;       assert 3 == 4
+E       assert 3 == 4</failure></testcase>
+<testcase classname="tests.test_embed" name="test_embed" time="0.500"><error message="failed on setup with &quot;fixture 'qdrant' not found&quot;">fixture 'qdrant' not found</error></testcase>
+<testcase classname="tests.test_graph" name="test_graph" time="0.000"><skipped type="pytest.skip" message="neo4j 없음">skip</skipped></testcase>
+</testsuite></testsuites>
