@@ -161,7 +161,7 @@ def expected_sheets(d: dict, src: Path) -> dict[str, tuple[list[str], list[list[
         scs = re.split(r"[,\s]+", f["관련 시나리오"])
         row = [f["ID"], f["요구사항명"]] + [MARK if s in scs else "" for s in SCENARIOS]
         row += [svc_map[f["ID"]].get(s, "") for s in SERVICES]
-        row.append("")  # 테스트ID — W1-P5-01에서 채움
+        row.append(svc_map[f["ID"]].get("테스트ID", ""))  # 테스트ID — 정본 §5.2 끝 열(W1-P5-01에서 추가)
         trace_rows.append(row)
     history = [[h[k] for k in HISTORY_HEADERS] for h in d["history"]]
     return {
@@ -269,6 +269,13 @@ def verify(src: Path, out: Path) -> int:
     svc_src = {r["FR"]: [s for s in SERVICES if r.get(s)] for r in d["svc_trace"]}
     svc_x = {r["FR"]: [s for s in SERVICES if r[s]] for r in tr_x}
     checks.append(("추적표 FR×서비스 = 정본 5.2", "차이 0", svc_x == svc_src, "일치" if svc_x == svc_src else "불일치"))
+    # 테스트ID(W1-P5-01~): 정본 §5.2 에 열이 있으면 Excel 값이 같고 공란이 없어야 한다
+    if any("테스트ID" in r for r in d["svc_trace"]):
+        tid_src = {r["FR"]: r.get("테스트ID", "").strip() for r in d["svc_trace"]}
+        tid_x = {r["FR"]: (r["테스트ID"] or "").strip() for r in tr_x}
+        tid_blank = sorted(k for k, v in tid_x.items() if not v)
+        checks.append(("추적표 테스트ID = 정본 5.2·공란 0", "차이 0·공란 0", tid_x == tid_src and not tid_blank,
+                       ("공란 " + ",".join(tid_blank)) if tid_blank else ("일치" if tid_x == tid_src else "불일치")))
 
     # 서식
     ws = wb["기능요구"]
