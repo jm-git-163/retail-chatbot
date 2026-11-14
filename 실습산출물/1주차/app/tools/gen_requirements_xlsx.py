@@ -131,53 +131,30 @@ def _dropdown(ws, col_letter: str, values: list[str], first: int, last: int) -> 
     dv.add(f"{col_letter}{first}:{col_letter}{last}")
 
 
-# ---------------------------------------------------------------- 생성
-def build(src: Path, out: Path) -> None:
-    d = parse_source(src)
-    wb = Workbook()
+# ---------------------------------------------------------------- 정본 → 시트 기대값
+COVER_KEYS = ["문서명", "문서 ID", "버전", "작성일", "작성자", "정본", "주의"]
 
-    # 1) 표지
-    ws = wb.active
-    ws.title = "표지"
-    version = d["history"][-1]["버전"]
+
+def expected_sheets(d: dict, src: Path) -> dict[str, tuple[list[str], list[list[str]]]]:
+    """시트별 (머리글, 데이터 행) — 생성과 검증이 같은 기대값을 쓴다."""
     cover = [
-        ("문서명", "요구사항 명세서 — 리테일·홍보 챗봇 MVP"),
-        ("문서 ID", "W1-P2-02 (정본: " + d["meta"]["문서 ID"] + ")"),
-        ("버전", version),
-        ("작성일", d["meta"]["작성일"]),
-        ("작성자", d["history"][-1]["작성자"]),
-        ("정본", _rel(src).replace("\\", "/")),
-        ("주의", "이 파일은 정본에서 생성한 파생 산출물입니다. 수정은 정본에서 하고 다시 생성하세요."),
+        ["문서명", "요구사항 명세서 — 리테일·홍보 챗봇 MVP"],
+        ["문서 ID", "W1-P2-02 (정본: " + d["meta"]["문서 ID"] + ")"],
+        ["버전", d["history"][-1]["버전"]],
+        ["작성일", d["meta"]["작성일"]],
+        ["작성자", d["history"][-1]["작성자"]],
+        ["정본", _rel(src).replace("\\", "/")],
+        ["주의", "이 파일은 정본에서 생성한 파생 산출물입니다. 수정은 정본에서 하고 다시 생성하세요."],
     ]
-    _grid(ws, ["항목", "내용"], [list(x) for x in cover], [14, 80])
-    ws.auto_filter.ref = None
-
-    # 2) 개요
-    ws = wb.create_sheet("개요")
     purpose = ("온·오프라인 패션·리빙 리테일 기업(가상)의 고객 상담과 마케팅 홍보 업무를 돕는 로컬 챗봇 MVP의 "
                "기능·비기능 요구를 검증 가능한 형태(EARS 수용기준)로 정의한다.")
-    rows = [["목적", purpose]] + [[r["구분"], _plain(r["내용"])] for r in d["scope"]]
-    rows += [["요구 수", f"FR {len(d['fr'])} · AC {len(d['ac'])} · NFR {len(d['nfr'])}"]]
-    rows += [["용어: " + g["용어"], _plain(g["정의"])] for g in d["glossary"]]
-    _grid(ws, ["항목", "내용"], rows, [22, 100])
-
-    # 3) 기능요구
-    ws = wb.create_sheet("기능요구")
+    overview = [["목적", purpose]] + [[r["구분"], _plain(r["내용"])] for r in d["scope"]]
+    overview += [["요구 수", f"FR {len(d['fr'])} · AC {len(d['ac'])} · NFR {len(d['nfr'])}"]]
+    overview += [["용어: " + g["용어"], _plain(g["정의"])] for g in d["glossary"]]
     fr_rows = [[f["ID"], f["구분"], f["요구사항명"], _plain(f["설명"]), ac_text(d["ac"], f["ID"]), f["우선순위"],
                 f["관련 시나리오"], f["담당 서비스"], f["검증 방법"], f["상태"], _plain(f["출처"])] for f in d["fr"]]
-    _grid(ws, FR_HEADERS, fr_rows, [8, 14, 20, 48, 70, 10, 16, 26, 18, 8, 30])
-    last = 1 + len(fr_rows)
-    _dropdown(ws, "F", PRIORITIES, 2, last)
-    _dropdown(ws, "J", STATUSES, 2, last)
-
-    # 4) 비기능요구
-    ws = wb.create_sheet("비기능요구")
     nfr_rows = [[n["ID"], n["분류"], _plain(n["요구사항"]), _plain(n["목표값"]), _plain(n["측정 방법"]), _plain(n["출처"])]
                 for n in d["nfr"]]
-    _grid(ws, NFR_HEADERS, nfr_rows, [9, 14, 46, 36, 60, 24])
-
-    # 5) 추적표 (시나리오×FR + FR×서비스 + 테스트ID)
-    ws = wb.create_sheet("추적표")
     svc_map = {r["FR"]: r for r in d["svc_trace"]}
     trace_rows = []
     for f in d["fr"]:
@@ -186,15 +163,38 @@ def build(src: Path, out: Path) -> None:
         row += [svc_map[f["ID"]].get(s, "") for s in SERVICES]
         row.append("")  # 테스트ID — W1-P5-01에서 채움
         trace_rows.append(row)
-    _grid(ws, TRACE_HEADERS, trace_rows, [8, 22] + [6] * 4 + [12] * 6 + [18])
-    for row in ws.iter_rows(min_row=2, min_col=3, max_col=12):
+    history = [[h[k] for k in HISTORY_HEADERS] for h in d["history"]]
+    return {
+        "표지": (["항목", "내용"], cover),
+        "개요": (["항목", "내용"], overview),
+        "기능요구": (FR_HEADERS, fr_rows),
+        "비기능요구": (NFR_HEADERS, nfr_rows),
+        "추적표": (TRACE_HEADERS, trace_rows),
+        "변경이력": (HISTORY_HEADERS, history),
+    }
+
+
+# ---------------------------------------------------------------- 생성
+WIDTHS = {"표지": [14, 80], "개요": [22, 100], "기능요구": [8, 14, 20, 48, 70, 10, 16, 26, 18, 8, 30],
+          "비기능요구": [9, 14, 46, 36, 60, 24], "추적표": [8, 22] + [6] * 4 + [12] * 6 + [18], "변경이력": [8, 12, 26, 70]}
+
+
+def build(src: Path, out: Path) -> None:
+    d = parse_source(src)
+    exp = expected_sheets(d, src)
+    wb = Workbook()
+    wb.remove(wb.active)
+    for name in SHEETS:
+        headers, rows = exp[name]
+        ws = wb.create_sheet(name)
+        _grid(ws, headers, rows, WIDTHS[name])
+    wb["표지"].auto_filter.ref = None
+    last = 1 + len(exp["기능요구"][1])
+    _dropdown(wb["기능요구"], "F", PRIORITIES, 2, last)
+    _dropdown(wb["기능요구"], "J", STATUSES, 2, last)
+    for row in wb["추적표"].iter_rows(min_row=2, min_col=3, max_col=12):
         for cell in row:
             cell.alignment = Alignment(horizontal="center", vertical="top")
-
-    # 6) 변경이력
-    ws = wb.create_sheet("변경이력")
-    _grid(ws, HISTORY_HEADERS, [[h[k] for k in HISTORY_HEADERS] for h in d["history"]], [8, 12, 26, 70])
-
     out.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out)
     print(f"생성: {_rel(out)}  (FR {len(d['fr'])} · AC {len(d['ac'])} · NFR {len(d['nfr'])})")
@@ -226,14 +226,27 @@ def verify(src: Path, out: Path) -> int:
     checks.append(("AC 개수", str(len(d["ac"])), len(ac_x) == len(d["ac"]), str(len(ac_x))))
     checks.append(("NFR 개수", str(len(d["nfr"])), len(nfr_x) == len(d["nfr"]), str(len(nfr_x))))
 
-    # 내용 일치(셀 단위)
-    fr_diff = [f["ID"] for f, x in zip(d["fr"], fr_x)
-               if [x["ID"], x["요구사항명"], x["우선순위"], x["관련 시나리오"], x["담당 서비스"], x["상태"], x["EARS 수용기준"]]
-               != [f["ID"], f["요구사항명"], f["우선순위"], f["관련 시나리오"], f["담당 서비스"], f["상태"], ac_text(d["ac"], f["ID"])]]
-    checks.append(("FR 내용 = 정본", "차이 0", not fr_diff, ",".join(fr_diff) or "0"))
-    nfr_diff = [n["ID"] for n, x in zip(d["nfr"], nfr_x)
-                if [x["ID"], x["목표값"], x["측정 방법"]] != [n["ID"], _plain(n["목표값"]), _plain(n["측정 방법"])]]
-    checks.append(("NFR 내용 = 정본", "차이 0", not nfr_diff, ",".join(nfr_diff) or "0"))
+    # 내용 일치 — 6개 시트의 모든 셀을 정본 기대값과 비교(머리글 포함)
+    exp = expected_sheets(d, src)
+    cell_diff: list[str] = []
+    for name in SHEETS:
+        headers, rows = exp[name]
+        ws = wb[name]
+        got_head = ["" if c.value is None else str(c.value) for c in ws[1]]
+        if got_head != headers:
+            cell_diff.append(f"{name}!머리글")
+        got_rows = [["" if v is None else str(v) for v in r] for r in ws.iter_rows(min_row=2, values_only=True)]
+        if len(got_rows) != len(rows):
+            cell_diff.append(f"{name}!행수 {len(got_rows)}≠{len(rows)}")
+        for er, gr in zip(rows, got_rows):
+            gr = gr + [""] * (len(headers) - len(gr))
+            for h, ev, gv in zip(headers, er, gr):
+                if str(ev) != gv:
+                    cell_diff.append(f"{name}!{er[0][:12]}.{h}")
+            if len(gr) > len(headers) and any(gr[len(headers):]):
+                cell_diff.append(f"{name}!{er[0][:12]}.머리글 밖 값")
+    checks.append(("전체 셀 = 정본(6개 시트 모든 행·열)", "차이 0", not cell_diff, ",".join(cell_diff[:8]) or "0"))
+    n_cells = sum(len(h) * (len(r) + 1) for h, r in exp.values())
     ac_ids_x = sorted(ln.split()[0] for ln in ac_x)
     checks.append(("AC ID 집합 = 정본", "차이 0", ac_ids_x == sorted(a["AC ID"] for a in d["ac"]), f"{len(ac_ids_x)}개"))
 
@@ -273,7 +286,7 @@ def verify(src: Path, out: Path) -> int:
                    ",".join(wrap_bad) or "OK"))
 
     ok = all(c[2] for c in checks)
-    print(f"# verify — {_rel(out)} ↔ {_rel(src)}")
+    print(f"# verify — {_rel(out)} ↔ {_rel(src)}  (비교한 셀 {n_cells}개)")
     print("\n| 검사 | 기준 | 결과 | 값 |\n|---|---|---|---|")
     for name, crit, passed, val in checks:
         print(f"| {name} | {crit} | {'PASS' if passed else 'FAIL'} | {val[:120]} |")
@@ -292,8 +305,9 @@ def main(argv: list[str]) -> int:
     if "--out" in argv:
         out = Path(argv[argv.index("--out") + 1]).resolve()
     if "--verify" in argv:
-        if not out.exists():
-            build(src, out)
+        if not out.exists():  # 없는 파일을 만들어 놓고 자기 자신과 비교하지 않는다
+            print(f"FAIL: 명세서 없음 — {_rel(out)}. 먼저 생성하세요(--verify 없이 실행).")
+            return 1
         return verify(src, out)
     build(src, out)
     return 0
