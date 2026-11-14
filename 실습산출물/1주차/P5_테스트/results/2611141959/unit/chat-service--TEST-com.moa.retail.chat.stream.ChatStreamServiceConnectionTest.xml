@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.moa.retail.chat.stream.ChatStreamServiceConnectionTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-14T11:02:49.276Z" hostname="DESKTOP-5O8M1KE" time="1.908">
+  <properties/>
+  <testcase name="연결_거부면_error_INTERNAL_하나로_끝난다()" classname="com.moa.retail.chat.stream.ChatStreamServiceConnectionTest" time="0.991"/>
+  <testcase name="종단_마감은_하위가_응답하지_않을_때도_동작한다()" classname="com.moa.retail.chat.stream.ChatStreamServiceConnectionTest" time="0.884"/>
+  <system-out><![CDATA[{"ts":"2026-11-14T20:02:50.2129083+09:00","msg":"orchestrator 스트림 실패 received=false cause=org.springframework.web.reactive.function.client.WebClientRequestException","logger_name":"com.moa.retail.chat.stream.ChatStreamService","thread_name":"reactor-http-nio-6","level":"WARN","requestId":"unit-req-refused","service":"chat-service"}
+{"ts":"2026-11-14T20:02:50.2169453+09:00","msg":"error 이벤트 전송 code=INTERNAL","logger_name":"com.moa.retail.chat.stream.ChatStreamService","thread_name":"reactor-http-nio-6","level":"WARN","requestId":"unit-req-refused","service":"chat-service"}
+{"ts":"2026-11-14T20:02:51.1795614+09:00","msg":"error 이벤트 전송 code=UPSTREAM_TIMEOUT","logger_name":"com.moa.retail.chat.stream.ChatStreamService","thread_name":"parallel-13","level":"WARN","requestId":"unit-req-silent","service":"chat-service"}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

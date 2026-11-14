@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.moa.retail.chat.ConversationFeedbackApiTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-14T11:02:33.737Z" hostname="DESKTOP-5O8M1KE" time="1.839">
+  <properties/>
+  <testcase name="준비_상태_엔드포인트는_DB를_포함한다()" classname="com.moa.retail.chat.ConversationFeedbackApiTest" time="0.162"/>
+  <testcase name="없는_대화의_메시지는_404_Problem()" classname="com.moa.retail.chat.ConversationFeedbackApiTest" time="0.133"/>
+  <testcase name="대화_목록_페이지_파라미터_검증은_400_Problem()" classname="com.moa.retail.chat.ConversationFeedbackApiTest" time="0.28"/>
+  <testcase name="피드백_목록_파라미터_검증은_400()" classname="com.moa.retail.chat.ConversationFeedbackApiTest" time="0.128"/>
+  <testcase name="피드백_검증_오류는_400_없는_메시지는_404()" classname="com.moa.retail.chat.ConversationFeedbackApiTest" time="0.144"/>
+  <testcase name="스트림_요청_검증_오류는_스트림_시작_전_400_Problem()" classname="com.moa.retail.chat.ConversationFeedbackApiTest" time="0.144"/>
+  <testcase name="메시지는_시간순이고_근거와_평가를_포함한다()" classname="com.moa.retail.chat.ConversationFeedbackApiTest" time="0.163"/>
+  <testcase name="피드백_목록은_필터와_페이지를_지원한다()" classname="com.moa.retail.chat.ConversationFeedbackApiTest" time="0.138"/>
+  <testcase name="피드백은_201로_저장되고_다시_누르면_덮어쓴다()" classname="com.moa.retail.chat.ConversationFeedbackApiTest" time="0.087"/>
+  <testcase name="통계는_시나리오별_up_down_비율()" classname="com.moa.retail.chat.ConversationFeedbackApiTest" time="0.132"/>
+  <testcase name="요청_ID는_1에서_64자_허용문자만_받고_아니면_UUID로_바꾼다()" classname="com.moa.retail.chat.ConversationFeedbackApiTest" time="0.082"/>
+  <testcase name="대화_목록은_최근순_페이지()" classname="com.moa.retail.chat.ConversationFeedbackApiTest" time="0.079"/>
+  <system-out><![CDATA[{"ts":"2026-11-14T20:02:33.7419158+09:00","msg":"Could not detect default configuration classes for test class [com.moa.retail.chat.ConversationFeedbackApiTest]: ConversationFeedbackApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","logger_name":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils","thread_name":"Test worker","level":"INFO","tags":["COMMONS-LOGGING"],"service":"chat-service"}
+{"ts":"2026-11-14T20:02:33.8212786+09:00","msg":"Found @SpringBootConfiguration com.moa.retail.chat.ChatServiceApplication for test class com.moa.retail.chat.ConversationFeedbackApiTest","logger_name":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper","thread_name":"Test worker","level":"INFO","tags":["COMMONS-LOGGING"],"service":"chat-service"}
+{"ts":"2026-11-14T20:02:33.8277236+09:00","msg":"Could not detect default configuration classes for test class [com.moa.retail.chat.ConversationFeedbackApiTest]: ConversationFeedbackApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","logger_name":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils","thread_name":"Test worker","level":"INFO","tags":["COMMONS-LOGGING"],"service":"chat-service"}
+{"ts":"2026-11-14T20:02:33.8297365+09:00","msg":"Could not detect default configuration classes for test class [com.moa.retail.chat.support.IntegrationTestBase]: IntegrationTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","logger_name":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils","thread_name":"Test worker","level":"INFO","tags":["COMMONS-LOGGING"],"service":"chat-service"}
+{"ts":"2026-11-14T20:02:33.8597294+09:00","msg":"Found @SpringBootConfiguration com.moa.retail.chat.ChatServiceApplication for test class com.moa.retail.chat.ConversationFeedbackApiTest","logger_name":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper","thread_name":"Test worker","level":"INFO","tags":["COMMONS-LOGGING"],"service":"chat-service"}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

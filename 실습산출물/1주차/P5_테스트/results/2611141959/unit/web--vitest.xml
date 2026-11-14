@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="244" failures="0" errors="0" time="0.9559889">
+    <testsuite name="tests/unit/citations.test.ts" timestamp="2026-11-14T11:05:26.050Z" hostname="DESKTOP-5O8M1KE" tests="7" failures="0" errors="0" skipped="0" time="0.1019062">
+        <testcase classname="tests/unit/citations.test.ts" name="CitationChips &gt; 카드 있는 상품은 칩에서 빼고(카드로 그림) 나머지 kind 는 모두 칩으로 보인다" time="0.0433061">
+        </testcase>
+        <testcase classname="tests/unit/citations.test.ts" name="CitationChips &gt; kind 별 라벨·근거 ID·제목이 화면 글자로 보인다" time="0.0205714">
+        </testcase>
+        <testcase classname="tests/unit/citations.test.ts" name="CitationChips &gt; 그래프 근거는 facts 경로를 화살표로 잇고, 경로 없는 근거에는 경로 줄이 없다" time="0.0110329">
+        </testcase>
+        <testcase classname="tests/unit/citations.test.ts" name="CitationChips &gt; 같은 id 는 한 번만(처음 온 것) 보인다" time="0.0053581">
+        </testcase>
+        <testcase classname="tests/unit/citations.test.ts" name="CitationChips &gt; 마우스 오버 설명(title)에 출처·원문 일부가 들어간다" time="0.006658">
+        </testcase>
+        <testcase classname="tests/unit/citations.test.ts" name="CitationChips &gt; 보일 칩이 없으면 컨테이너도 그리지 않는다(카드 상품만 있는 답변)" time="0.0014628">
+        </testcase>
+        <testcase classname="tests/unit/citations.test.ts" name="ErrorBox &gt; 코드·HTTP 상태·메시지·요청 ID 를 보이고, retryable 일 때만 다시 시도 버튼이 있다" time="0.0114727">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/copy.test.ts" timestamp="2026-11-14T11:05:26.056Z" hostname="DESKTOP-5O8M1KE" tests="187" failures="0" errors="0" skipped="0" time="0.1460053">
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1001 instagram short" time="0.007094">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1001 instagram medium" time="0.0011487">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1001 instagram long" time="0.0007793">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1001 web_banner short" time="0.000594">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1001 web_banner medium" time="0.0006525">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1001 web_banner long" time="0.0005548">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1002 instagram short" time="0.0003621">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1002 instagram medium" time="0.0003173">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1002 instagram long" time="0.0005291">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1002 web_banner short" time="0.0005167">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1002 web_banner medium" time="0.000368">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1002 web_banner long" time="0.0004968">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1003 instagram short" time="0.000414">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1003 instagram medium" time="0.0004147">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1003 instagram long" time="0.0006788">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1003 web_banner short" time="0.0004272">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1003 web_banner medium" time="0.0003033">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1003 web_banner long" time="0.0003079">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1004 instagram short" time="0.0007564">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1004 instagram medium" time="0.0003744">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1004 instagram long" time="0.0003311">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1004 web_banner short" time="0.0003232">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1004 web_banner medium" time="0.0003658">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1004 web_banner long" time="0.0003419">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1005 instagram short" time="0.0003797">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1005 instagram medium" time="0.000336">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1005 instagram long" time="0.0002914">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1005 web_banner short" time="0.0003473">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1005 web_banner medium" time="0.0003166">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1005 web_banner long" time="0.0002578">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1006 instagram short" time="0.00046">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1006 instagram medium" time="0.000374">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1006 instagram long" time="0.0002502">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1006 web_banner short" time="0.0002322">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1006 web_banner medium" time="0.0004189">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1006 web_banner long" time="0.0003883">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1007 instagram short" time="0.000391">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1007 instagram medium" time="0.0003381">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1007 instagram long" time="0.000317">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1007 web_banner short" time="0.0002905">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1007 web_banner medium" time="0.0004685">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1007 web_banner long" time="0.000433">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1008 instagram short" time="0.0002807">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1008 instagram medium" time="0.0002753">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1008 instagram long" time="0.0004305">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1008 web_banner short" time="0.0004247">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1008 web_banner medium" time="0.0002694">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1008 web_banner long" time="0.0003269">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1009 instagram short" time="0.0002394">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1009 instagram medium" time="0.0003136">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1009 instagram long" time="0.0004773">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1009 web_banner short" time="0.0005751">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1009 web_banner medium" time="0.0003855">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1009 web_banner long" time="0.0003772">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1010 instagram short" time="0.0002739">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1010 instagram medium" time="0.0002865">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1010 instagram long" time="0.0006549">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1010 web_banner short" time="0.0004568">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1010 web_banner medium" time="0.0003231">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1010 web_banner long" time="0.0003352">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1011 instagram short" time="0.0005011">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1011 instagram medium" time="0.0003137">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1011 instagram long" time="0.0005972">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1011 web_banner short" time="0.0004107">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1011 web_banner medium" time="0.0003486">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1011 web_banner long" time="0.0003948">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1012 instagram short" time="0.0003899">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1012 instagram medium" time="0.0002869">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1012 instagram long" time="0.0003683">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1012 web_banner short" time="0.0004883">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1012 web_banner medium" time="0.0003179">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1012 web_banner long" time="0.0003327">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1013 instagram short" time="0.0003717">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1013 instagram medium" time="0.0003888">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1013 instagram long" time="0.000699">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1013 web_banner short" time="0.0004188">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1013 web_banner medium" time="0.0003754">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1013 web_banner long" time="0.0003469">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1014 instagram short" time="0.0003628">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1014 instagram medium" time="0.0005413">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1014 instagram long" time="0.0004631">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1014 web_banner short" time="0.0003483">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1014 web_banner medium" time="0.0004546">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1014 web_banner long" time="0.0006721">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1015 instagram short" time="0.0003685">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1015 instagram medium" time="0.000499">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1015 instagram long" time="0.0007232">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1015 web_banner short" time="0.0009564">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1015 web_banner medium" time="0.0006227">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1015 web_banner long" time="0.0006633">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1016 instagram short" time="0.0004894">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1016 instagram medium" time="0.000305">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1016 instagram long" time="0.0004602">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1016 web_banner short" time="0.00033">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1016 web_banner medium" time="0.0012462">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1016 web_banner long" time="0.0004627">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1017 instagram short" time="0.0002311">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1017 instagram medium" time="0.000195">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1017 instagram long" time="0.0001923">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1017 web_banner short" time="0.0002165">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1017 web_banner medium" time="0.000292">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1017 web_banner long" time="0.0003433">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1018 instagram short" time="0.0002742">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1018 instagram medium" time="0.0002758">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1018 instagram long" time="0.0002212">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1018 web_banner short" time="0.0001881">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1018 web_banner medium" time="0.0001891">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1018 web_banner long" time="0.000257">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1019 instagram short" time="0.000255">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1019 instagram medium" time="0.0002134">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1019 instagram long" time="0.0004059">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1019 web_banner short" time="0.0002481">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1019 web_banner medium" time="0.0003443">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1019 web_banner long" time="0.0002299">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1020 instagram short" time="0.0002217">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1020 instagram medium" time="0.0003517">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1020 instagram long" time="0.0004396">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1020 web_banner short" time="0.0002378">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1020 web_banner medium" time="0.0004374">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1020 web_banner long" time="0.0003074">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1021 instagram short" time="0.0003122">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1021 instagram medium" time="0.0003323">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1021 instagram long" time="0.0002896">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1021 web_banner short" time="0.0002747">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1021 web_banner medium" time="0.0003">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1021 web_banner long" time="0.0003906">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1022 instagram short" time="0.0007388">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1022 instagram medium" time="0.0004036">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1022 instagram long" time="0.0003322">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1022 web_banner short" time="0.0004001">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1022 web_banner medium" time="0.0009578">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1022 web_banner long" time="0.0003563">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1023 instagram short" time="0.0003786">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1023 instagram medium" time="0.0003427">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1023 instagram long" time="0.0003532">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1023 web_banner short" time="0.000327">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1023 web_banner medium" time="0.0004423">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1023 web_banner long" time="0.0003715">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1024 instagram short" time="0.0242276">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1024 instagram medium" time="0.0004683">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1024 instagram long" time="0.0005408">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1024 web_banner short" time="0.0004285">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1024 web_banner medium" time="0.0004032">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1024 web_banner long" time="0.0003507">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1025 instagram short" time="0.0005268">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1025 instagram medium" time="0.0004307">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1025 instagram long" time="0.0004139">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1025 web_banner short" time="0.0003915">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1025 web_banner medium" time="0.0004227">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1025 web_banner long" time="0.0005766">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1026 instagram short" time="0.000558">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1026 instagram medium" time="0.000542">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1026 instagram long" time="0.0005333">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1026 web_banner short" time="0.0003778">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1026 web_banner medium" time="0.000399">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1026 web_banner long" time="0.0003273">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1027 instagram short" time="0.0005858">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1027 instagram medium" time="0.0006759">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1027 instagram long" time="0.0008273">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1027 web_banner short" time="0.0004449">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1027 web_banner medium" time="0.0003094">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1027 web_banner long" time="0.0004259">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1028 instagram short" time="0.0004809">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1028 instagram medium" time="0.0004721">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1028 instagram long" time="0.0007329">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1028 web_banner short" time="0.0004625">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1028 web_banner medium" time="0.0005284">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1028 web_banner long" time="0.0003554">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1029 instagram short" time="0.0003666">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1029 instagram medium" time="0.0005985">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1029 instagram long" time="0.0006709">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1029 web_banner short" time="0.000295">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1029 web_banner medium" time="0.0003015">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1029 web_banner long" time="0.0003855">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1030 instagram short" time="0.0003506">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1030 instagram medium" time="0.0003987">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1030 instagram long" time="0.0003906">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1030 web_banner short" time="0.0005277">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1030 web_banner medium" time="0.0003135">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; P-1030 web_banner long" time="0.0003012">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; 생성기가 전부 제외로 도망가지 않는다 — P-1023 은 모든 채널·길이에서 안 1·2가 통과, 전체 조합의 80% 이상에 통과 안이 있다" time="0.0083021">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; 진행 중 프로모션이 없는 상품은 할인을 언급하지 않는다(P-1001 + 모든 채널·길이)" time="0.001823">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; 길게 문구는 다른 상품 정보를 섞지 않고 91~150자다(P-1028 러그 — qc 재현 사례)" time="0.0006422">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; 정액 할인은 금액 뒤에 &quot;할인&quot;이 붙는다(P-1024 짧게·배너, R-7) — 판매가로 오해되는 문구는 통과하지 않는다" time="0.0038124">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; 조사 검사기 자체가 동작한다(음성 시험) — 받침 불일치를 잡고 맞는 조사는 통과시킨다" time="0.0021444">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; 조사가 받침과 맞는다 — 모든 상품·채널·길이의 통과 문구에서 상품명·태그 뒤 조사 검사" time="0.0132625">
+        </testcase>
+        <testcase classname="tests/unit/copy.test.ts" name="SCR-03 목업 문구 — 통과 표시된 안은 규칙(C-2·C-3·C-4, 브랜드 가이드)을 모두 지킨다 &gt; 규칙 검사기는 기간·채널 누락과 금지 표현을 잡는다" time="0.0019125">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/events.test.ts" timestamp="2026-11-14T11:05:26.170Z" hostname="DESKTOP-5O8M1KE" tests="8" failures="0" errors="0" skipped="0" time="0.0088541">
+        <testcase classname="tests/unit/events.test.ts" name="applyEvent(chat.yaml 순서 규칙) &gt; token 을 이어 붙이고 variant 토큰은 안별로 모은다" time="0.0018564">
+        </testcase>
+        <testcase classname="tests/unit/events.test.ts" name="applyEvent(chat.yaml 순서 규칙) &gt; variant 없는 reset 은 본문과 모든 안을 지운다" time="0.0012471">
+        </testcase>
+        <testcase classname="tests/unit/events.test.ts" name="applyEvent(chat.yaml 순서 규칙) &gt; variant 있는 reset 은 그 안만 지운다" time="0.0004356">
+        </testcase>
+        <testcase classname="tests/unit/events.test.ts" name="applyEvent(chat.yaml 순서 규칙) &gt; citation 은 id 기준으로 중복 없이 모은다" time="0.0003157">
+        </testcase>
+        <testcase classname="tests/unit/events.test.ts" name="applyEvent(chat.yaml 순서 규칙) &gt; done 뒤 이벤트는 무시한다" time="0.0003663">
+        </testcase>
+        <testcase classname="tests/unit/events.test.ts" name="applyEvent(chat.yaml 순서 규칙) &gt; error 는 스트림을 끝내고 retryable 을 보존한다" time="0.0003238">
+        </testcase>
+        <testcase classname="tests/unit/events.test.ts" name="SseParser &gt; 청크 경계와 무관하게 이벤트를 재조립하고 하트비트를 무시한다" time="0.0014871">
+        </testcase>
+        <testcase classname="tests/unit/events.test.ts" name="SseParser &gt; 여러 줄 data 를 줄바꿈으로 잇고 CRLF 를 처리한다" time="0.000354">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/live-client.test.ts" timestamp="2026-11-14T11:05:26.174Z" hostname="DESKTOP-5O8M1KE" tests="27" failures="0" errors="0" skipped="0" time="0.6399521">
+        <testcase classname="tests/unit/live-client.test.ts" name="스트림 → 스토어 &gt; token 을 이어 붙이고 citation·needs_check·conversation_id·응답 헤더 요청 ID 를 반영한다" time="0.0239833">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="스트림 → 스토어 &gt; 스트리밍 중에는 agent 노드를 상태 칩 값으로 보여 주고, 다음 질문은 받은 conversation_id 로 보낸다" time="0.2019372">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="스트림 → 스토어 &gt; reset 은 앞서 받은 본문을 지우고 이유를 남긴다" time="0.0022906">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="스트림 → 스토어 &gt; error 이벤트(retryable)는 오류로 끝나고 다시 시도하면 같은 요청을 다시 보낸다" time="0.0051122">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="스트림 → 스토어 &gt; done 뒤에 온 바이트는 반영하지 않는다" time="0.0018181">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="스트림 → 스토어 &gt; 클라이언트도 done 에서 멈춘다 — 뒤 이벤트를 넘기지 않고 남은 스트림을 취소한다" time="0.0013494">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="스트림 → 스토어 &gt; 마케터 3안: variant 별 token·done variants·warnings 를 안별로 반영한다" time="0.003227">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="오류 → 재시도 가능 상태 &gt; HTTP 503 + Problem: code·status·요청 ID(응답 헤더)를 남기고 retryable" time="0.0051405">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="오류 → 재시도 가능 상태 &gt; HTTP 400 은 같은 요청으로 다시 해도 안 되므로 retryable=false, 본문 없으면 보낸 요청 ID" time="0.0021155">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="오류 → 재시도 가능 상태 &gt; fetch 자체 실패(서버 꺼짐)는 NETWORK·retryable, 다시 시도로 회복한다" time="0.0021941">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="오류 → 재시도 가능 상태 &gt; 읽는 중 연결이 끊기면 받은 글자는 두고 NETWORK·retryable" time="0.0016932">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="오류 → 재시도 가능 상태 &gt; done/error 없이 닫히면 INCOMPLETE·retryable" time="0.0011487">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="오류 → 재시도 가능 상태 &gt; 하트비트도 없이 idleMs 동안 조용하면 IDLE_TIMEOUT·retryable" time="0.0355494">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="오류 → 재시도 가능 상태 &gt; 하트비트가 계속 오면 idleMs 보다 길게 걸려도 끊지 않는다" time="0.2634546">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="오류 → 재시도 가능 상태 &gt; 사용자가 중단하면 ABORTED·retryable 로 남고 busy 가 풀린다" time="0.0630016">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="오류 → 재시도 가능 상태 &gt; SSE 가 아닌 200 응답(예: index.html)은 PROTOCOL" time="0.001636">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="오류 → 재시도 가능 상태 &gt; JSON 이 아닌 data 는 PROTOCOL" time="0.0020593">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="오류 → 재시도 가능 상태 &gt; 피드백 저장 실패는 화면 오류로 남고 rating 은 바뀌지 않는다" time="0.0029281">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="요청 계약(chat.yaml ChatRequest) &gt; POST /api/chat/stream · 헤더 · 본문 필드가 계약과 같다(고객 모드엔 S4 필드 없음)" time="0.0028455">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="요청 계약(chat.yaml ChatRequest) &gt; buildChatRequest: 고객은 channel·tone·length 를 빼고, 웹 배너는 length 를 뺀다" time="0.0004794">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="요청 계약(chat.yaml ChatRequest) &gt; buildChatRequest: 계약 길이 제한을 어기면 보내기 전에 BAD_REQUEST(재시도 불가)" time="0.0011224">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="요청 계약(chat.yaml ChatRequest) &gt; 너무 긴 질문은 fetch 없이 오류로 보여 준다" time="0.0010152">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="조회 API(catalog·chat) &gt; 프로모션은 total 까지 페이지를 모은다(page·size 쿼리)" time="0.0031152">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="조회 API(catalog·chat) &gt; 대화 목록·피드백은 Page.items, 메시지·통계는 배열, 대화 ID 는 경로 인코딩" time="0.0024471">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="조회 API(catalog·chat) &gt; 피드백 POST 본문은 FeedbackRequest(message_id·rating)만" time="0.0007339">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="조회 API(catalog·chat) &gt; 조회 HTTP 오류는 ApiError(status·요청 ID)로 던진다" time="0.0017029">
+        </testcase>
+        <testcase classname="tests/unit/live-client.test.ts" name="VITE_MOCK 규칙 &gt; true·미지정 = 목업, false = 실연동, 오타 = 오류" time="0.001797">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/sse.test.ts" timestamp="2026-11-14T11:05:26.194Z" hostname="DESKTOP-5O8M1KE" tests="15" failures="0" errors="0" skipped="0" time="0.0592712">
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser 청크 경계 &gt; 두 조각으로 나누는 모든 위치에서 같은 5개 이벤트를 낸다" time="0.0309011">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser 청크 경계 &gt; 한 글자씩 넣어도 이벤트가 완결될 때만 나온다" time="0.0006989">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser 청크 경계 &gt; 한 청크에 여러 이벤트가 있으면 순서대로 모두 낸다" time="0.0005814">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser 줄 끝·필드 &gt; CRLF 스트림을 모든 위치에서 나눠도(CR|LF 사이 포함) 같은 결과" time="0.01864">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser 줄 끝·필드 &gt; CR 단독 줄 끝도 줄 끝으로 본다" time="0.0007465">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser 줄 끝·필드 &gt; CR 로 끝난 조각 다음 조각이 LF 로 시작하면 빈 줄이 두 번 생기지 않는다" time="0.0004241">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser 줄 끝·필드 &gt; 여러 줄 data 를 줄바꿈으로 이어 하나의 JSON 으로 읽는다" time="0.0003839">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser 줄 끝·필드 &gt; 하트비트 주석만 있는 블록은 이벤트가 아니고, 이벤트 안의 주석 줄도 무시한다" time="0.0004192">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser 줄 끝·필드 &gt; data 에 type 이 있으면 그 값을, 없으면 event 이름을 type 으로 쓴다" time="0.0005162">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser 줄 끝·필드 &gt; 계약에 없는 이벤트·type 없는 data 는 버린다" time="0.0003457">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser 줄 끝·필드 &gt; 완결된 이벤트의 data 가 JSON 이 아니면 SseParseError" time="0.0011663">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser.flush(마지막 이벤트) &gt; 마지막 빈 줄 없이 끝난 done 을 flush 로 꺼낸다" time="0.0004638">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser.flush(마지막 이벤트) &gt; 줄바꿈 하나(\n 또는 \r)로 끝나도 꺼낸다" time="0.0004927">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser.flush(마지막 이벤트) &gt; 전송 중 잘린 JSON 은 예외 없이 버린다(WHATWG: 미완결 이벤트 폐기)" time="0.0003683">
+        </testcase>
+        <testcase classname="tests/unit/sse.test.ts" name="SseParser.flush(마지막 이벤트) &gt; 하트비트만 남았으면 아무것도 내지 않는다" time="0.0001597">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.moa.retail.chat.OpenApiContractTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-14T11:02:35.579Z" hostname="DESKTOP-5O8M1KE" time="3.3">
+  <properties/>
+  <testcase name="api_docs를_저장하고_계약의_경로와_응답_코드를_모두_가진다()" classname="com.moa.retail.chat.OpenApiContractTest" time="3.07"/>
+  <testcase name="계약_chat_yaml과_엄격_대조해_차이가_없다()" classname="com.moa.retail.chat.OpenApiContractTest" time="0.077"/>
+  <testcase name="비교기는_계약_사본의_변경을_잡아낸다()" classname="com.moa.retail.chat.OpenApiContractTest" time="0.085"/>
+  <system-out><![CDATA[{"ts":"2026-11-14T20:02:35.5826478+09:00","msg":"Could not detect default configuration classes for test class [com.moa.retail.chat.OpenApiContractTest]: OpenApiContractTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","logger_name":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils","thread_name":"Test worker","level":"INFO","tags":["COMMONS-LOGGING"],"service":"chat-service"}
+{"ts":"2026-11-14T20:02:35.6074791+09:00","msg":"Found @SpringBootConfiguration com.moa.retail.chat.ChatServiceApplication for test class com.moa.retail.chat.OpenApiContractTest","logger_name":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper","thread_name":"Test worker","level":"INFO","tags":["COMMONS-LOGGING"],"service":"chat-service"}
+{"ts":"2026-11-14T20:02:35.6112557+09:00","msg":"Could not detect default configuration classes for test class [com.moa.retail.chat.OpenApiContractTest]: OpenApiContractTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","logger_name":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils","thread_name":"Test worker","level":"INFO","tags":["COMMONS-LOGGING"],"service":"chat-service"}
+{"ts":"2026-11-14T20:02:35.613256+09:00","msg":"Could not detect default configuration classes for test class [com.moa.retail.chat.support.IntegrationTestBase]: IntegrationTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","logger_name":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils","thread_name":"Test worker","level":"INFO","tags":["COMMONS-LOGGING"],"service":"chat-service"}
+{"ts":"2026-11-14T20:02:35.6346706+09:00","msg":"Found @SpringBootConfiguration com.moa.retail.chat.ChatServiceApplication for test class com.moa.retail.chat.OpenApiContractTest","logger_name":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper","thread_name":"Test worker","level":"INFO","tags":["COMMONS-LOGGING"],"service":"chat-service"}
+{"ts":"2026-11-14T20:02:38.4059499+09:00","msg":"Init duration for springdoc-openapi is: 2726 ms","logger_name":"org.springdoc.api.AbstractOpenApiResource","thread_name":"http-nio-auto-1-exec-7","level":"INFO","requestId":"c95ff83f-e263-48ce-a61f-0bbfba418d57","service":"chat-service"}
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

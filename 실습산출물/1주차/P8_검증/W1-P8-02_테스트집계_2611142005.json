@@ -1,0 +1,2683 @@
+{
+  "doc_id": "W1-P8-02",
+  "run_ts": "2611142005",
+  "inputs": {
+    "unit_dir": "../P5_테스트/results/2611141959/unit",
+    "integration_dir": "../P5_테스트/results/2611141959/integration",
+    "e2e_dir": "e2e/none",
+    "scenarios": "../P5_테스트/W1-P5-01_테스트시나리오.md",
+    "req": "../P2_분석/W1-P2-01_요구사항정본.md",
+    "defects": null,
+    "risks": null
+  },
+  "criteria": "합격 = 단위·통합·E2E 세 층 모두 실행(≥ 1건) + 실패·오류 0 + Must AC 검증률 100% + 미해결 결함 0. 조건부 합격 = 세 층 실행 + 남은 실패·오류 testcase 와 미검증 Must AC 가 모두 상태 '수용' 결함(알려진 이슈)에 연결됨. 그 밖은 불합격",
+  "verdict": "불합격",
+  "unmet": [
+    "미실행 층 통합, E2E",
+    "미검증 Must AC 31건"
+  ],
+  "layers": {
+    "단위": {
+      "files": 22,
+      "total": 609,
+      "passed": 609,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 192.457
+    },
+    "통합": {
+      "files": 0,
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 0
+    },
+    "E2E": {
+      "files": 0,
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 0
+    }
+  },
+  "services": [
+    {
+      "layer": "단위",
+      "service": "agent-orchestrator",
+      "files": 1,
+      "total": 131,
+      "passed": 131,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 10.102
+    },
+    {
+      "layer": "단위",
+      "service": "api-gateway",
+      "files": 3,
+      "total": 26,
+      "passed": 26,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 42.082
+    },
+    {
+      "layer": "단위",
+      "service": "catalog-service",
+      "files": 6,
+      "total": 68,
+      "passed": 68,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 38.394
+    },
+    {
+      "layer": "단위",
+      "service": "chat-service",
+      "files": 10,
+      "total": 61,
+      "passed": 61,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 88.843
+    },
+    {
+      "layer": "단위",
+      "service": "retrieval-service",
+      "files": 1,
+      "total": 79,
+      "passed": 79,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 12.08
+    },
+    {
+      "layer": "단위",
+      "service": "web",
+      "files": 1,
+      "total": 244,
+      "passed": 244,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 0.956
+    }
+  ],
+  "files": [
+    {
+      "layer": "단위",
+      "file": "agent-orchestrator--pytest.xml",
+      "service": "agent-orchestrator",
+      "total": 131,
+      "passed": 131,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 10.102
+    },
+    {
+      "layer": "단위",
+      "file": "api-gateway--TEST-com.moa.retail.gateway.DefaultConfigTest.xml",
+      "service": "api-gateway",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 14.912
+    },
+    {
+      "layer": "단위",
+      "file": "api-gateway--TEST-com.moa.retail.gateway.GatewayRoutingTest.xml",
+      "service": "api-gateway",
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 19.826
+    },
+    {
+      "layer": "단위",
+      "file": "api-gateway--TEST-com.moa.retail.gateway.SseTimeoutNegativeControlTest.xml",
+      "service": "api-gateway",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 7.344
+    },
+    {
+      "layer": "단위",
+      "file": "catalog-service--TEST-com.moa.retail.catalog.CommonApiTest.xml",
+      "service": "catalog-service",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 33.227
+    },
+    {
+      "layer": "단위",
+      "file": "catalog-service--TEST-com.moa.retail.catalog.ContractTest.xml",
+      "service": "catalog-service",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 1.379
+    },
+    {
+      "layer": "단위",
+      "file": "catalog-service--TEST-com.moa.retail.catalog.ProductApiTest.xml",
+      "service": "catalog-service",
+      "total": 27,
+      "passed": 27,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 1.214
+    },
+    {
+      "layer": "단위",
+      "file": "catalog-service--TEST-com.moa.retail.catalog.PromotionApiTest.xml",
+      "service": "catalog-service",
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 1.642
+    },
+    {
+      "layer": "단위",
+      "file": "catalog-service--TEST-com.moa.retail.catalog.ReferenceApiTest.xml",
+      "service": "catalog-service",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 0.507
+    },
+    {
+      "layer": "단위",
+      "file": "catalog-service--TEST-com.moa.retail.catalog.SeedLoadingTest.xml",
+      "service": "catalog-service",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 0.425
+    },
+    {
+      "layer": "단위",
+      "file": "chat-service--TEST-com.moa.retail.chat.ChatServiceApplicationTests.xml",
+      "service": "chat-service",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 37.888
+    },
+    {
+      "layer": "단위",
+      "file": "chat-service--TEST-com.moa.retail.chat.ChatStreamIntegrationTest.xml",
+      "service": "chat-service",
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 33.526
+    },
+    {
+      "layer": "단위",
+      "file": "chat-service--TEST-com.moa.retail.chat.ConversationFeedbackApiTest.xml",
+      "service": "chat-service",
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 1.839
+    },
+    {
+      "layer": "단위",
+      "file": "chat-service--TEST-com.moa.retail.chat.OpenApiContractTest.xml",
+      "service": "chat-service",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 3.3
+    },
+    {
+      "layer": "단위",
+      "file": "chat-service--TEST-com.moa.retail.chat.RepositoryFlywayTest.xml",
+      "service": "chat-service",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 0.61
+    },
+    {
+      "layer": "단위",
+      "file": "chat-service--TEST-com.moa.retail.chat.StructuredLoggingTest.xml",
+      "service": "chat-service",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 1.523
+    },
+    {
+      "layer": "단위",
+      "file": "chat-service--TEST-com.moa.retail.chat.TitleServiceTest.xml",
+      "service": "chat-service",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 2.928
+    },
+    {
+      "layer": "단위",
+      "file": "chat-service--TEST-com.moa.retail.chat.TitleSpringAiGatewayTest.xml",
+      "service": "chat-service",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 4.53
+    },
+    {
+      "layer": "단위",
+      "file": "chat-service--TEST-com.moa.retail.chat.pii.PiiMaskerTest.xml",
+      "service": "chat-service",
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 0.791
+    },
+    {
+      "layer": "단위",
+      "file": "chat-service--TEST-com.moa.retail.chat.stream.ChatStreamServiceConnectionTest.xml",
+      "service": "chat-service",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 1.908
+    },
+    {
+      "layer": "단위",
+      "file": "retrieval-service--pytest.xml",
+      "service": "retrieval-service",
+      "total": 79,
+      "passed": 79,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 12.08
+    },
+    {
+      "layer": "단위",
+      "file": "web--vitest.xml",
+      "service": "web",
+      "total": 244,
+      "passed": 244,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "time": 0.956
+    }
+  ],
+  "coverage": {
+    "must_total": 31,
+    "must_verified": 0,
+    "must_full": 0,
+    "must_pct": 0.0,
+    "ac_total": 45,
+    "ac_verified": 0,
+    "unverified": [
+      {
+        "ac": "AC-FR01-1",
+        "fr": "FR-01",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S1-01",
+          "TS-S1-03",
+          "TS-S1-04",
+          "TS-CM-08",
+          "TS-CM-11"
+        ]
+      },
+      {
+        "ac": "AC-FR01-2",
+        "fr": "FR-01",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S1-01",
+          "TS-S1-04"
+        ]
+      },
+      {
+        "ac": "AC-FR02-1",
+        "fr": "FR-02",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S1-02",
+          "TS-S1-07"
+        ]
+      },
+      {
+        "ac": "AC-FR02-2",
+        "fr": "FR-02",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S1-02",
+          "TS-S1-05",
+          "TS-S1-06"
+        ]
+      },
+      {
+        "ac": "AC-FR03-1",
+        "fr": "FR-03",
+        "prio": "Should",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S1-01",
+          "TS-CM-21"
+        ]
+      },
+      {
+        "ac": "AC-FR04-1",
+        "fr": "FR-04",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S2-01",
+          "TS-S2-03",
+          "TS-S2-06",
+          "TS-S2-08",
+          "TS-CM-12"
+        ]
+      },
+      {
+        "ac": "AC-FR04-2",
+        "fr": "FR-04",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S2-04",
+          "TS-S2-08"
+        ]
+      },
+      {
+        "ac": "AC-FR04-3",
+        "fr": "FR-04",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S2-04",
+          "TS-S2-06"
+        ]
+      },
+      {
+        "ac": "AC-FR05-1",
+        "fr": "FR-05",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S2-01",
+          "TS-S2-02"
+        ]
+      },
+      {
+        "ac": "AC-FR05-2",
+        "fr": "FR-05",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S2-01",
+          "TS-S2-03",
+          "TS-S2-06",
+          "TS-S2-07"
+        ]
+      },
+      {
+        "ac": "AC-FR06-1",
+        "fr": "FR-06",
+        "prio": "Should",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S2-01",
+          "TS-S2-04",
+          "TS-S2-07"
+        ]
+      },
+      {
+        "ac": "AC-FR06-2",
+        "fr": "FR-06",
+        "prio": "Should",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S2-01",
+          "TS-S2-07"
+        ]
+      },
+      {
+        "ac": "AC-FR06-3",
+        "fr": "FR-06",
+        "prio": "Should",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S2-05"
+        ]
+      },
+      {
+        "ac": "AC-FR07-1",
+        "fr": "FR-07",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S3-01",
+          "TS-S3-03",
+          "TS-S3-04",
+          "TS-S3-06",
+          "TS-S3-08",
+          "TS-CM-08",
+          "TS-CM-12"
+        ]
+      },
+      {
+        "ac": "AC-FR07-2",
+        "fr": "FR-07",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S3-01",
+          "TS-S3-07"
+        ]
+      },
+      {
+        "ac": "AC-FR07-3",
+        "fr": "FR-07",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S3-01"
+        ]
+      },
+      {
+        "ac": "AC-FR08-1",
+        "fr": "FR-08",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S3-02",
+          "TS-S3-04",
+          "TS-S3-05",
+          "TS-S3-06",
+          "TS-CM-13"
+        ]
+      },
+      {
+        "ac": "AC-FR09-1",
+        "fr": "FR-09",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S4-01",
+          "TS-S4-07",
+          "TS-S4-09",
+          "TS-S4-10"
+        ]
+      },
+      {
+        "ac": "AC-FR09-2",
+        "fr": "FR-09",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S4-01",
+          "TS-S4-09",
+          "TS-S4-10"
+        ]
+      },
+      {
+        "ac": "AC-FR10-1",
+        "fr": "FR-10",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S4-01",
+          "TS-S4-04",
+          "TS-S4-09",
+          "TS-S4-10",
+          "TS-S4-11"
+        ]
+      },
+      {
+        "ac": "AC-FR10-2",
+        "fr": "FR-10",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S4-04",
+          "TS-S4-11",
+          "TS-CM-21"
+        ]
+      },
+      {
+        "ac": "AC-FR11-1",
+        "fr": "FR-11",
+        "prio": "Should",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S4-02",
+          "TS-S4-06"
+        ]
+      },
+      {
+        "ac": "AC-FR11-2",
+        "fr": "FR-11",
+        "prio": "Should",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S4-05"
+        ]
+      },
+      {
+        "ac": "AC-FR12-1",
+        "fr": "FR-12",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-05",
+          "TS-CM-09",
+          "TS-CM-15"
+        ]
+      },
+      {
+        "ac": "AC-FR12-2",
+        "fr": "FR-12",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-09"
+        ]
+      },
+      {
+        "ac": "AC-FR12-3",
+        "fr": "FR-12",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-09"
+        ]
+      },
+      {
+        "ac": "AC-FR13-1",
+        "fr": "FR-13",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S1-01",
+          "TS-CM-03",
+          "TS-CM-04",
+          "TS-CM-05",
+          "TS-CM-06",
+          "TS-CM-16",
+          "TS-CM-21",
+          "TS-CM-22",
+          "TS-CM-25"
+        ]
+      },
+      {
+        "ac": "AC-FR13-2",
+        "fr": "FR-13",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S1-01",
+          "TS-S3-01",
+          "TS-CM-03",
+          "TS-CM-04",
+          "TS-CM-16",
+          "TS-CM-20"
+        ]
+      },
+      {
+        "ac": "AC-FR13-3",
+        "fr": "FR-13",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-07",
+          "TS-CM-17",
+          "TS-CM-27"
+        ]
+      },
+      {
+        "ac": "AC-FR14-1",
+        "fr": "FR-14",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S1-01",
+          "TS-S1-04",
+          "TS-S1-05",
+          "TS-S2-01",
+          "TS-S3-01",
+          "TS-CM-09",
+          "TS-CM-18",
+          "TS-CM-21"
+        ]
+      },
+      {
+        "ac": "AC-FR14-2",
+        "fr": "FR-14",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-18"
+        ]
+      },
+      {
+        "ac": "AC-FR14-3",
+        "fr": "FR-14",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S1-08",
+          "TS-S3-02",
+          "TS-S3-06",
+          "TS-CM-13",
+          "TS-CM-18"
+        ]
+      },
+      {
+        "ac": "AC-FR15-1",
+        "fr": "FR-15",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-02",
+          "TS-CM-10",
+          "TS-CM-20"
+        ]
+      },
+      {
+        "ac": "AC-FR15-2",
+        "fr": "FR-15",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-01",
+          "TS-CM-02",
+          "TS-CM-10",
+          "TS-CM-26"
+        ]
+      },
+      {
+        "ac": "AC-FR16-1",
+        "fr": "FR-16",
+        "prio": "Should",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S1-01",
+          "TS-CM-02",
+          "TS-CM-10"
+        ]
+      },
+      {
+        "ac": "AC-FR16-2",
+        "fr": "FR-16",
+        "prio": "Should",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-02",
+          "TS-CM-10"
+        ]
+      },
+      {
+        "ac": "AC-FR17-1",
+        "fr": "FR-17",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-01",
+          "TS-CM-15"
+        ]
+      },
+      {
+        "ac": "AC-FR17-2",
+        "fr": "FR-17",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-01",
+          "TS-CM-19",
+          "TS-CM-24"
+        ]
+      },
+      {
+        "ac": "AC-FR17-3",
+        "fr": "FR-17",
+        "prio": "Must",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-01",
+          "TS-CM-15"
+        ]
+      },
+      {
+        "ac": "AC-FR18-1",
+        "fr": "FR-18",
+        "prio": "Should",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-11",
+          "TS-CM-23"
+        ]
+      },
+      {
+        "ac": "AC-FR18-2",
+        "fr": "FR-18",
+        "prio": "Should",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-11",
+          "TS-CM-23"
+        ]
+      },
+      {
+        "ac": "AC-FR19-1",
+        "fr": "FR-19",
+        "prio": "Could",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S4-01",
+          "TS-S4-03"
+        ]
+      },
+      {
+        "ac": "AC-FR19-2",
+        "fr": "FR-19",
+        "prio": "Could",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-S4-03",
+          "TS-S4-08"
+        ]
+      },
+      {
+        "ac": "AC-FR20-1",
+        "fr": "FR-20",
+        "prio": "Should",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-14",
+          "TS-CM-15"
+        ]
+      },
+      {
+        "ac": "AC-FR20-2",
+        "fr": "FR-20",
+        "prio": "Should",
+        "reason": "시나리오는 있으나 실행 결과 없음",
+        "scenarios": [
+          "TS-CM-14",
+          "TS-CM-15"
+        ]
+      }
+    ],
+    "partial": [
+      "AC-FR12-2"
+    ],
+    "unknown_ts": [],
+    "layer_mismatch": []
+  },
+  "scenarios": [
+    {
+      "id": "TS-S1-01",
+      "layer": "E2E",
+      "acs": [
+        "AC-FR01-1",
+        "AC-FR01-2",
+        "AC-FR03-1",
+        "AC-FR13-1",
+        "AC-FR13-2",
+        "AC-FR14-1",
+        "AC-FR16-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 4,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S1-02",
+      "layer": "E2E",
+      "acs": [
+        "AC-FR02-1",
+        "AC-FR02-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 2,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S1-03",
+      "layer": "통합",
+      "acs": [
+        "AC-FR01-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S1-04",
+      "layer": "통합",
+      "acs": [
+        "AC-FR01-1",
+        "AC-FR01-2",
+        "AC-FR14-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S1-05",
+      "layer": "단위",
+      "acs": [
+        "AC-FR02-2",
+        "AC-FR14-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S1-06",
+      "layer": "단위",
+      "acs": [
+        "AC-FR02-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S1-07",
+      "layer": "단위",
+      "acs": [
+        "AC-FR02-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S1-08",
+      "layer": "단위",
+      "acs": [
+        "AC-FR14-3"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S2-01",
+      "layer": "E2E",
+      "acs": [
+        "AC-FR04-1",
+        "AC-FR05-1",
+        "AC-FR05-2",
+        "AC-FR06-1",
+        "AC-FR06-2",
+        "AC-FR14-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 5,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S2-02",
+      "layer": "통합",
+      "acs": [
+        "AC-FR05-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S2-03",
+      "layer": "통합",
+      "acs": [
+        "AC-FR04-1",
+        "AC-FR05-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S2-04",
+      "layer": "통합",
+      "acs": [
+        "AC-FR04-2",
+        "AC-FR04-3",
+        "AC-FR06-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S2-05",
+      "layer": "통합",
+      "acs": [
+        "AC-FR06-3"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S2-06",
+      "layer": "단위",
+      "acs": [
+        "AC-FR04-1",
+        "AC-FR04-3",
+        "AC-FR05-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S2-07",
+      "layer": "단위",
+      "acs": [
+        "AC-FR05-2",
+        "AC-FR06-1",
+        "AC-FR06-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S2-08",
+      "layer": "단위",
+      "acs": [
+        "AC-FR04-1",
+        "AC-FR04-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S3-01",
+      "layer": "E2E",
+      "acs": [
+        "AC-FR07-1",
+        "AC-FR07-2",
+        "AC-FR07-3",
+        "AC-FR13-2",
+        "AC-FR14-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 3,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S3-02",
+      "layer": "통합",
+      "acs": [
+        "AC-FR08-1",
+        "AC-FR14-3"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S3-03",
+      "layer": "통합",
+      "acs": [
+        "AC-FR07-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S3-04",
+      "layer": "통합",
+      "acs": [
+        "AC-FR07-1",
+        "AC-FR08-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S3-05",
+      "layer": "단위",
+      "acs": [
+        "AC-FR08-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S3-06",
+      "layer": "단위",
+      "acs": [
+        "AC-FR07-1",
+        "AC-FR08-1",
+        "AC-FR14-3"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S3-07",
+      "layer": "단위",
+      "acs": [
+        "AC-FR07-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S3-08",
+      "layer": "단위",
+      "acs": [
+        "AC-FR07-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S4-01",
+      "layer": "E2E",
+      "acs": [
+        "AC-FR09-1",
+        "AC-FR09-2",
+        "AC-FR10-1",
+        "AC-FR19-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 4,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S4-02",
+      "layer": "E2E",
+      "acs": [
+        "AC-FR11-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 2,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S4-03",
+      "layer": "E2E",
+      "acs": [
+        "AC-FR19-1",
+        "AC-FR19-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 2,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S4-04",
+      "layer": "단위",
+      "acs": [
+        "AC-FR10-1",
+        "AC-FR10-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S4-05",
+      "layer": "단위",
+      "acs": [
+        "AC-FR11-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S4-06",
+      "layer": "단위",
+      "acs": [
+        "AC-FR11-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S4-07",
+      "layer": "단위",
+      "acs": [
+        "AC-FR09-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S4-08",
+      "layer": "단위",
+      "acs": [
+        "AC-FR19-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S4-09",
+      "layer": "통합",
+      "acs": [
+        "AC-FR09-1",
+        "AC-FR09-2",
+        "AC-FR10-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S4-10",
+      "layer": "단위",
+      "acs": [
+        "AC-FR09-1",
+        "AC-FR09-2",
+        "AC-FR10-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-S4-11",
+      "layer": "단위",
+      "acs": [
+        "AC-FR10-1",
+        "AC-FR10-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-01",
+      "layer": "E2E",
+      "acs": [
+        "AC-FR17-1",
+        "AC-FR17-2",
+        "AC-FR17-3",
+        "AC-FR15-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 5,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-02",
+      "layer": "E2E",
+      "acs": [
+        "AC-FR15-1",
+        "AC-FR15-2",
+        "AC-FR16-1",
+        "AC-FR16-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 4,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-03",
+      "layer": "통합",
+      "acs": [
+        "AC-FR13-1",
+        "AC-FR13-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-04",
+      "layer": "통합",
+      "acs": [
+        "AC-FR13-1",
+        "AC-FR13-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-05",
+      "layer": "통합",
+      "acs": [
+        "AC-FR12-1",
+        "AC-FR13-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-06",
+      "layer": "통합",
+      "acs": [
+        "AC-FR13-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-07",
+      "layer": "통합",
+      "acs": [
+        "AC-FR13-3"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-08",
+      "layer": "통합",
+      "acs": [
+        "AC-FR01-1",
+        "AC-FR07-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-09",
+      "layer": "통합",
+      "acs": [
+        "AC-FR12-1",
+        "AC-FR12-2",
+        "AC-FR12-3",
+        "AC-FR14-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-10",
+      "layer": "통합",
+      "acs": [
+        "AC-FR15-1",
+        "AC-FR15-2",
+        "AC-FR16-1",
+        "AC-FR16-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-11",
+      "layer": "통합",
+      "acs": [
+        "AC-FR18-1",
+        "AC-FR18-2",
+        "AC-FR01-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-12",
+      "layer": "통합",
+      "acs": [
+        "AC-FR07-1",
+        "AC-FR04-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-13",
+      "layer": "통합",
+      "acs": [
+        "AC-FR08-1",
+        "AC-FR14-3"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-14",
+      "layer": "통합",
+      "acs": [
+        "AC-FR20-1",
+        "AC-FR20-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-15",
+      "layer": "단위",
+      "acs": [
+        "AC-FR12-1",
+        "AC-FR17-1",
+        "AC-FR17-3",
+        "AC-FR20-1",
+        "AC-FR20-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-16",
+      "layer": "단위",
+      "acs": [
+        "AC-FR13-1",
+        "AC-FR13-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-17",
+      "layer": "단위",
+      "acs": [
+        "AC-FR13-3"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-18",
+      "layer": "단위",
+      "acs": [
+        "AC-FR14-1",
+        "AC-FR14-2",
+        "AC-FR14-3"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-19",
+      "layer": "단위",
+      "acs": [
+        "AC-FR17-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-20",
+      "layer": "단위",
+      "acs": [
+        "AC-FR13-2",
+        "AC-FR15-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-21",
+      "layer": "단위",
+      "acs": [
+        "AC-FR13-1",
+        "AC-FR03-1",
+        "AC-FR14-1",
+        "AC-FR10-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-22",
+      "layer": "단위",
+      "acs": [
+        "AC-FR13-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-23",
+      "layer": "단위",
+      "acs": [
+        "AC-FR18-1",
+        "AC-FR18-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-24",
+      "layer": "통합",
+      "acs": [
+        "AC-FR17-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-25",
+      "layer": "통합",
+      "acs": [
+        "AC-FR13-1"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-26",
+      "layer": "통합",
+      "acs": [
+        "AC-FR15-2"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 0,
+      "captures_found": 0,
+      "status": "결과 없음"
+    },
+    {
+      "id": "TS-CM-27",
+      "layer": "E2E",
+      "acs": [
+        "AC-FR13-3"
+      ],
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "captures_expected": 3,
+      "captures_found": 0,
+      "status": "결과 없음"
+    }
+  ],
+  "ac": [
+    {
+      "ac": "AC-FR01-1",
+      "fr": "FR-01",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S1-01",
+        "TS-S1-03",
+        "TS-S1-04",
+        "TS-CM-08",
+        "TS-CM-11"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR01-2",
+      "fr": "FR-01",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S1-01",
+        "TS-S1-04"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR02-1",
+      "fr": "FR-02",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S1-02",
+        "TS-S1-07"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR02-2",
+      "fr": "FR-02",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S1-02",
+        "TS-S1-05",
+        "TS-S1-06"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR03-1",
+      "fr": "FR-03",
+      "prio": "Should",
+      "scenarios": [
+        "TS-S1-01",
+        "TS-CM-21"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR04-1",
+      "fr": "FR-04",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S2-01",
+        "TS-S2-03",
+        "TS-S2-06",
+        "TS-S2-08",
+        "TS-CM-12"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR04-2",
+      "fr": "FR-04",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S2-04",
+        "TS-S2-08"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR04-3",
+      "fr": "FR-04",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S2-04",
+        "TS-S2-06"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR05-1",
+      "fr": "FR-05",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S2-01",
+        "TS-S2-02"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR05-2",
+      "fr": "FR-05",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S2-01",
+        "TS-S2-03",
+        "TS-S2-06",
+        "TS-S2-07"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR06-1",
+      "fr": "FR-06",
+      "prio": "Should",
+      "scenarios": [
+        "TS-S2-01",
+        "TS-S2-04",
+        "TS-S2-07"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR06-2",
+      "fr": "FR-06",
+      "prio": "Should",
+      "scenarios": [
+        "TS-S2-01",
+        "TS-S2-07"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR06-3",
+      "fr": "FR-06",
+      "prio": "Should",
+      "scenarios": [
+        "TS-S2-05"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR07-1",
+      "fr": "FR-07",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S3-01",
+        "TS-S3-03",
+        "TS-S3-04",
+        "TS-S3-06",
+        "TS-S3-08",
+        "TS-CM-08",
+        "TS-CM-12"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR07-2",
+      "fr": "FR-07",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S3-01",
+        "TS-S3-07"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR07-3",
+      "fr": "FR-07",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S3-01"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR08-1",
+      "fr": "FR-08",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S3-02",
+        "TS-S3-04",
+        "TS-S3-05",
+        "TS-S3-06",
+        "TS-CM-13"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR09-1",
+      "fr": "FR-09",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S4-01",
+        "TS-S4-07",
+        "TS-S4-09",
+        "TS-S4-10"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR09-2",
+      "fr": "FR-09",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S4-01",
+        "TS-S4-09",
+        "TS-S4-10"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR10-1",
+      "fr": "FR-10",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S4-01",
+        "TS-S4-04",
+        "TS-S4-09",
+        "TS-S4-10",
+        "TS-S4-11"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR10-2",
+      "fr": "FR-10",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S4-04",
+        "TS-S4-11",
+        "TS-CM-21"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR11-1",
+      "fr": "FR-11",
+      "prio": "Should",
+      "scenarios": [
+        "TS-S4-02",
+        "TS-S4-06"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR11-2",
+      "fr": "FR-11",
+      "prio": "Should",
+      "scenarios": [
+        "TS-S4-05"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR12-1",
+      "fr": "FR-12",
+      "prio": "Must",
+      "scenarios": [
+        "TS-CM-05",
+        "TS-CM-09",
+        "TS-CM-15"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR12-2",
+      "fr": "FR-12",
+      "prio": "Must",
+      "scenarios": [
+        "TS-CM-09"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": true
+    },
+    {
+      "ac": "AC-FR12-3",
+      "fr": "FR-12",
+      "prio": "Must",
+      "scenarios": [
+        "TS-CM-09"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR13-1",
+      "fr": "FR-13",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S1-01",
+        "TS-CM-03",
+        "TS-CM-04",
+        "TS-CM-05",
+        "TS-CM-06",
+        "TS-CM-16",
+        "TS-CM-21",
+        "TS-CM-22",
+        "TS-CM-25"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR13-2",
+      "fr": "FR-13",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S1-01",
+        "TS-S3-01",
+        "TS-CM-03",
+        "TS-CM-04",
+        "TS-CM-16",
+        "TS-CM-20"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR13-3",
+      "fr": "FR-13",
+      "prio": "Must",
+      "scenarios": [
+        "TS-CM-07",
+        "TS-CM-17",
+        "TS-CM-27"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR14-1",
+      "fr": "FR-14",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S1-01",
+        "TS-S1-04",
+        "TS-S1-05",
+        "TS-S2-01",
+        "TS-S3-01",
+        "TS-CM-09",
+        "TS-CM-18",
+        "TS-CM-21"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR14-2",
+      "fr": "FR-14",
+      "prio": "Must",
+      "scenarios": [
+        "TS-CM-18"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR14-3",
+      "fr": "FR-14",
+      "prio": "Must",
+      "scenarios": [
+        "TS-S1-08",
+        "TS-S3-02",
+        "TS-S3-06",
+        "TS-CM-13",
+        "TS-CM-18"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR15-1",
+      "fr": "FR-15",
+      "prio": "Must",
+      "scenarios": [
+        "TS-CM-02",
+        "TS-CM-10",
+        "TS-CM-20"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR15-2",
+      "fr": "FR-15",
+      "prio": "Must",
+      "scenarios": [
+        "TS-CM-01",
+        "TS-CM-02",
+        "TS-CM-10",
+        "TS-CM-26"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR16-1",
+      "fr": "FR-16",
+      "prio": "Should",
+      "scenarios": [
+        "TS-S1-01",
+        "TS-CM-02",
+        "TS-CM-10"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR16-2",
+      "fr": "FR-16",
+      "prio": "Should",
+      "scenarios": [
+        "TS-CM-02",
+        "TS-CM-10"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR17-1",
+      "fr": "FR-17",
+      "prio": "Must",
+      "scenarios": [
+        "TS-CM-01",
+        "TS-CM-15"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR17-2",
+      "fr": "FR-17",
+      "prio": "Must",
+      "scenarios": [
+        "TS-CM-01",
+        "TS-CM-19",
+        "TS-CM-24"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR17-3",
+      "fr": "FR-17",
+      "prio": "Must",
+      "scenarios": [
+        "TS-CM-01",
+        "TS-CM-15"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR18-1",
+      "fr": "FR-18",
+      "prio": "Should",
+      "scenarios": [
+        "TS-CM-11",
+        "TS-CM-23"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR18-2",
+      "fr": "FR-18",
+      "prio": "Should",
+      "scenarios": [
+        "TS-CM-11",
+        "TS-CM-23"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR19-1",
+      "fr": "FR-19",
+      "prio": "Could",
+      "scenarios": [
+        "TS-S4-01",
+        "TS-S4-03"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR19-2",
+      "fr": "FR-19",
+      "prio": "Could",
+      "scenarios": [
+        "TS-S4-03",
+        "TS-S4-08"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR20-1",
+      "fr": "FR-20",
+      "prio": "Should",
+      "scenarios": [
+        "TS-CM-14",
+        "TS-CM-15"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    },
+    {
+      "ac": "AC-FR20-2",
+      "fr": "FR-20",
+      "prio": "Should",
+      "scenarios": [
+        "TS-CM-14",
+        "TS-CM-15"
+      ],
+      "verified": false,
+      "reason": "시나리오는 있으나 실행 결과 없음",
+      "partial": false
+    }
+  ],
+  "captures": [
+    {
+      "scenario": "TS-S1-01",
+      "step": "01",
+      "name": "TS-S1-01_01_초기화면.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S1-01",
+      "step": "02",
+      "name": "TS-S1-01_02_진행상태.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S1-01",
+      "step": "03",
+      "name": "TS-S1-01_03_추천카드.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S1-01",
+      "step": "04",
+      "name": "TS-S1-01_04_피드백.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S1-02",
+      "step": "01",
+      "name": "TS-S1-02_01_질문전송.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S1-02",
+      "step": "02",
+      "name": "TS-S1-02_02_없음안내.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S2-01",
+      "step": "01",
+      "name": "TS-S2-01_01_질문전송.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S2-01",
+      "step": "02",
+      "name": "TS-S2-01_02_할인안내.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S2-01",
+      "step": "03",
+      "name": "TS-S2-01_03_진행중목록.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S2-01",
+      "step": "04",
+      "name": "TS-S2-01_04_상태필터.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S2-01",
+      "step": "05",
+      "name": "TS-S2-01_05_채널필터.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S3-01",
+      "step": "01",
+      "name": "TS-S3-01_01_질문전송.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S3-01",
+      "step": "02",
+      "name": "TS-S3-01_02_조항근거.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S3-01",
+      "step": "03",
+      "name": "TS-S3-01_03_조항원문.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S4-01",
+      "step": "01",
+      "name": "TS-S4-01_01_마케터모드.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S4-01",
+      "step": "02",
+      "name": "TS-S4-01_02_조건선택.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S4-01",
+      "step": "03",
+      "name": "TS-S4-01_03_3안결과.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S4-01",
+      "step": "04",
+      "name": "TS-S4-01_04_근거칩.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S4-02",
+      "step": "01",
+      "name": "TS-S4-02_01_배너선택.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S4-02",
+      "step": "02",
+      "name": "TS-S4-02_02_배너결과.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S4-03",
+      "step": "01",
+      "name": "TS-S4-03_01_생성비활성.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-S4-03",
+      "step": "02",
+      "name": "TS-S4-03_02_범위밖안내.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-CM-01",
+      "step": "01",
+      "name": "TS-CM-01_01_취소요청.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-CM-01",
+      "step": "02",
+      "name": "TS-CM-01_02_처리경로안내.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-CM-01",
+      "step": "03",
+      "name": "TS-CM-01_03_재고안내.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-CM-01",
+      "step": "04",
+      "name": "TS-CM-01_04_개인정보안내.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-CM-01",
+      "step": "05",
+      "name": "TS-CM-01_05_마스킹이력.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-CM-02",
+      "step": "01",
+      "name": "TS-CM-02_01_대화목록.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-CM-02",
+      "step": "02",
+      "name": "TS-CM-02_02_대화상세.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-CM-02",
+      "step": "03",
+      "name": "TS-CM-02_03_피드백필터.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-CM-02",
+      "step": "04",
+      "name": "TS-CM-02_04_시나리오비율.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-CM-27",
+      "step": "01",
+      "name": "TS-CM-27_01_질문전송.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-CM-27",
+      "step": "02",
+      "name": "TS-CM-27_02_오류표시.png",
+      "found": false
+    },
+    {
+      "scenario": "TS-CM-27",
+      "step": "03",
+      "name": "TS-CM-27_03_재시도성공.png",
+      "found": false
+    }
+  ],
+  "captures_expected": 34,
+  "captures_found": 0,
+  "extra_captures": [],
+  "duplicate_captures": [],
+  "defects": [],
+  "open_defects": 0,
+  "not_run": [
+    "통합",
+    "E2E"
+  ],
+  "risks": null,
+  "generated_at": "2026-11-14T20:05:39"
+}

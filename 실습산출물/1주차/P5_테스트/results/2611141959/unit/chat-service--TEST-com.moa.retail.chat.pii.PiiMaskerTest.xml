@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.moa.retail.chat.pii.PiiMaskerTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-11-14T11:02:48.484Z" hostname="DESKTOP-5O8M1KE" time="0.791">
+  <properties/>
+  <testcase name="[1] input = &quot;연락처는 010-1234-5678 입니다&quot;, secret = &quot;010-1234-5678&quot;, token = &quot;[전화번호]&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.074"/>
+  <testcase name="[2] input = &quot;집전화 02-345-6789 로 주세요&quot;, secret = &quot;02-345-6789&quot;, token = &quot;[전화번호]&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.002"/>
+  <testcase name="[3] input = &quot;메일 hong.gildong@example.com 로 보내 주세요&quot;, secret = &quot;hong.gildong@example.com&quot;, token = &quot;[이메일]&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.004"/>
+  <testcase name="[4] input = &quot;영수증은 a_b+c@test.co.kr 로&quot;, secret = &quot;a_b+c@test.co.kr&quot;, token = &quot;[이메일]&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.002"/>
+  <testcase name="[5] input = &quot;주민번호 900101-1234567 확인해 주세요&quot;, secret = &quot;900101-1234567&quot;, token = &quot;[주민등록번호]&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.001"/>
+  <testcase name="[6] input = &quot;제 주민등록번호는 0303034123456 이에요&quot;, secret = &quot;0303034123456&quot;, token = &quot;[주민등록번호]&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.001"/>
+  <testcase name="[7] input = &quot;카드 1234-5678-9012-3456 결제 취소&quot;, secret = &quot;1234-5678-9012-3456&quot;, token = &quot;[카드번호]&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.005"/>
+  <testcase name="[8] input = &quot;카드번호 1234 5678 9012 3456 입니다&quot;, secret = &quot;1234 5678 9012 3456&quot;, token = &quot;[카드번호]&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.005"/>
+  <testcase name="[9] input = &quot;주문번호: 20261114-000123 배송 언제 와요&quot;, secret = &quot;20261114-000123&quot;, token = &quot;[주문번호]&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.003"/>
+  <testcase name="[10] input = &quot;ORD-20261114001 주문 취소해 주세요&quot;, secret = &quot;ORD-20261114001&quot;, token = &quot;[주문번호]&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.002"/>
+  <testcase name="[11] input = &quot;서울특별시 강남구 테헤란로 123 으로 보내 주세요&quot;, secret = &quot;서울특별시 강남구 테헤란로 123&quot;, token = &quot;[주소]&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.006"/>
+  <testcase name="[12] input = &quot;경기도 성남시 분당구 판교역로 235 에 살아요&quot;, secret = &quot;경기도 성남시 분당구 판교역로 235&quot;, token = &quot;[주소]&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.002"/>
+  <testcase name="[1] input = &quot;여름 출근용 린넨 셔츠 5만 원 이하로 추천해 줘&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.001"/>
+  <testcase name="[2] input = &quot;P-1023 린넨 셔츠, 여름 세일 20% 넣어서 인스타 캡션 3개&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.002"/>
+  <testcase name="[3] input = &quot;온라인에서 산 걸 매장에서 반품할 수 있어?&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.003"/>
+  <testcase name="[4] input = &quot;45000원짜리 셔츠 2개면 얼마야&quot;" classname="com.moa.retail.chat.pii.PiiMaskerTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
