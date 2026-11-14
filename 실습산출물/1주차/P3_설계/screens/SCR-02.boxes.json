@@ -29,15 +29,15 @@
       "w": 403,
       "h": 171
     },
-    "promo-status": {
+    "promo-card-PR-2026-11D>promo-status": {
       "x": 119,
-      "y": 182,
+      "y": 380,
       "w": 50,
       "h": 18
     },
-    "promo-discount": {
+    "promo-card-PR-2026-11D>promo-discount": {
       "x": 119,
-      "y": 235,
+      "y": 433,
       "w": 373,
       "h": 26
     }

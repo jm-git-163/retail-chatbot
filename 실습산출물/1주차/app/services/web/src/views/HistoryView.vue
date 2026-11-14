@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { api } from '@/api/client'
 import type { Conversation, FeedbackItem, FeedbackStat, Message } from '@/api/types'
+import { fmtKst } from '@/utils/time'
 
 // SCR-04 대화 이력·피드백 관리 — FR-15·16, GET /api/chat/conversations · …/messages · /api/chat/feedback · /stats
 const conversations = ref<Conversation[]>([])
@@ -20,7 +21,7 @@ onMounted(async () => {
   if (conversations.value[0]) await open(conversations.value[0].id)
 })
 const shownFeedback = computed(() => feedback.value.filter((f) => rating.value === 'all' || f.rating === rating.value))
-const fmt = (s: string) => s.replace('T', ' ').slice(0, 16)
+const fmt = (s: string) => fmtKst(s)
 </script>
 
 <template>
@@ -51,7 +52,7 @@ const fmt = (s: string) => s.replace('T', ' ').slice(0, 16)
       <div data-testid="feedback-table">
         <div class="table-head">
           <h2>피드백</h2>
-          <select v-model="rating" data-testid="feedback-filter">
+          <select v-model="rating" aria-label="피드백 평가 필터" data-testid="feedback-filter">
             <option value="all">전체</option><option value="up">👍</option><option value="down">👎</option>
           </select>
         </div>

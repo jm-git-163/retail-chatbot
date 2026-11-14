@@ -17,29 +17,35 @@
       "w": 54,
       "h": 20
     },
-    "msg-user": {
+    "turn-1>msg-user": {
       "x": 1000,
       "y": 142,
       "w": 319,
       "h": 45
     },
-    "msg-assistant": {
-      "x": 121,
-      "y": 197,
-      "w": 863,
-      "h": 233
+    "turn-2>msg-text": {
+      "x": 136,
+      "y": 208,
+      "w": 833,
+      "h": 74
     },
-    "product-cards": {
+    "turn-2>product-cards": {
       "x": 136,
       "y": 292,
       "w": 833,
       "h": 80
     },
-    "feedback": {
+    "turn-2>feedback": {
       "x": 136,
       "y": 380,
       "w": 833,
       "h": 39
+    },
+    "turn-4>citation-list": {
+      "x": 136,
+      "y": 563,
+      "w": 833,
+      "h": 27
     },
     "chat-input": {
       "x": 104,

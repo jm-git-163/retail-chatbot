@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { api } from '@/api/client'
+import { api, MOCK } from '@/api/client'
 import { TODAY, promoStatus } from '@/mocks/server'
 import type { Product, Promotion } from '@/api/types'
+
+// 실연동에서는 서버가 준 active(진행 중)를 쓰고, 종료/예정 구분만 기준일로 계산한다. 목업은 기준일(TODAY)로 모두 계산.
+const statusOf = (p: Promotion) => (!MOCK && p.active ? 'active' : promoStatus(p))
 import categories from '@seed/categories.json'
 
 // SCR-02 프로모션 목록 — FR-04·05·06, GET /api/catalog/promotions
@@ -18,7 +21,7 @@ onMounted(async () => {
 })
 const shown = computed(() =>
   promos.value.filter((p) => (channel.value === 'all' || p.channel === channel.value || p.channel === 'all')
-    && (status.value === 'all' || promoStatus(p) === status.value)),
+    && (status.value === 'all' || statusOf(p) === status.value)),
 )
 const catName = (id: string) => (categories as { id: string; name: string }[]).find((c) => c.id === id)?.name ?? id
 const prodName = (id: string) => products.value.find((p) => p.id === id)?.name ?? id
@@ -29,7 +32,7 @@ const discount = (p: Promotion) => (p.discount_type === 'percent' ? `${p.discoun
   <section class="promos" data-testid="scr-02">
     <div class="page-head">
       <h1>프로모션</h1>
-      <span class="muted">기준일 {{ TODAY }} (KST)</span>
+      <span class="muted">기준일 {{ MOCK ? TODAY : '오늘' }} (KST)</span>
     </div>
     <div class="filters" data-testid="promo-filters">
       <label>채널
@@ -47,7 +50,7 @@ const discount = (p: Promotion) => (p.discount_type === 'percent' ? `${p.discoun
     <div class="promo-grid" data-testid="promo-list">
       <article v-for="p in shown" :key="p.id" class="promo" :data-testid="`promo-card-${p.id}`">
         <header>
-          <span class="badge" :class="promoStatus(p)" data-testid="promo-status">{{ LABEL[promoStatus(p)] }}</span>
+          <span class="badge" :class="statusOf(p)" data-testid="promo-status">{{ LABEL[statusOf(p)] }}</span>
           <span class="badge ch">{{ CH[p.channel] }}</span>
           <span v-if="p.stackable" class="badge ok">중복 가능</span>
         </header>
@@ -55,7 +58,7 @@ const discount = (p: Promotion) => (p.discount_type === 'percent' ? `${p.discoun
         <div class="discount" data-testid="promo-discount">{{ discount(p) }} 할인</div>
         <div class="period">{{ p.starts_on }} ~ {{ p.ends_on }}</div>
         <div class="targets">
-          대상: {{ [...p.category_ids.map(catName), ...p.product_ids.map(prodName)].join(', ') }}
+          대상: {{ [...(p.category_ids ?? []).map(catName), ...(p.product_ids ?? []).map(prodName)].join(', ') }}
         </div>
         <div class="muted small">{{ p.conditions }} · {{ p.id }}</div>
       </article>

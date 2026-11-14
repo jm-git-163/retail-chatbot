@@ -2,27 +2,98 @@
   "_comment": "W1-P3-03 화면설계서 정본. 캡처(app/services/web/tests/capture.spec.ts)와 PPT 생성기(app/tools/gen_screen_spec_pptx.py)가 함께 읽는다. testid 는 화면 코드의 data-testid 와 같아야 한다(생성기 --verify 가 캡처 좌표 파일과 대조).",
   "title": "화면설계서 — 리테일·홍보 챗봇 MVP",
   "doc_id": "W1-P3-03",
-  "viewport": [1440, 900],
+  "viewport": [
+    1440,
+    900
+  ],
   "screens": [
     {
       "id": "SCR-01",
       "name": "고객 채팅",
       "path": "/chat",
       "actor": "고객(P-01·P-02)",
-      "state": "샘플 질문 1(린넨 셔츠 추천) 전송 후 스트림 완료 상태",
+      "state": "샘플 질문 1(린넨 셔츠 추천, S1) → 샘플 질문 3(매장 반품, S3) 두 번 보낸 뒤 완료 상태",
       "components": [
-        {"no": 1, "element": "모드 전환", "testid": "mode-toggle", "desc": "고객/마케터 모드 전환. 바꾸면 대화를 새로 시작"},
-        {"no": 2, "element": "진행 상태 칩", "testid": "agent-chip", "desc": "agent 이벤트의 노드를 사람이 읽는 말로 표시(질문 분류 중 → 상품 찾는 중 → 근거 검증 중)"},
-        {"no": 3, "element": "사용자 말풍선", "testid": "msg-user", "desc": "보낸 질문(개인정보는 서버에서 마스킹 저장)"},
-        {"no": 4, "element": "답변 말풍선", "testid": "msg-assistant", "desc": "critic을 통과한 문장 단위 token을 이어 붙인다. reset 이벤트면 지우고 다시 받는다"},
-        {"no": 5, "element": "추천 상품 카드", "testid": "product-cards", "desc": "citation(kind=product).card — 상품명·가격·소재·상품 ID"},
-        {"no": 6, "element": "피드백 버튼", "testid": "feedback", "desc": "👍/👎 — done의 message_id로 저장, 시나리오(intent) 표시"},
-        {"no": 7, "element": "입력창", "testid": "chat-input", "desc": "질문 입력(개인정보 입력 금지 안내 문구)"},
-        {"no": 8, "element": "보내기", "testid": "chat-send", "desc": "POST /api/chat/stream 시작, 스트림 중에는 비활성"}
+        {
+          "no": 1,
+          "element": "모드 전환",
+          "testid": "mode-toggle",
+          "desc": "고객/마케터 모드 전환. 대화가 있으면 확인 후 새로 시작"
+        },
+        {
+          "no": 2,
+          "element": "진행 상태 칩",
+          "testid": "agent-chip",
+          "desc": "agent 이벤트의 노드를 사람이 읽는 말로 표시(질문 분류 중 → 상품 찾는 중 → 근거 검증 중)"
+        },
+        {
+          "no": 3,
+          "element": "사용자 말풍선",
+          "scope": "turn-1",
+          "testid": "msg-user",
+          "desc": "보낸 질문(서버는 개인정보를 마스킹해 저장)"
+        },
+        {
+          "no": 4,
+          "element": "답변 본문",
+          "scope": "turn-2",
+          "testid": "msg-text",
+          "desc": "critic을 통과한 문장 단위 token을 이어 붙임. reset이면 지우고 다시 받음"
+        },
+        {
+          "no": 5,
+          "element": "추천 상품 카드",
+          "scope": "turn-2",
+          "testid": "product-cards",
+          "desc": "citation(kind=product).card — 상품명·가격·소재·상품 ID"
+        },
+        {
+          "no": 6,
+          "element": "피드백 버튼",
+          "scope": "turn-2",
+          "testid": "feedback",
+          "desc": "👍/👎(aria-pressed) — done의 message_id로 저장, 시나리오(intent) 표시"
+        },
+        {
+          "no": 7,
+          "element": "출처 칩",
+          "scope": "turn-4",
+          "testid": "citation-list",
+          "desc": "citation(kind=policy 등) — 문서명·조항, 마우스를 올리면 조항 원문 일부"
+        },
+        {
+          "no": 8,
+          "element": "입력창",
+          "testid": "chat-input",
+          "desc": "질문 입력(aria-label, 개인정보 입력 금지 안내)"
+        },
+        {
+          "no": 9,
+          "element": "보내기",
+          "testid": "chat-send",
+          "desc": "POST /api/chat/stream 시작, 스트림 중에는 비활성"
+        }
       ],
-      "events": ["보내기 → 스트림 시작(agent·token·citation·done)", "error 이벤트 → '다시 시도' 버튼(AC-FR13-3)", "👍/👎 → 피드백 저장", "출처 칩(정책 근거) 마우스 오버 → 조항 원문 일부"],
-      "apis": ["POST /api/chat/stream (SSE)", "POST /api/chat/feedback"],
-      "frs": ["FR-01", "FR-03", "FR-13", "FR-14", "FR-15", "FR-16", "FR-17", "FR-20"]
+      "events": [
+        "보내기 → 스트림 시작(agent·token·citation·done)",
+        "error 이벤트 → '다시 시도' 버튼으로 같은 요청 재전송(AC-FR13-3)",
+        "👍/👎 → 피드백 저장(다시 누르면 덮어씀)",
+        "출처 칩 마우스 오버 → 조항 원문 일부"
+      ],
+      "apis": [
+        "POST /api/chat/stream (SSE)",
+        "POST /api/chat/feedback"
+      ],
+      "frs": [
+        "FR-01",
+        "FR-03",
+        "FR-13",
+        "FR-14",
+        "FR-15",
+        "FR-16",
+        "FR-17",
+        "FR-20"
+      ]
     },
     {
       "id": "SCR-02",
@@ -31,16 +102,58 @@
       "actor": "고객(P-01)·마케터(P-03)",
       "state": "상태 필터 '진행 중'(기본), 기준일 2026-11-14",
       "components": [
-        {"no": 1, "element": "채널 필터", "testid": "promo-filter-channel", "desc": "전체·온라인·매장(전 채널 프로모션은 모두에 포함)"},
-        {"no": 2, "element": "상태 필터", "testid": "promo-filter-status", "desc": "진행 중·종료·예정 — 시작일 00:00 ~ 종료일 23:59:59 KST 기준(AC-FR05-1)"},
-        {"no": 3, "element": "건수", "testid": "promo-count", "desc": "필터 결과 건수"},
-        {"no": 4, "element": "프로모션 카드", "testid": "promo-card-PR-2026-11D", "desc": "할인율/금액·기간·대상(카테고리·상품)·중복 가능 여부·조건"},
-        {"no": 5, "element": "상태 배지", "testid": "promo-status", "desc": "진행 중/종료/예정"},
-        {"no": 6, "element": "할인 표시", "testid": "promo-discount", "desc": "percent면 %, amount면 원"}
+        {
+          "no": 1,
+          "element": "채널 필터",
+          "testid": "promo-filter-channel",
+          "desc": "전체·온라인·매장(전 채널 프로모션은 모두에 포함)"
+        },
+        {
+          "no": 2,
+          "element": "상태 필터",
+          "testid": "promo-filter-status",
+          "desc": "진행 중·종료·예정 — 시작일 00:00 ~ 종료일 23:59:59 KST(AC-FR05-1)"
+        },
+        {
+          "no": 3,
+          "element": "건수",
+          "testid": "promo-count",
+          "desc": "필터 결과 건수"
+        },
+        {
+          "no": 4,
+          "element": "프로모션 카드",
+          "testid": "promo-card-PR-2026-11D",
+          "desc": "할인율/금액·기간·대상(카테고리·상품)·중복 가능 여부·조건"
+        },
+        {
+          "no": 5,
+          "element": "상태 배지",
+          "scope": "promo-card-PR-2026-11D",
+          "testid": "promo-status",
+          "desc": "진행 중/종료/예정(실연동은 서버 active 사용)"
+        },
+        {
+          "no": 6,
+          "element": "할인 표시",
+          "scope": "promo-card-PR-2026-11D",
+          "testid": "promo-discount",
+          "desc": "percent면 %, amount면 원"
+        }
       ],
-      "events": ["필터 변경 → 목록 즉시 갱신(클라이언트 필터)"],
-      "apis": ["GET /api/catalog/promotions", "GET /api/catalog/products(대상 상품 이름)"],
-      "frs": ["FR-04", "FR-05", "FR-06", "FR-18"]
+      "events": [
+        "필터 변경 → 목록 즉시 갱신(클라이언트 필터)"
+      ],
+      "apis": [
+        "GET /api/catalog/promotions",
+        "GET /api/catalog/products(대상 상품 이름)"
+      ],
+      "frs": [
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-18"
+      ]
     },
     {
       "id": "SCR-03",
@@ -49,19 +162,76 @@
       "actor": "마케터(P-03)",
       "state": "마케터 모드, P-1023 · 인스타그램 · 산뜻 · 짧게 → 3안 생성 완료(통과·재생성 후 통과·제외)",
       "components": [
-        {"no": 1, "element": "상품 선택", "testid": "studio-product", "desc": "카탈로그 상품(사실 고정의 기준)"},
-        {"no": 2, "element": "채널", "testid": "studio-channel", "desc": "인스타그램 캡션 / 웹 배너(공백 포함 30자, AC-FR11-1)"},
-        {"no": 3, "element": "톤", "testid": "studio-tone", "desc": "브랜드 톤 가이드의 기본·산뜻·차분"},
-        {"no": 4, "element": "길이", "testid": "studio-length", "desc": "short·medium·long(ChatRequest.length)"},
-        {"no": 5, "element": "생성", "testid": "studio-generate", "desc": "user_type=marketer로 스트림 요청. 고객 모드에서는 비활성(AC-FR19-1·2)"},
-        {"no": 6, "element": "안 1(통과)", "testid": "variant-1", "desc": "token.variant=1 을 이어 붙임, 글자 수 표시"},
-        {"no": 7, "element": "안 2(재생성 후 통과)", "testid": "variant-2", "desc": "critic retry 후 통과(variants[2].status=regenerated)"},
-        {"no": 8, "element": "안 3(제외)", "testid": "variant-3", "desc": "재생성 후에도 위반 → 문구 비노출, 불일치 경고 표시(AC-FR10-2·11-2)"},
-        {"no": 9, "element": "근거 칩", "testid": "studio-citations", "desc": "상품·프로모션·브랜드 가이드 근거 ID"}
+        {
+          "no": 1,
+          "element": "상품 선택",
+          "testid": "studio-product",
+          "desc": "카탈로그 상품(사실 고정의 기준)"
+        },
+        {
+          "no": 2,
+          "element": "채널",
+          "testid": "studio-channel",
+          "desc": "인스타그램 캡션 / 웹 배너(공백 포함 30자, AC-FR11-1)"
+        },
+        {
+          "no": 3,
+          "element": "톤",
+          "testid": "studio-tone",
+          "desc": "브랜드 톤 가이드의 기본·산뜻·차분"
+        },
+        {
+          "no": 4,
+          "element": "길이",
+          "testid": "studio-length",
+          "desc": "short·medium·long(ChatRequest.length). 웹 배너면 비활성(30자 규격 우선)"
+        },
+        {
+          "no": 5,
+          "element": "생성",
+          "testid": "studio-generate",
+          "desc": "user_type=marketer로 스트림 요청. 고객 모드에서는 비활성(AC-FR19-1·2)"
+        },
+        {
+          "no": 6,
+          "element": "안 1(통과)",
+          "testid": "variant-1",
+          "desc": "token.variant=1 을 이어 붙임, 글자 수 표시. 목업도 채널·기간·상품명·길이 규칙을 검사"
+        },
+        {
+          "no": 7,
+          "element": "안 2(재생성 후 통과)",
+          "testid": "variant-2",
+          "desc": "critic retry 후 통과(variants[2].status=regenerated)"
+        },
+        {
+          "no": 8,
+          "element": "안 3(제외)",
+          "testid": "variant-3",
+          "desc": "재생성 후에도 위반 → 문구 비노출, 불일치 경고 표시(AC-FR10-2·11-2)"
+        },
+        {
+          "no": 9,
+          "element": "근거 칩",
+          "testid": "studio-citation-list",
+          "desc": "근거 ID + 제목(상품·프로모션·브랜드 가이드, AC-FR09-2)"
+        }
       ],
-      "events": ["3안 생성 → agent(copywriter_agent·critic·retry)·token(variant)·citation·done(variants)", "모드 전환 안내(고객 모드)"],
-      "apis": ["POST /api/chat/stream (user_type=marketer, channel·tone·length)", "GET /api/catalog/products"],
-      "frs": ["FR-09", "FR-10", "FR-11", "FR-19"]
+      "events": [
+        "3안 생성 → agent(copywriter_agent·critic·retry)·token(variant)·citation·done(variants·warnings)",
+        "error → 다시 시도(AC-FR13-3), 3안 모두 제외 → 안내(needs_check)",
+        "모드 전환 안내(고객 모드)"
+      ],
+      "apis": [
+        "POST /api/chat/stream (user_type=marketer, channel·tone·length)",
+        "GET /api/catalog/products"
+      ],
+      "frs": [
+        "FR-09",
+        "FR-10",
+        "FR-11",
+        "FR-19"
+      ]
     },
     {
       "id": "SCR-04",
@@ -70,15 +240,57 @@
       "actor": "운영자·마케터",
       "state": "목업 대화 4건, 첫 대화 선택, 피드백 필터 '전체'",
       "components": [
-        {"no": 1, "element": "대화 목록", "testid": "conversation-list", "desc": "최근순, 제목(chat-small 요약)·시각·사용자 유형"},
-        {"no": 2, "element": "대화 상세", "testid": "conversation-detail", "desc": "메시지 시간순(AC-FR15-2), 답변의 시나리오·평가"},
-        {"no": 3, "element": "피드백 필터", "testid": "feedback-filter", "desc": "전체·👍·👎"},
-        {"no": 4, "element": "피드백 표", "testid": "feedback-table", "desc": "시각·시나리오·평가·답변 앞부분(마스킹된 값)"},
-        {"no": 5, "element": "시나리오별 비율", "testid": "feedback-stats", "desc": "intent별 👍·👎·비율(AC-FR16-2), 표본이 적으면 참고 지표"}
+        {
+          "no": 1,
+          "element": "대화 목록",
+          "testid": "conversation-list",
+          "desc": "최근순, 제목(chat-small 요약)·시각·사용자 유형"
+        },
+        {
+          "no": 2,
+          "element": "대화 상세",
+          "testid": "conversation-detail",
+          "desc": "메시지 시간순(AC-FR15-2), 답변의 시나리오·평가"
+        },
+        {
+          "no": 3,
+          "element": "피드백 필터",
+          "testid": "feedback-filter",
+          "desc": "전체·👍·👎"
+        },
+        {
+          "no": 4,
+          "element": "피드백 표",
+          "testid": "feedback-table",
+          "desc": "시각·시나리오·평가·답변 앞부분(마스킹된 값)"
+        },
+        {
+          "no": 5,
+          "element": "시나리오별 비율",
+          "testid": "feedback-stats",
+          "desc": "intent별 👍·👎·비율(AC-FR16-2), 표본이 적으면 참고 지표"
+        }
       ],
-      "events": ["대화 클릭 → 메시지 조회", "필터 변경 → 표 갱신"],
-      "apis": ["GET /api/chat/conversations", "GET /api/chat/conversations/{id}/messages", "GET /api/chat/feedback", "GET /api/chat/feedback/stats"],
-      "frs": ["FR-15", "FR-16"]
+      "events": [
+        "대화 클릭 → 메시지 조회",
+        "필터 변경 → 표 갱신"
+      ],
+      "apis": [
+        "GET /api/chat/conversations",
+        "GET /api/chat/conversations/{id}/messages",
+        "GET /api/chat/feedback",
+        "GET /api/chat/feedback/stats"
+      ],
+      "frs": [
+        "FR-15",
+        "FR-16"
+      ]
     }
+  ],
+  "version": "v0.2",
+  "date": "2026-11-14",
+  "history": [
+    "v0.1 최초 작성(화면 4개)",
+    "v0.2 qc-chief 반려 반영 — 마커를 이미지 밖으로, 출처 칩 추가, SCR-03 목업 규칙 검사, testid 범위(scope)"
   ]
 }

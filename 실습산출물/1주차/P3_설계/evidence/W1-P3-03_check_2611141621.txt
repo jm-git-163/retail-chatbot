@@ -1,0 +1,86 @@
+# W1-P3-03 개정1 RUN_TS=2611141621
+$ npm --prefix app/services/web run build
+
+> retail-chatbot-web@0.1.0 build
+> vue-tsc --noEmit && vite build
+
+vite v6.0.7 building for production...
+transforming...
+✓ 48 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.31 kB
+dist/assets/index-ucYwlmEH.css    6.49 kB │ gzip:  1.78 kB
+dist/assets/index-B2dCaqD3.js   134.05 kB │ gzip: 52.44 kB
+✓ built in 1.17s
+exit=0
+
+$ npm --prefix app/services/web test  (Vitest 3.0.5 단위 테스트)
+ ✓ tests/unit/copy.test.ts (183 tests) 73ms
+ ✓ tests/unit/events.test.ts (8 tests) 6ms
+ Test Files  2 passed (2)
+      Tests  191 passed (191)
+exit=0
+
+$ npm --prefix app/services/web run capture  (Playwright 1.49.1, 1440×900, 구성요소 count=1·visible·inViewport·bbox 단언 + 오류→재시도 경로)
+  ✓  1 capture.spec.ts:50:3 › SCR-01 캡처 (5.4s)
+  ✓  2 capture.spec.ts:50:3 › SCR-02 캡처 (914ms)
+  ✓  3 capture.spec.ts:50:3 › SCR-03 캡처 (4.1s)
+  ✓  4 capture.spec.ts:50:3 › SCR-04 캡처 (853ms)
+  ✓  5 capture.spec.ts:74:1 › SCR-01 오류 → 다시 시도 경로 (2.3s)
+  5 passed (18.6s)
+exit=0
+
+## 캡처 음성 시험(CAPTURE_TAMPER, 산출물 덮어쓰지 않음) → 실패해야 정상
+### chat-send-offscreen
+    Error: SCR-01 chat-send 가 뷰포트 안에 완전히 있어야 함
+  1 failed
+### agent-chip-hidden
+    Error: SCR-01 agent-chip 가 보여야 함
+  1 failed
+
+$ uv run --with python-pptx==1.0.2 app/tools/gen_screen_spec_pptx.py
+생성: P3_설계\W1-P3-03_화면설계서.pptx (슬라이드 6)
+$ uv run --with python-pptx==1.0.2 app/tools/gen_screen_spec_pptx.py --verify
+# verify — W1-P3-03_화면설계서.pptx
+
+| 검사 | 결과 | 값 |
+|---|---|---|
+| 슬라이드 수 = 2 + 화면 수 | PASS | 6 (기대 6) |
+| 표지(제목·문서 ID·버전·작성일·변경 이력) | PASS | OK |
+| 화면 목록(화면 ID 행 = 명세) | PASS | ['SCR-01', 'SCR-02', 'SCR-03', 'SCR-04'] |
+| SCR-01 슬라이드 | PASS | 이미지 해시 일치 · 표 9행 · 배지 9(이미지 밖·겹침 없음) · 테두리·지시선 일치 · 이벤트/API/FR 일치 |
+| SCR-02 슬라이드 | PASS | 이미지 해시 일치 · 표 6행 · 배지 6(이미지 밖·겹침 없음) · 테두리·지시선 일치 · 이벤트/API/FR 일치 |
+| SCR-03 슬라이드 | PASS | 이미지 해시 일치 · 표 9행 · 배지 9(이미지 밖·겹침 없음) · 테두리·지시선 일치 · 이벤트/API/FR 일치 |
+| SCR-04 슬라이드 | PASS | 이미지 해시 일치 · 표 5행 · 배지 5(이미지 밖·겹침 없음) · 테두리·지시선 일치 · 이벤트/API/FR 일치 |
+
+| 슬라이드 | 화면 | 이미지 | 표 행 | 번호 배지 |
+|---|---|---|---|---|
+| 1 | 표지 | - | - | - |
+| 2 | 화면 목록 | - | - | - |
+| 3 | SCR-01 | 1 | 9 | 9 |
+| 4 | SCR-02 | 1 | 6 | 6 |
+| 5 | SCR-03 | 1 | 9 | 9 |
+| 6 | SCR-04 | 1 | 5 | 5 |
+
+종합: PASS
+exit=0
+
+$ uv run --with python-pptx==1.0.2 app/tools/test_gen_screen_spec.py  (검증기 음성 시험)
+| 사례 | 기대 | 결과 |
+|---|---|---|
+| 원본 | PASS | PASS |
+| Q1 배지 전부 (0,0) | FAIL | FAIL |
+| Q2 배지 번호 전부 1 | FAIL | FAIL |
+| Q3 SCR-01에 SCR-02 이미지 | FAIL | FAIL |
+| Q4 이벤트/API/FR 내용 비움 | FAIL | FAIL |
+| Q5 배지 슬라이드 밖 | FAIL | FAIL |
+| N1 배지를 캡처 위로(가림) | FAIL | FAIL |
+| N2 테두리 위치 어긋남 | FAIL | FAIL |
+| N3 표 삭제 | FAIL | FAIL |
+| N4 배지 1개 삭제 | FAIL | FAIL |
+| N5 화면 슬라이드 삭제 | FAIL | FAIL |
+| N6 표지 버전·작성일 삭제 | FAIL | FAIL |
+
+종합: PASS
+exit=0

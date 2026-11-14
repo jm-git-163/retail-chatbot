@@ -1,5 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 
 const seedDir = fileURLToPath(new URL('../../data/seed', import.meta.url))
@@ -13,6 +13,7 @@ export default defineConfig({
       '@seed': seedDir,
     },
   },
+  test: { include: ['tests/unit/**/*.test.ts'] },
   server: {
     port: 5173,
     strictPort: true,

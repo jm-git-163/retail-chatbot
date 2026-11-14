@@ -111,8 +111,8 @@ export interface Promotion {
   channel: 'online' | 'store' | 'all'
   stackable: boolean
   conditions?: string
-  product_ids: string[]
-  category_ids: string[]
+  product_ids?: string[]   // catalog.yaml 에서 선택 필드 — 쓰는 곳은 ?? [] 로 처리
+  category_ids?: string[]
   active?: boolean
 }
 
