@@ -1,0 +1,59 @@
+﻿RUN_TS=2611141420
+## gh repo view
+{"name":"retail-chatbot","visibility":"PRIVATE"}
+## git check-ignore .env
+.env
+## git ls-files | Select-String '\.env$' (empty = PASS)
+count=0
+## CLAUDE.md rules
+R-1 : True
+R-2 : True
+R-3 : True
+R-4 : True
+R-5 : True
+R-6 : True
+R-7 : True
+R-8 : True
+R-9 : True
+R-10 : True
+R-11 : True
+## 1주차 folders
+P1_기획 : True
+P2_분석 : True
+P3_설계 : True
+P4_개발 : True
+P5_테스트 : True
+P6_빌드 : True
+P7_배포 : True
+P8_검증 : True
+app : True
+00_산출물목록.md : True
+P3_설계\api : True
+P3_설계\adr : True
+P3_설계\screens : True
+P5_테스트\results : True
+P8_검증\e2e : True
+app\services\web : True
+app\services\api-gateway : True
+app\services\chat-service : True
+app\services\catalog-service : True
+app\services\agent-orchestrator : True
+app\services\retrieval-service : True
+app\platform\k8s\base : True
+app\platform\k8s\overlays\local : True
+app\platform\litellm : True
+app\platform\data : True
+app\data\seed : True
+app\tests\integration : True
+app\tests\e2e : True
+app\tools : True
+app\scripts : True
+## .gitignore build entries
+build/ : True
+target/ : True
+node_modules/ : True
+.venv/ : True
+dist/ : True
+## remote / sync
+origin	https://github.com/jm-git-163/retail-chatbot.git (fetch)
+## main...origin/main
