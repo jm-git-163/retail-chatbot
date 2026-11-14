@@ -6,6 +6,9 @@
     "brand_id": "B-MOA",
     "price": 39000,
     "material": "면 100%",
+    "materials": [
+      "면"
+    ],
     "colors": [
       "화이트",
       "스카이블루"
@@ -25,6 +28,9 @@
     "brand_id": "B-MOA",
     "price": 42000,
     "material": "면 100%",
+    "materials": [
+      "면"
+    ],
     "colors": [
       "네이비 스트라이프"
     ],
@@ -44,6 +50,9 @@
     "brand_id": "B-LINO",
     "price": 36000,
     "material": "린넨 100%",
+    "materials": [
+      "린넨"
+    ],
     "colors": [
       "베이지",
       "화이트"
@@ -66,6 +75,9 @@
     "brand_id": "B-LINO",
     "price": 58000,
     "material": "린넨 100%",
+    "materials": [
+      "린넨"
+    ],
     "colors": [
       "오트밀",
       "카키"
@@ -85,6 +97,10 @@
     "brand_id": "B-DAILY",
     "price": 49000,
     "material": "면 70%·폴리에스터 30%",
+    "materials": [
+      "면",
+      "폴리에스터"
+    ],
     "colors": [
       "화이트",
       "라이트그레이"
@@ -107,6 +123,10 @@
     "brand_id": "B-DAILY",
     "price": 52000,
     "material": "폴리에스터 65%·레이온 35%",
+    "materials": [
+      "폴리에스터",
+      "레이온"
+    ],
     "colors": [
       "블랙",
       "차콜"
@@ -126,6 +146,10 @@
     "brand_id": "B-LINO",
     "price": 45000,
     "material": "린넨 55%·면 45%",
+    "materials": [
+      "린넨",
+      "면"
+    ],
     "colors": [
       "베이지",
       "네이비"
@@ -145,6 +169,10 @@
     "brand_id": "B-MOA",
     "price": 55000,
     "material": "면 98%·스판덱스 2%",
+    "materials": [
+      "면",
+      "스판덱스"
+    ],
     "colors": [
       "미디엄 블루"
     ],
@@ -163,6 +191,10 @@
     "brand_id": "B-MOA",
     "price": 39000,
     "material": "면 97%·스판덱스 3%",
+    "materials": [
+      "면",
+      "스판덱스"
+    ],
     "colors": [
       "베이지",
       "올리브"
@@ -182,6 +214,10 @@
     "brand_id": "B-DAILY",
     "price": 59000,
     "material": "폴리에스터 80%·레이온 20%",
+    "materials": [
+      "폴리에스터",
+      "레이온"
+    ],
     "colors": [
       "차콜",
       "브라운"
@@ -202,6 +238,10 @@
     "brand_id": "B-MOA",
     "price": 49000,
     "material": "울 30%·아크릴 70%",
+    "materials": [
+      "울",
+      "아크릴"
+    ],
     "colors": [
       "아이보리",
       "그레이"
@@ -223,6 +263,10 @@
     "brand_id": "B-DAILY",
     "price": 69000,
     "material": "아크릴 60%·나일론 40%",
+    "materials": [
+      "아크릴",
+      "나일론"
+    ],
     "colors": [
       "카멜",
       "블랙"
@@ -245,6 +289,10 @@
     "brand_id": "B-MOA",
     "price": 54000,
     "material": "아크릴 80%·울 20%",
+    "materials": [
+      "아크릴",
+      "울"
+    ],
     "colors": [
       "크림",
       "네이비"
@@ -263,6 +311,9 @@
     "brand_id": "B-LINO",
     "price": 35000,
     "material": "면 100%",
+    "materials": [
+      "면"
+    ],
     "colors": [
       "오트밀"
     ],
@@ -282,6 +333,10 @@
     "brand_id": "B-DAILY",
     "price": 45000,
     "material": "레이온 70%·나일론 30%",
+    "materials": [
+      "레이온",
+      "나일론"
+    ],
     "colors": [
       "블랙",
       "버건디"
@@ -302,6 +357,9 @@
     "brand_id": "B-LINO",
     "price": 79000,
     "material": "린넨 100%",
+    "materials": [
+      "린넨"
+    ],
     "colors": [
       "베이지"
     ],
@@ -320,6 +378,9 @@
     "brand_id": "B-DAILY",
     "price": 89000,
     "material": "폴리에스터 100%",
+    "materials": [
+      "폴리에스터"
+    ],
     "colors": [
       "네이비",
       "블랙"
@@ -339,6 +400,10 @@
     "brand_id": "B-MOA",
     "price": 72000,
     "material": "아크릴 70%·나일론 30%",
+    "materials": [
+      "아크릴",
+      "나일론"
+    ],
     "colors": [
       "그레이",
       "브라운"
@@ -357,6 +422,9 @@
     "brand_id": "B-MOA",
     "price": 59000,
     "material": "면 100%",
+    "materials": [
+      "면"
+    ],
     "colors": [
       "레드 체크"
     ],
@@ -375,6 +443,9 @@
     "brand_id": "B-LINO",
     "price": 65000,
     "material": "린넨 100%",
+    "materials": [
+      "린넨"
+    ],
     "colors": [
       "화이트",
       "블랙"
@@ -393,6 +464,9 @@
     "brand_id": "B-LINO",
     "price": 32000,
     "material": "린넨 100%",
+    "materials": [
+      "린넨"
+    ],
     "colors": [
       "화이트"
     ],
@@ -412,6 +486,9 @@
     "brand_id": "B-DAILY",
     "price": 44000,
     "material": "면 100%",
+    "materials": [
+      "면"
+    ],
     "colors": [
       "화이트",
       "핑크"
@@ -432,6 +509,9 @@
     "brand_id": "B-LINO",
     "price": 45000,
     "material": "린넨 100%",
+    "materials": [
+      "린넨"
+    ],
     "colors": [
       "화이트",
       "스카이블루",
@@ -456,6 +536,10 @@
     "brand_id": "B-POGEUN",
     "price": 129000,
     "material": "모달 50%·면 50%",
+    "materials": [
+      "모달",
+      "면"
+    ],
     "colors": [
       "아이보리",
       "그레이"
@@ -478,6 +562,10 @@
     "brand_id": "B-POGEUN",
     "price": 189000,
     "material": "겉감 면 100%·충전재 구스 다운 80%",
+    "materials": [
+      "면",
+      "구스 다운"
+    ],
     "colors": [
       "화이트"
     ],
@@ -496,6 +584,9 @@
     "brand_id": "B-POGEUN",
     "price": 99000,
     "material": "면 100%",
+    "materials": [
+      "면"
+    ],
     "colors": [
       "화이트",
       "민트"
@@ -515,6 +606,9 @@
     "brand_id": "B-POGEUN",
     "price": 149000,
     "material": "폴리에스터 100%",
+    "materials": [
+      "폴리에스터"
+    ],
     "colors": [
       "베이지",
       "차콜"
@@ -537,6 +631,9 @@
     "brand_id": "B-TERRA",
     "price": 69000,
     "material": "면 100%",
+    "materials": [
+      "면"
+    ],
     "colors": [
       "아이보리",
       "라이트베이지"
@@ -557,6 +654,9 @@
     "brand_id": "B-TERRA",
     "price": 85000,
     "material": "폴리프로필렌 100%",
+    "materials": [
+      "폴리프로필렌"
+    ],
     "colors": [
       "내추럴"
     ],
@@ -575,6 +675,9 @@
     "brand_id": "B-TERRA",
     "price": 99000,
     "material": "폴리에스터 100%",
+    "materials": [
+      "폴리에스터"
+    ],
     "colors": [
       "크림",
       "그레이"

@@ -1,5 +1,4 @@
 {
-  "_comment": "W1-P3-02 Qdrant 컬렉션 kb_v1(별칭 kb). 적용 순서(W1-P4-01 apply-schemas): 1) PUT /collections/kb_v1 ← collection, 2) PUT /collections/kb_v1/index ← payload_indexes 각각, 3) POST /collections/aliases ← alias. 키 형식은 Qdrant 공식 문서(collections, indexing) 기준.",
   "collection_name": "kb_v1",
   "collection": {
     "vectors": {
@@ -23,10 +22,11 @@
     "doc_id": "POL-OMNI",
     "chunk_id": "POL-OMNI#제1조",
     "title": "온라인 구매 상품의 매장 반품·교환",
-    "text": "온라인에서 산 상품은 받은 날부터 7일 이내에 전국 모아리빙 매장에서 반품할 수 있다. …",
+    "body": "온라인에서 산 상품은 받은 날부터 7일 이내에 전국 모아리빙 매장에서 반품할 수 있다. …",
     "doc_type": "policy",
-    "source": "모아리빙 고객센터 정책(합성) 제1조",
+    "source": "모아리빙 고객센터 정책(합성)",
+    "clause_no": "제1조",
     "valid_from": "2026-03-01T00:00:00+09:00",
-    "tags": ["반품", "매장"]
+    "tags": ["반품", "교환", "매장", "온라인"]
   }
 }

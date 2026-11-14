@@ -2,24 +2,29 @@
 
 모든 데이터는 합성이다. 회사·브랜드·매장 이름은 가상이며 실제 개인정보를 포함하지 않는다.
 기준일: 2026-11-14(KST) — 진행 중·종료·시작 전 프로모션이 모두 있도록 날짜를 잡았다.
+시드의 프로모션 상태는 날짜에 따라 바뀐다(유효 기간·고정 시계 정책은 W1-P3-02 데이터설계서 §5.3).
 
-사용: python app/tools/gen_seed.py            # app/data/seed/*.json 생성(같은 입력 → 같은 출력)
+사용: python app/tools/gen_seed.py            # app/data/seed/*.json 생성(같은 입력 → 같은 바이트, 줄끝 LF)
+      python app/tools/gen_seed.py --verify   # 쓰지 않고 새로 만든 바이트와 디스크 파일의 sha256 비교(다르면 종료 코드 1)
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "data" / "seed"
 
+# group_name: 상위 묶음(의류·리빙). 질문 속 "리빙 카테고리" = group_name '리빙' 인 카테고리(침구·러그) — 설계서 §5.2
 CATEGORIES = [
-    {"id": "C-SHIRT", "name": "셔츠", "parent_id": None},
-    {"id": "C-PANTS", "name": "바지", "parent_id": None},
-    {"id": "C-KNIT", "name": "니트·가디건", "parent_id": None},
-    {"id": "C-DRESS", "name": "원피스", "parent_id": None},
-    {"id": "C-BEDDING", "name": "침구", "parent_id": None},
-    {"id": "C-RUG", "name": "러그·홈데코", "parent_id": None},
+    {"id": "C-SHIRT", "name": "셔츠", "group_name": "의류", "parent_id": None},
+    {"id": "C-PANTS", "name": "바지", "group_name": "의류", "parent_id": None},
+    {"id": "C-KNIT", "name": "니트·가디건", "group_name": "의류", "parent_id": None},
+    {"id": "C-DRESS", "name": "원피스", "group_name": "의류", "parent_id": None},
+    {"id": "C-BEDDING", "name": "침구", "group_name": "리빙", "parent_id": None},
+    {"id": "C-RUG", "name": "러그·홈데코", "group_name": "리빙", "parent_id": None},
 ]
 
 BRANDS = [
@@ -122,7 +127,7 @@ POLICY_DOCS = [
     {"id": "POL-RETURN", "title": "반품(청약철회) 정책", "doc_type": "policy", "valid_from": "2026-01-01", "source": "모아리빙 고객센터 정책(합성)",
      "tags": ["반품", "청약철회"], "clauses": [
         clause("제1조", "반품 신청 기간", "상품을 받은 날부터 7일 이내에 반품(청약철회)을 신청할 수 있다."),
-        clause("제2조", "반품 배송비", "단순 변심 반품은 반품 배송비 3,000원을 고객이 부담한다. 무료 배송으로 받은 주문은 최초 배송비 3,000원을 합한 6,000원을 부담한다."),
+        clause("제2조", "반품 배송비", "택배로 단순 변심 반품할 때는 반품 배송비 3,000원을 고객이 부담한다. 무료 배송으로 받은 주문은 최초 배송비 3,000원을 합한 6,000원을 부담한다. 매장 반품은 POL-OMNI 제1조를 따른다."),
         clause("제3조", "반품 불가", "착용·사용 흔적이 있거나 택을 제거해 상품 가치가 크게 떨어진 경우 반품할 수 없다.")]},
     {"id": "POL-REFUND", "title": "환불 처리", "doc_type": "policy", "valid_from": "2026-01-01", "source": "모아리빙 고객센터 정책(합성)",
      "tags": ["환불", "반품"], "clauses": [
@@ -130,7 +135,7 @@ POLICY_DOCS = [
         clause("제2조", "환불 수단", "결제한 수단으로 환불한다. 카드 결제는 카드사 사정에 따라 취소 반영에 3~5영업일이 더 걸릴 수 있다.")]},
     {"id": "POL-OMNI", "title": "온라인 구매 상품의 매장 반품·교환", "doc_type": "policy", "valid_from": "2026-03-01", "source": "모아리빙 고객센터 정책(합성)",
      "tags": ["반품", "교환", "매장", "온라인"], "clauses": [
-        clause("제1조", "매장 반품", "온라인에서 산 상품은 받은 날부터 7일 이내에 전국 모아리빙 매장에서 반품할 수 있다. 매장 반품은 반품 배송비가 없다."),
+        clause("제1조", "매장 반품", "온라인에서 산 상품은 받은 날부터 7일 이내에 전국 모아리빙 매장에서 반품할 수 있다. 매장 반품은 반품 배송비가 없고, 무료 배송으로 받은 주문이어도 최초 배송비 3,000원을 차감하지 않는다."),
         clause("제2조", "매장 교환", "매장 교환은 그 매장에 같은 상품의 재고가 있을 때만 가능하다. 재고가 없으면 온라인 교환으로 안내한다."),
         clause("제3조", "준비물", "주문번호를 확인할 수 있는 화면과 상품(택 포함)을 가져와야 한다."),
         clause("제4조", "매장 구매 상품", "매장에서 산 상품은 구매 매장 또는 다른 매장에서 영수증 지참 시 7일 이내 반품할 수 있으며, 온라인으로는 반품할 수 없다.")]},
@@ -168,7 +173,7 @@ BRAND_GUIDE = {
 }
 
 FAQS = [
-    ("FAQ-01", "온라인에서 산 걸 매장에서 반품할 수 있나요?", "받은 날부터 7일 이내라면 전국 매장에서 반품할 수 있고, 매장 반품은 반품 배송비가 없습니다.", ["POL-OMNI"]),
+    ("FAQ-01", "온라인에서 산 걸 매장에서 반품할 수 있나요?", "받은 날부터 7일 이내라면 전국 매장에서 반품할 수 있고, 매장 반품은 반품 배송비가 없습니다. 무료 배송으로 받은 주문이어도 최초 배송비 3,000원을 차감하지 않습니다.", ["POL-OMNI"]),
     ("FAQ-02", "단순 변심으로 교환하면 배송비는 누가 내나요?", "사이즈·색상 변경 같은 단순 변심 교환은 왕복 배송비 6,000원을 고객님이 부담합니다.", ["POL-EXCHANGE"]),
     ("FAQ-03", "주문하면 며칠 만에 받나요?", "결제 후 영업일 1~3일 안에 출고되고, 출고 후 보통 1~2일 안에 도착합니다.", ["POL-SHIP"]),
     ("FAQ-04", "제주도도 배송 기간이 같나요?", "제주·도서산간은 1~3일 더 걸릴 수 있고, 제주는 추가 배송비 3,000원이 붙습니다.", ["POL-SHIP-REMOTE"]),
@@ -182,7 +187,7 @@ FAQS = [
     ("FAQ-12", "온라인 할인을 매장에서도 받을 수 있나요?", "온라인 전용 프로모션은 매장에서 적용되지 않습니다. 매장 전용 행사도 온라인에는 적용되지 않습니다.", ["POL-COUPON"]),
     ("FAQ-13", "매장에서 산 옷을 온라인으로 반품할 수 있나요?", "매장 구매 상품은 영수증을 가지고 7일 이내에 매장에서만 반품할 수 있습니다.", ["POL-OMNI"]),
     ("FAQ-14", "매장 반품할 때 무엇을 가져가야 하나요?", "주문번호를 확인할 수 있는 화면과 택이 붙은 상품을 가져오시면 됩니다.", ["POL-OMNI"]),
-    ("FAQ-15", "반품하면 배송비가 얼마인가요?", "단순 변심 반품은 3,000원이고, 무료 배송으로 받은 주문은 최초 배송비를 합해 6,000원입니다.", ["POL-RETURN"]),
+    ("FAQ-15", "반품하면 배송비가 얼마인가요?", "택배로 단순 변심 반품하면 3,000원이고, 무료 배송으로 받은 주문은 최초 배송비를 합해 6,000원입니다.", ["POL-RETURN"]),
     ("FAQ-16", "쿠폰 쓴 주문을 반품하면 쿠폰은요?", "전체 반품하면 쿠폰은 유효기간 안에서 다시 발급됩니다.", ["POL-COUPON"]),
     ("FAQ-17", "출고가 늦어지면 어떻게 되나요?", "출고가 3영업일을 넘으면 문자로 안내드리며 주문 취소를 선택하실 수 있습니다.", ["POL-SHIP"]),
     ("FAQ-18", "매장에서 다른 사이즈로 바꿀 수 있나요?", "그 매장에 같은 상품 재고가 있을 때만 매장 교환이 가능하고, 없으면 온라인 교환으로 안내합니다.", ["POL-OMNI"]),
@@ -191,8 +196,19 @@ FAQS = [
 ]
 
 
+def materials(m: str) -> list[str]:
+    """표시용 소재 문자열 → 정규화 소재 목록(catalog.product.materials). '겉감 면 100%·충전재 구스 다운 80%' → ['면', '구스 다운']"""
+    out = []
+    for part in m.split("·"):
+        name = re.sub(r"\s*\d+%$", "", part.strip())
+        name = re.sub(r"^(겉감|충전재)\s+", "", name)
+        if name and name not in out:
+            out.append(name)
+    return out
+
+
 def build() -> dict[str, object]:
-    products = [{"id": i, "name": n, "category_id": c, "brand_id": b, "price": p, "material": m, "colors": col,
+    products = [{"id": i, "name": n, "category_id": c, "brand_id": b, "price": p, "material": m, "materials": materials(m), "colors": col,
                  "tags": t, "description": d, "image_url": f"/images/products/{i}.jpg",
                  "pairs_with": [y for x, y in PAIRS if x == i]}
                 for i, n, c, b, p, m, col, t, d in _P]
@@ -205,12 +221,38 @@ def build() -> dict[str, object]:
     }
 
 
-def main() -> int:
+def render(data) -> bytes:
+    return (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")  # 줄끝 LF 고정(OS 무관)
+
+
+def write(path: Path, data) -> None:
+    path.write_text(render(data).decode("utf-8"), encoding="utf-8", newline="\n")
+
+
+def verify() -> int:
+    """디스크 파일과 새로 만든 바이트의 sha256 비교표(재현성 증적)."""
+    ok = True
+    print("| 파일 | 디스크 sha256(앞 16자) | 재생성 sha256(앞 16자) | 디스크 CR 바이트 | 판정 |\n|---|---|---|---|---|")
+    for name, data in build().items():
+        new = render(data)
+        path = OUT / name
+        old = path.read_bytes() if path.exists() else b""
+        h_old, h_new = hashlib.sha256(old).hexdigest(), hashlib.sha256(new).hexdigest()
+        same, cr = h_old == h_new, old.count(b"\r")
+        ok &= same
+        print(f"| {name} | {h_old[:16]} | {h_new[:16]} | {cr} | {'같음' if same else '다름'} |")
+    print(f"\n종합: {'PASS' if ok else 'FAIL'}")
+    return 0 if ok else 1
+
+
+def main(argv: list[str]) -> int:
+    if "--verify" in argv:
+        return verify()
     OUT.mkdir(parents=True, exist_ok=True)
     for name, data in build().items():
-        (OUT / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write(OUT / name, data)
         n = len(data) if isinstance(data, list) else 1
-        print(f"{name}: {n}")
+        print(f"{name}: {n}  sha256={hashlib.sha256(render(data)).hexdigest()[:16]}")
     gk = OUT / ".gitkeep"
     if gk.exists():
         gk.unlink()
@@ -218,4 +260,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,33 @@
+# W1-P3-02 test_check_data(음성 시험) — RUN_TS 2611141602
+
+$ uv run --with pyyaml --with pglast app/tools/test_check_data.py
+| 사례 | 기대 FAIL 검사 | FAIL한 검사 | 판정 |
+|---|---|---|---|
+| 원본 | (없음) | - | OK |
+| D1 상품 1개 삭제(29개) | N1 | N1 | 탐지 |
+| D2 상품 카테고리 참조 깨짐 | R1 | R1 | 탐지 |
+| D3 FAQ 답변에 이메일 삽입 | P1 | P1 | 탐지 |
+| D4 종료 프로모션을 진행 중으로 변경 | S1 | S1 | 탐지 |
+| D5 catalog SQL 문법 오류 | Q1 | Q1,Q2 | 탐지 |
+| D6 chat.feedback 테이블 삭제 | Q2 | Q2,C1,C2 | 탐지 |
+| D7 product.material 컬럼 삭제(API 불일치) | C1 | C1 | 탐지 |
+| D8 Qdrant 차원 768 | C4 | C4 | 탐지 |
+| D9 Neo4j Store 고유 제약 삭제 | C5 | C5 | 탐지 |
+| D10 ES body 분석기를 standard로 | C4 | C4 | 탐지 |
+| D11 JSON 파손 | J1 | J1,N1 | 탐지 |
+| X1 SQL intent CHECK에서 out_of_scope 삭제 | C2 | C2 | 탐지 |
+| X2 rating CHECK를 like/dislike로 | C2 | C2 | 탐지 |
+| X3 FAQ-02 6,000→5,000 | F1 | F1 | 탐지 |
+| X4a FAQ에 주소 삽입 | P1 | P1 | 탐지 |
+| X4b FAQ에 주문번호 삽입 | P1 | P1 | 탐지 |
+| X5 Neo4j 관계를 주석에만 남김 | C5 | C5 | 탐지 |
+| X6 product.price를 TEXT로 | C3 | C3 | 탐지 |
+| X7 promotion.channel CHECK에서 all 삭제 | C2 | C2 | 탐지 |
+| X8 P-1023 가격 55,000 | S1 | S1 | 탐지 |
+| X9 ES valid_from을 text로 | C4 | C4 | 탐지 |
+| X10 ES 본문에 _comment 재삽입(PUT 400) | C4 | C4 | 탐지 |
+| X11 S1 대표 상품 이탈(P-1021 소재 면) | S1 | S1 | 탐지 |
+| X12 기준일 2026-11-24(시드 유효 기간 밖) | S1 | S1 | 탐지 |
+
+탐지 24/24 · 종합: PASS
+(exit 0)

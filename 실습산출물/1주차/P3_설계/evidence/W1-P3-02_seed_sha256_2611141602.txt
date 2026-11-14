@@ -1,0 +1,64 @@
+# W1-P3-02 시드 재현성 — sha256 비교 (RUN_TS 2611141602)
+
+## 1) 재생성 전: 디스크(이전 생성본, CRLF) vs 새 생성기 출력
+$ python app/tools/gen_seed.py --verify
+| 파일 | 디스크 sha256(앞 16자) | 재생성 sha256(앞 16자) | 디스크 CR 바이트 | 판정 |
+|---|---|---|---|---|
+| categories.json | 8f5e3af1dd56e926 | e788e6355a029bae | 32 | 다름 |
+| brands.json | 70498bf1145b94da | 01f6ffaaa91330d3 | 27 | 다름 |
+| products.json | d6607e91c2b8d0f2 | 3b83723db4472450 | 591 | 다름 |
+| promotions.json | fcb8616ec451d929 | 0891aeea531be2dc | 96 | 다름 |
+| stores.json | f4df6fed30bd3b28 | fc8b93a5acccb8ae | 49 | 다름 |
+| policy_docs.json | d389340ff5364b0f | 315ed1d5a0ae5e53 | 225 | 다름 |
+| faqs.json | f4a2c6697a20e154 | f46857a222826691 | 224 | 다름 |
+| brand_guide.json | c4a8bd16161ade51 | d483f681d8904bff | 48 | 다름 |
+
+종합: FAIL
+(exit 1) — 다름이 정상: 줄끝 CRLF→LF, F10 group_name·materials, F11 정책·FAQ 문구 변경
+
+## 2) 재생성
+$ python app/tools/gen_seed.py
+categories.json: 6  sha256=e788e6355a029bae
+brands.json: 5  sha256=01f6ffaaa91330d3
+products.json: 30  sha256=3b83723db4472450
+promotions.json: 6  sha256=0891aeea531be2dc
+stores.json: 3  sha256=fc8b93a5acccb8ae
+policy_docs.json: 8  sha256=315ed1d5a0ae5e53
+faqs.json: 20  sha256=f46857a222826691
+brand_guide.json: 1  sha256=d483f681d8904bff
+
+## 3) 재생성 후 --verify (1차)
+| 파일 | 디스크 sha256(앞 16자) | 재생성 sha256(앞 16자) | 디스크 CR 바이트 | 판정 |
+|---|---|---|---|---|
+| categories.json | e788e6355a029bae | e788e6355a029bae | 0 | 같음 |
+| brands.json | 01f6ffaaa91330d3 | 01f6ffaaa91330d3 | 0 | 같음 |
+| products.json | 3b83723db4472450 | 3b83723db4472450 | 0 | 같음 |
+| promotions.json | 0891aeea531be2dc | 0891aeea531be2dc | 0 | 같음 |
+| stores.json | fc8b93a5acccb8ae | fc8b93a5acccb8ae | 0 | 같음 |
+| policy_docs.json | 315ed1d5a0ae5e53 | 315ed1d5a0ae5e53 | 0 | 같음 |
+| faqs.json | f46857a222826691 | f46857a222826691 | 0 | 같음 |
+| brand_guide.json | d483f681d8904bff | d483f681d8904bff | 0 | 같음 |
+
+종합: PASS
+(exit 0)
+
+## 4) 한 번 더 재생성 후 sha256sum 전체 비교
+d483f681d8904bff8a03b650152c07bdf6f07014e01e1110798313410d4eb87a *app/data/seed/brand_guide.json
+01f6ffaaa91330d304d0c95dcb70a85151acebb6a791f3a3b89c6395dd62c81a *app/data/seed/brands.json
+e788e6355a029bae6133adfd413c841ccb86208f0e3b331f5e8ded922e420114 *app/data/seed/categories.json
+f46857a22282669124c5d25e22ec15d198ff28f023349d6550de77d93777c0de *app/data/seed/faqs.json
+315ed1d5a0ae5e530c172761046dc42ed62bb26af139ec6320de27a83a25b971 *app/data/seed/policy_docs.json
+3b83723db44724504e44ccad619a97e4dced4d1166b06734e40c245a7224c3d1 *app/data/seed/products.json
+0891aeea531be2dcc86609160a14de4818786679e84b12511260d998b9b79d81 *app/data/seed/promotions.json
+fc8b93a5acccb8aeb9676cbdeb39faa3f37c443772404ceca1739dc2523df81a *app/data/seed/stores.json
+1회차·2회차 sha256 8/8 같음 — PASS
+
+## 5) 줄끝
+app/data/seed/brand_guide.json CR=0
+app/data/seed/brands.json CR=0
+app/data/seed/categories.json CR=0
+app/data/seed/faqs.json CR=0
+app/data/seed/policy_docs.json CR=0
+app/data/seed/products.json CR=0
+app/data/seed/promotions.json CR=0
+app/data/seed/stores.json CR=0

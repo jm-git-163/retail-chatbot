@@ -55,7 +55,7 @@ paths:
       tags: [search]
       operationId: searchGraph
       summary: 질문 속 상품·브랜드·카테고리를 찾아 Cypher 템플릿으로 다중 홉 조회
-      description: 템플릿 — 상품→적용 프로모션, 카테고리→적용 프로모션, 상품→함께 구매 추천, 브랜드→취급 매장. at(기본 현재, KST) 기준 유효 프로모션만.
+      description: 템플릿 — 상품→적용 프로모션, 카테고리→적용 프로모션, 상품→함께 구매 추천, 브랜드→취급 매장. at(기본 현재, KST 날짜로 변환) 기준 프로모션 상태를 Fact.properties.status(active·ended·upcoming)로 함께 반환한다(종료도 안내, AC-FR05-2). 템플릿 원문은 app/platform/data/neo4j-queries.cypher.
       parameters:
         - $ref: '#/components/parameters/RequestId'
       requestBody:

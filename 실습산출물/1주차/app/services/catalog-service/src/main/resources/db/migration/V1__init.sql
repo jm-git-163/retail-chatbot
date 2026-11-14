@@ -1,5 +1,6 @@
 -- W1-P3-02 catalog-service 초기 스키마 (Flyway V1)
--- 소유: catalog-service. 읽기 전용 API(AC-FR18-2)지만 시드 적재를 위해 쓰기 권한은 서비스 계정에만 둔다.
+-- 소유: catalog-service. API는 읽기 전용(AC-FR18-2)이고 쓰기는 시드 적재뿐이다.
+-- 권한(GRANT·DB 계정 분리)은 이 마이그레이션에서 설정하지 않는다 — 플랫폼 구성(W1-P4-01)에서 정한다. 확인 필요: 계정·권한 분리 방식.
 -- 계약: P3_설계/api/catalog.yaml (Product·Promotion·Store·PolicyDoc 필드와 같은 이름)
 
 CREATE SCHEMA IF NOT EXISTS catalog;
@@ -7,7 +8,9 @@ CREATE SCHEMA IF NOT EXISTS catalog;
 CREATE TABLE catalog.category (
     id          VARCHAR(20)  PRIMARY KEY CHECK (id ~ '^C-[A-Z]+$'),
     name        VARCHAR(50)  NOT NULL UNIQUE,
-    parent_id   VARCHAR(20)  REFERENCES catalog.category (id)
+    group_name  VARCHAR(10)  NOT NULL CHECK (group_name IN ('의류', '리빙')),  -- 상위 묶음. "리빙 카테고리" = group_name '리빙'(침구·러그)
+    parent_id   VARCHAR(20)  REFERENCES catalog.category (id),
+    CONSTRAINT category_parent_not_self CHECK (parent_id <> id)
 );
 
 CREATE TABLE catalog.brand (
@@ -23,7 +26,8 @@ CREATE TABLE catalog.product (
     price       INTEGER      NOT NULL CHECK (price >= 0),          -- 원
     category_id VARCHAR(20)  NOT NULL REFERENCES catalog.category (id),
     brand_id    VARCHAR(20)  NOT NULL REFERENCES catalog.brand (id),
-    material    VARCHAR(100),
+    material    VARCHAR(100),                                       -- 표시용 원문(예: '린넨 55%·면 45%')
+    materials   TEXT[]       NOT NULL DEFAULT '{}',                 -- 정규화 소재 목록(예: {린넨,면}) — 소재 조건 검색은 이 컬럼
     colors      TEXT[]       NOT NULL DEFAULT '{}',
     tags        TEXT[]       NOT NULL DEFAULT '{}',
     image_url   VARCHAR(300),
@@ -33,7 +37,9 @@ CREATE INDEX ix_product_category_price ON catalog.product (category_id, price); 
 CREATE INDEX ix_product_brand          ON catalog.product (brand_id);
 CREATE INDEX ix_product_tags           ON catalog.product USING GIN (tags);
 CREATE INDEX ix_product_colors         ON catalog.product USING GIN (colors);
-CREATE INDEX ix_product_material       ON catalog.product (material);
+-- 소재 검색: materials @> ARRAY['린넨'] (GIN). material ILIKE '%린넨%' 는 btree를 못 쓰고,
+-- pg_trgm 도 두 글자 한글 패턴에서는 뽑을 트라이그램이 없어 인덱스가 소용없다(W1-P3-02 검증 기록 실측).
+CREATE INDEX ix_product_materials      ON catalog.product USING GIN (materials);
 
 -- 함께 구매 추천(그래프 PAIRS_WITH 의 원본)
 CREATE TABLE catalog.product_pair (
@@ -57,7 +63,9 @@ CREATE TABLE catalog.promotion (
     CHECK (discount_type <> 'percent' OR discount_value <= 90)
 );
 CREATE INDEX ix_promotion_period ON catalog.promotion (starts_on, ends_on);
-CREATE INDEX ix_promotion_channel ON catalog.promotion (channel);
+-- channel(값 3종)은 인덱스를 두지 않는다: 기간 조건으로 먼저 좁힌 뒤 거르는 저카디널리티 컬럼.
+-- 진행 중 판정식(D-5, DB 시간대와 무관하게 KST 날짜로 비교):
+--   starts_on <= (:at AT TIME ZONE 'Asia/Seoul')::date AND ends_on >= (:at AT TIME ZONE 'Asia/Seoul')::date   (:at = timestamptz)
 
 -- 프로모션 적용 대상: 상품 또는 카테고리 중 정확히 하나(그래프 APPLIES_TO 의 원본)
 CREATE TABLE catalog.promotion_product (
@@ -78,7 +86,7 @@ CREATE TABLE catalog.store (
     region  VARCHAR(50)  NOT NULL
 );
 
--- 매장 취급 상품(그래프 STOCKS 의 원본, GET /api/catalog/stores?productId=)
+-- 매장 취급 상품(그래프 STOCKS 의 원본, GET /api/catalog/stores?productId=). 재고 수량이 아니라 "취급 여부"다.
 CREATE TABLE catalog.store_product (
     store_id   VARCHAR(20) NOT NULL REFERENCES catalog.store (id) ON DELETE CASCADE,
     product_id VARCHAR(10) NOT NULL REFERENCES catalog.product (id) ON DELETE CASCADE,
@@ -96,4 +104,4 @@ CREATE TABLE catalog.policy_doc (
     clause_count INTEGER     NOT NULL DEFAULT 0 CHECK (clause_count >= 0),
     tags        TEXT[]       NOT NULL DEFAULT '{}'
 );
-CREATE INDEX ix_policy_doc_type ON catalog.policy_doc (doc_type);
+-- doc_type(값 2종, 9행)은 인덱스를 두지 않는다.

@@ -1,0 +1,22 @@
+# W1-P3-02 W1-P3-01 회귀(retrieval.yaml 설명 변경·CRLF 복원, 아키텍처서 §2 catalog 칸 수정 후) — RUN_TS 2611141602
+
+$ npx -y @redocly/cli@2.78.0 lint P3_설계/api/*.yaml
+validating P3_설계\api\agent.yaml...
+P3_설계\api\agent.yaml: validated in 64ms
+validating P3_설계\api\catalog.yaml...
+P3_설계\api\catalog.yaml: validated in 20ms
+validating P3_설계\api\chat.yaml...
+P3_설계\api\chat.yaml: validated in 28ms
+validating P3_설계\api\retrieval.yaml...
+P3_설계\api\retrieval.yaml: validated in 23ms
+Woohoo! Your API descriptions are valid. 🎉
+You have 3 warnings.
+(exit 0)
+
+$ uv run --with pyyaml app/tools/check_architecture.py
+종합: PASS
+(exit 0)
+
+$ uv run --with pyyaml app/tools/test_check_architecture.py
+탐지 20/20 · 종합: PASS
+(exit 0)

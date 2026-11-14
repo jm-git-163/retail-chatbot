@@ -1,5 +1,4 @@
 {
-  "_comment": "W1-P3-02 Elasticsearch 인덱스 kb-v1(별칭 kb). 적용: PUT /kb-v1 에 이 파일에서 _comment 를 뺀 본문을 보낸다(W1-P4-01 apply-schemas). nori 설정 키는 공식 문서(analysis-nori-tokenizer, analysis-nori-speech) 기준.",
   "settings": {
     "number_of_shards": 1,
     "number_of_replicas": 0,
@@ -7,7 +6,35 @@
       "tokenizer": {
         "ko_nori_mixed": {
           "type": "nori_tokenizer",
-          "decompound_mode": "mixed"
+          "decompound_mode": "mixed",
+          "user_dictionary_rules": [
+            "린넨",
+            "차렵이불 차렵 이불",
+            "극세사",
+            "극세모",
+            "워셔블",
+            "슬랙스",
+            "원피스",
+            "블렌드",
+            "베이지",
+            "이지",
+            "버건디",
+            "사이잘",
+            "세미와이드 세미 와이드",
+            "버튼다운 버튼 다운",
+            "오버핏 오버 핏",
+            "밴드카라 밴드 카라",
+            "크루넥 크루 넥",
+            "하프넥 하프 넥",
+            "라이트그레이 라이트 그레이",
+            "라이트베이지 라이트 베이지",
+            "슈퍼싱글 슈퍼 싱글",
+            "청약철회 청약 철회",
+            "도서산간 도서 산간",
+            "하자",
+            "오배송",
+            "상품"
+          ]
         }
       },
       "filter": {

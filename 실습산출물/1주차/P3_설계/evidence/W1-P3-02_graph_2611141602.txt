@@ -1,0 +1,48 @@
+# W1-P3-02 그래프 실측 (2026-11-14 16:12:56)
+
+$ docker run -d --name w1p302-neo4jtest -e NEO4J_AUTH=neo4j/<무작위> neo4j:5.26-community
+Neo4j 5.26.33 community 준비
+
+| 확인 | 결과 | 값 |
+|---|---|---|
+| 스키마 적용 1회차(8문장) | OK | 오류 0 [] |
+| 스키마 적용 2회차(8문장) | OK | 오류 0 [] |
+| 고유 제약 5 | OK | ['brand_id_unique', 'category_id_unique', 'product_id_unique', 'promotion_id_unique', 'store_id_unique'] |
+| 시드 MERGE 1회차(ingest_* 7문장) | OK | 오류 0 [] / {'Product': 30, 'Category': 6, 'Brand': 5, 'Promotion': 6, 'Store': 3, 'IN_CATEGORY': 30, 'OF_BRAND': 30, 'APPLIES_TO': 10, 'PAIRS_WITH': 8, 'STOCKS': 26} |
+| 시드 MERGE 2회차(ingest_* 7문장) | OK | 오류 0 [] / {'Product': 30, 'Category': 6, 'Brand': 5, 'Promotion': 6, 'Store': 3, 'IN_CATEGORY': 30, 'OF_BRAND': 30, 'APPLIES_TO': 10, 'PAIRS_WITH': 8, 'STOCKS': 26} |
+
+### product_promotions (S2)
+
+| 입력 | 결과 | 행(object·status·경로 수) |
+|---|---|---|
+| P-1023 @ 2026-11-14T12:00:00+09:00 | OK | [('PR-2026-11D', 'active', 1), ('PR-2026-07', 'ended', 1)] 오류 0 경고 0 |
+| P-1023 @ 2026-11-30T23:59:59+09:00 | OK | [('PR-2026-11D', 'active', 1), ('PR-2026-07', 'ended', 1)] 오류 0 경고 0 |
+| P-1023 @ 2026-12-01T00:00:00+09:00 | OK | [('PR-2026-07', 'ended', 1), ('PR-2026-11D', 'ended', 1)] 오류 0 경고 0 |
+| P-1023 @ 2026-11-30T15:30:00Z | OK | [('PR-2026-07', 'ended', 1), ('PR-2026-11D', 'ended', 1)] 오류 0 경고 0 |
+| P-1012 @ 2026-11-14T12:00:00+09:00 | OK | [('PR-2026-11A', 'active', 1)] 오류 0 경고 0 |
+| P-1027 @ 2026-11-14T12:00:00+09:00 | OK | [('PR-2026-11B', 'active', 1)] 오류 0 경고 0 |
+
+경로 예(P-1023): [[["(Promotion PR-2026-11D)", "-[:APPLIES_TO]->", "(Product P-1023)"]], [["(Promotion PR-2026-07)", "-[:APPLIES_TO]->", "(Category 셔츠)", "<-[:IN_CATEGORY]-", "(Product P-1023)"]]]
+
+| 이중 연결 시 중복 0(PR-2026-07 직접+카테고리 임시 추가) | OK | 행 ['PR-2026-11D', 'PR-2026-07'], PR-2026-07 경로 2개 |
+| 대조: 이전 템플릿(at='2026-11-14', 같은 이중 연결) | 참고 | 1행 ['PR-2026-11D'] — 종료 07 은 걸러져 AC-FR05-2 안내 불가 |
+| 대조: 이전 템플릿 날짜 조건 제거(같은 이중 연결) | 참고 | 4행 ['PR-2026-07', 'PR-2026-11D', 'PR-2026-07', 'PR-2026-07'] — OPTIONAL MATCH 곱으로 같은 경로 중복 1건 |
+| 대조: 이전 템플릿(at=date-time 문자열) | 참고 | 오류 ['Neo.ClientError.Statement.SyntaxError'] Text cannot be parsed to a Date
+"2026-11-14T12:00:00+09:00"
+ ^ |
+| 임시 관계 삭제 후 APPLIES_TO 10 | OK | 10 |
+
+### 나머지 템플릿
+
+| 템플릿·입력 | 결과 | 행 |
+|---|---|---|
+| category_promotions {'cid': 'C-BEDDING', 'at': '2026-11-14T12:00:00+09:00'} | OK | [('PR-2026-11B', 'active', ['product'])] 오류 0 경고 0 |
+| category_promotions {'cid': 'C-RUG', 'at': '2026-11-14T12:00:00+09:00'} | OK | [('PR-2026-11C', 'active', ['category'])] 오류 0 경고 0 |
+| category_promotions {'cid': 'C-SHIRT', 'at': '2026-11-14T12:00:00+09:00'} | OK | [('PR-2026-11D', 'active', ['product']), ('PR-2026-07', 'ended', ['category'])] 오류 0 경고 0 |
+| product_co_purchase {'pid': 'P-1023'} | OK | [('P-1006', '와이드 슬랙스', 52000), ('P-1007', '린넨 이지 팬츠', 45000)] 오류 0 경고 0 |
+| product_co_purchase {'pid': 'P-1006'} | OK | [('P-1005', '구김 방지 슬림 셔츠', 49000), ('P-1023', '린넨 레귤러 셔츠', 45000)] 오류 0 경고 0 |
+| brand_stores {'bid': 'B-LINO'} | OK | [('S-GANGNAM', '모아리빙 강남점', ['P-1023']), ('S-HAEUNDAE', '모아리빙 해운대점', ['P-1020', 'P-1021', 'P-1023', 'P-1016', 'P-1007', 'P-1003'])] 오류 0 경고 0 |
+
+$ docker rm -f w1p302-neo4jtest → 남은 컨테이너: 0
+
+종합: PASS

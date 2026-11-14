@@ -1,0 +1,78 @@
+﻿# W1-P3-02 SQL 적용 시험 — postgres:17.2-alpine (2026-11-14 16:08:01)
+$ uv run --with pyyaml --with pglast app/tools/check_data.py --inserts <임시파일>
+$ docker run --rm -d --name pgtest -e POSTGRES_PASSWORD=<무작위> postgres:17.2-alpine
+PostgreSQL 준비 완료: PostgreSQL 17.2 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+  DB 기본 시간대(SHOW timezone): UTC — 판정식은 이 값과 무관해야 한다(§4)
+$ psql -v ON_ERROR_STOP=1 < catalog V1
+  → OK
+$ psql -v ON_ERROR_STOP=1 < chat V1
+  → OK
+$ psql -v ON_ERROR_STOP=1 < 시드 INSERT
+  → OK
+$ 1) 테이블·뷰 수(기대값 대조)
+  OK   catalog BASE TABLE 수 = 9
+  OK   chat BASE TABLE 수 = 3
+  OK   chat 뷰 수 = 1
+$ 2) 시드 행 수(기대값 대조)
+  OK   catalog.product 행 수 = 30
+  OK   catalog.category 행 수 = 6
+  OK   catalog.brand 행 수 = 5
+  OK   catalog.promotion 행 수 = 6
+  OK   catalog.promotion_product 행 수 = 10
+  OK   catalog.store 행 수 = 3
+  OK   catalog.store_product 행 수 = 26
+  OK   catalog.product_pair 행 수 = 8
+  OK   catalog.policy_doc 행 수 = 9
+  OK   한글 확인 P-1023 name = 린넨 레귤러 셔츠
+  OK   P-1023 price = 45000
+  OK   리빙 그룹 카테고리 = C-BEDDING,C-RUG
+$ 3) 제약 음성 시험(거부 + 기대 제약 이름 대조)
+  OK   프로모션 대상 상품·카테고리 동시 — 거부, 'promotion_product_check' 확인: docker : ERROR:  new row for relation "promotion_product" violates check constraint "promotion_product_check"
+  OK   할인율 95% — 거부, 'promotion_check1' 확인: docker : ERROR:  new row for relation "promotion" violates check constraint "promotion_check1"
+  OK   channel 'app' — 거부, 'promotion_channel_check' 확인: docker : ERROR:  new row for relation "promotion" violates check constraint "promotion_channel_check"
+  OK   카테고리 부모 = 자기 자신 — 거부, 'category_parent_not_self' 확인: docker : ERROR:  new row for relation "category" violates check constraint "category_parent_not_self"
+  OK   카테고리 group_name '가구' — 거부, 'category_group_name_check' 확인: docker : ERROR:  new row for relation "category" violates check constraint "category_group_name_check"
+  OK   user_type 'admin' — 거부, 'conversation_user_type_check' 확인: docker : ERROR:  new row for relation "conversation" violates check constraint "conversation_user_type_check"
+  OK   assistant 메시지 intent NULL — 거부, 'message_assistant_intent' 확인: docker : ERROR:  new row for relation "message" violates check constraint "message_assistant_intent"
+  OK   user 메시지에 intent — 거부, 'message_user_fields_null' 확인: docker : ERROR:  new row for relation "message" violates check constraint "message_user_fields_null"
+  OK   intent 'S5' — 거부, 'message_intent_check' 확인: docker : ERROR:  new row for relation "message" violates check constraint "message_intent_check"
+  OK   user 메시지에 피드백 — 거부, 'feedback is allowed only on assistant messages' 확인: docker : ERROR:  feedback is allowed only on assistant messages
+  OK   rating 'like' — 거부, 'feedback_rating_check' 확인: docker : ERROR:  new row for relation "feedback" violates check constraint "feedback_rating_check"
+  OK   message.seq 직접 지정(GENERATED ALWAYS) — 거부, 'GENERATED ALWAYS' 확인: docker : ERROR:  cannot insert a non-DEFAULT value into column "seq"
+$ 4) KST 경계(D-5 판정식, 세션 시간대 3종에서 같은 결과여야 함)
+  OK   at=2026-11-14T12:00:00+09:00 [세션 Asia/Seoul] (고정 시계 기준일) = PR-2026-11A,PR-2026-11B,PR-2026-11C,PR-2026-11D
+  OK   at=2026-11-14T12:00:00+09:00 [세션 UTC] (고정 시계 기준일) = PR-2026-11A,PR-2026-11B,PR-2026-11C,PR-2026-11D
+  OK   at=2026-11-14T12:00:00+09:00 [세션 America/Los_Angeles] (고정 시계 기준일) = PR-2026-11A,PR-2026-11B,PR-2026-11C,PR-2026-11D
+       KST 날짜 = 2026-11-14
+  OK   at=2026-11-30T23:59:59+09:00 [세션 Asia/Seoul] (11D 종료일 마지막 초 → 진행 중) = PR-2026-11B,PR-2026-11C,PR-2026-11D
+  OK   at=2026-11-30T23:59:59+09:00 [세션 UTC] (11D 종료일 마지막 초 → 진행 중) = PR-2026-11B,PR-2026-11C,PR-2026-11D
+  OK   at=2026-11-30T23:59:59+09:00 [세션 America/Los_Angeles] (11D 종료일 마지막 초 → 진행 중) = PR-2026-11B,PR-2026-11C,PR-2026-11D
+       KST 날짜 = 2026-11-30
+  OK   at=2026-12-01T00:00:00+09:00 [세션 Asia/Seoul] (다음 날 0시 → 11D·11B 종료) = PR-2026-11C
+  OK   at=2026-12-01T00:00:00+09:00 [세션 UTC] (다음 날 0시 → 11D·11B 종료) = PR-2026-11C
+  OK   at=2026-12-01T00:00:00+09:00 [세션 America/Los_Angeles] (다음 날 0시 → 11D·11B 종료) = PR-2026-11C
+       KST 날짜 = 2026-12-01
+  OK   at=2026-11-30T15:30:00Z [세션 Asia/Seoul] (UTC 표기(= KST 12-01 00:30) → KST 기준 11C만) = PR-2026-11C
+  OK   at=2026-11-30T15:30:00Z [세션 UTC] (UTC 표기(= KST 12-01 00:30) → KST 기준 11C만) = PR-2026-11C
+  OK   at=2026-11-30T15:30:00Z [세션 America/Los_Angeles] (UTC 표기(= KST 12-01 00:30) → KST 기준 11C만) = PR-2026-11C
+       KST 날짜 = 2026-12-01
+  (참고) 판정식 없이 ::date 만 쓰면 세션 UTC 에서 at=2026-11-30T15:30Z → PR-2026-11B,PR-2026-11C,PR-2026-11D  ← KST 로는 이미 종료된 11B·11D 가 진행 중으로 나옴(그래서 식을 고정)
+$ 5) chat 규칙
+  OK   같은 created_at 3건의 seq 순서 = a1,a2,a3
+  실행 계획(대화별 재조회): Index Scan using ix_message_conversation_seq on message /   Index Cond: (conversation_id = '00000000-0000-0000-0000-0000000000c1'::uuid)
+  OK   재평가 후 feedback 행 수 = 1
+  OK   재평가 후 rating(마지막 값) = down
+  OK   updated_at > created_at(트리거) = true
+  OK   feedback_stats intent NULL 행 수 = 0
+  OK   feedback_stats S2 = S2 up=0 down=1
+  OK   conversation.title 주석(D-6) = True
+$ 6) 소재 검색(F8)
+  OK   materials @> {린넨} AND 셔츠 AND ≤ 50,000 = P-1003,P-1021,P-1023
+  실행 계획(seqscan off): Bitmap Heap Scan on product /   Recheck Cond: (materials @> '{린넨}'::text[]) /   ->  Bitmap Index Scan on ix_product_materials /         Index Cond: (materials @> '{린넨}'::text[])
+  OK   ix_product_materials 사용
+  pg_trgm 실측(근거용 임시 테이블, 마이그레이션 아님):
+    show_trgm('린넨 100%') = {0xa203da,0xd9e932,0x187c26,"  1"," 10","00 ",100}
+    datctype = en_US.utf8
+    plan ILIKE '%린넨%' = Bitmap Heap Scan on trgm_probe (actual rows=7 loops=1) /   Recheck Cond: ((material)::text ~~* '%린넨%'::text) /   Rows Removed by Index Recheck: 23 /   Heap Blocks: exact=1 /   ->  Bitmap Index Scan on trgm_probe_ix (actual rows=30 loops=1) /         Index Cond: ((material)::text ~~* '%린넨%'::text)
+종합: PASS
+$ docker rm -f pgtest → 컨테이너 삭제, 남은 pgtest: 0

@@ -1,0 +1,82 @@
+# W1-P3-02 검색 인덱스 실측 (2026-11-14 16:10:37)
+
+## Elasticsearch
+
+$ docker run -d --name w1p302-estest elasticsearch:8.15.3 (single-node, security off)
+$ bin/elasticsearch-plugin install --batch analysis-nori → -> Please restart Elasticsearch to activate any plugins installed
+ES 8.15.3 준비, 플러그인: analysis-nori
+
+| 확인 | 결과 | 값 |
+|---|---|---|
+| PUT /kb-v1 ← es-index-kb.json 그대로 | OK | HTTP 200 {"acknowledged": true, "shards_acknowledged": true, "index": "kb-v1"} |
+| 대조: _comment 넣은 본문은 거부 | OK | HTTP 400 unknown key [_comment] for create index |
+| PUT /kb-nodict(사전 없는 이전 설정, 비교용) | OK | HTTP 200 |
+| 별칭 kb → kb-v1 | OK | ['kb-v1'] |
+
+### _analyze — 이전(사전 없음) vs 수정(kb-v1 ko_text)
+
+| 입력 | 이전 토큰 | 수정 토큰 | 필수 토큰 | 결과 |
+|---|---|---|---|---|
+| 린넨 | ['린'] | ['린넨'] | ['린넨'] | OK |
+| 워셔블 | ['셔블'] | ['워셔블'] | ['워셔블'] | OK |
+| 극세사 | ['극', '세사'] | ['극세사'] | ['극세사'] | OK |
+| 모달 차렵이불 세트(퀸) | ['모달', '차렵', '세트', '퀸'] | ['모달', '차렵이불', '차렵', '이불', '세트', '퀸'] | ['차렵이불', '차렵', '이불'] | OK |
+| 차렵이불 | ['차렵이불', '차렵', '이불'] | ['차렵이불', '차렵', '이불'] | ['차렵이불', '이불'] | OK |
+| 반품(청약철회) 정책 | ['반품', '청약', '철회', '정책'] | ['반품', '청약철회', '청약', '철회', '정책'] | ['청약철회'] | OK |
+| 제주·도서산간 배송 | ['제주', '도서', '산간', '배송'] | ['제주', '도서산간', '도서', '산간', '배송'] | ['도서산간'] | OK |
+| 와이드 슬랙스 | ['와이드', '슬랙스'] | ['와이드', '슬랙스'] | ['슬랙스'] | OK |
+| 린넨 셔츠 원피스 | ['린', '셔츠', '원피스'] | ['린넨', '셔츠', '원피스'] | ['린넨', '원피스'] | OK |
+| 상품 하자나 오배송은 | ['상품', '하', '나', '오', '배송'] | ['상품', '하자', '오배송'] | ['하자', '오배송'] | OK |
+| 울 블렌드 라운드 니트 | ['블', '렌', '드', '라운드', '니트'] | ['블렌드', '라운드', '니트'] | ['블렌드'] | OK |
+| 린넨 이지 팬츠 베이지 | ['린', '이', '잇', '팬츠', '베이지'] | ['린넨', '이지', '팬츠', '베이지'] | ['린넨', '이지', '베이지'] | OK |
+| 서울 강남점 겨울 이불 | ['서울', '강남', '점', '겨울', '이불'] | ['서울', '강남', '점', '겨울', '이불'] | ['서울', '겨울', '이불'] | OK |
+| 색인 kb-v1 | OK | 청크 77(기대 77: 정책 23·FAQ 20·톤 4·상품 30), 오류 0 |
+| 색인 kb-nodict | OK | 청크 77(기대 77: 정책 23·FAQ 20·톤 4·상품 30), 오류 0 |
+
+### match body 검색 — 사전 없음(kb-nodict) vs 수정(kb-v1)
+
+| 질의 | kb-nodict 적중 | kb-v1 적중 | 반드시 포함 | 결과 |
+|---|---|---|---|---|
+| 이불 | 4건 ['P-1024', 'P-1025', 'P-1026', 'P-1027'] | 4건 ['P-1024', 'P-1025', 'P-1026', 'P-1027'] | ['P-1024', 'P-1025', 'P-1027'] | OK |
+| 린넨 | 7건 ['P-1003', 'P-1004', 'P-1007', 'P-1016', 'P-1020', 'P-1021', 'P-1023'] | 7건 ['P-1003', 'P-1004', 'P-1007', 'P-1016', 'P-1020', 'P-1021', 'P-1023'] | ['P-1003', 'P-1004', 'P-1007', 'P-1016', 'P-1020', 'P-1021', 'P-1023'] | OK |
+| 차렵이불 | 0건 [] | 1건 ['P-1024'] | ['P-1024'] | OK |
+| 극세사 | 2건 ['P-1027', 'P-1030'] | 2건 ['P-1027', 'P-1030'] | ['P-1027', 'P-1030'] | OK |
+| 워셔블 | 1건 ['P-1028'] | 1건 ['P-1028'] | ['P-1028'] | OK |
+| 청약철회 | 1건 ['POL-RETURN#제1조'] | 1건 ['POL-RETURN#제1조'] | ['POL-RETURN#제1조'] | OK |
+| 도서산간 | 4건 ['FAQ-04', 'FAQ-20', 'POL-SHIP-REMOTE#제1조', 'POL-SHIP-REMOTE#제2조'] | 4건 ['FAQ-04', 'FAQ-20', 'POL-SHIP-REMOTE#제1조', 'POL-SHIP-REMOTE#제2조'] | ['POL-SHIP-REMOTE#제1조', 'FAQ-20'] | OK |
+
+### match title(상품명·문서 제목만) 검색 — 사전 없음 vs 수정
+
+| 질의 | kb-nodict 적중 | kb-v1 적중 | 반드시 포함 | 결과 |
+|---|---|---|---|---|
+| 이불 | 2건 ['P-1025', 'P-1027'] | 3건 ['P-1024', 'P-1025', 'P-1027'] | ['P-1024', 'P-1025', 'P-1027'] | OK |
+| 차렵이불 | 0건 [] | 1건 ['P-1024'] | ['P-1024'] | OK |
+| 극세사 | 2건 ['P-1027', 'P-1030'] | 2건 ['P-1027', 'P-1030'] | ['P-1027', 'P-1030'] | OK |
+| 하자 | 4건 ['FAQ-14', 'POL-DEFECT#제1조', 'POL-DEFECT#제2조', 'POL-DEFECT#제3조'] | 3건 ['POL-DEFECT#제1조', 'POL-DEFECT#제2조', 'POL-DEFECT#제3조'] | ['POL-DEFECT#제1조'] | OK |
+| 블렌드 | 1건 ['P-1011'] | 1건 ['P-1011'] | ['P-1011'] | OK |
+
+오탐 대조 _analyze('린스 린넨'): 이전 ['린스', '린'] / 수정 ['린스', '린넨']
+
+| 별칭 kb 로 '린넨' 검색 = kb-v1 결과 | OK | 7건 |
+
+## Qdrant
+
+$ docker run -d --name w1p302-qdtest qdrant/qdrant:v1.12.4
+| 확인 | 결과 | 값 |
+|---|---|---|
+| PUT /collections/kb_v1 ← collection | OK | HTTP 200 |
+| payload index doc_id:keyword | OK | HTTP 200 ok |
+| payload index doc_type:keyword | OK | HTTP 200 ok |
+| payload index tags:keyword | OK | HTTP 200 ok |
+| payload index product_id:keyword | OK | HTTP 200 ok |
+| payload index valid_from:datetime | OK | HTTP 200 ok |
+| POST /collections/aliases ← alias | OK | HTTP 200 |
+| 컬렉션 설정 1024·Cosine | OK | {'size': 1024, 'distance': 'Cosine'} |
+| payload_schema | OK | {'product_id': 'keyword', 'valid_from': 'datetime', 'tags': 'keyword', 'doc_type': 'keyword', 'doc_id': 'keyword'} |
+| 별칭 kb 로 예시 payload 점 upsert | OK | HTTP 200 ok |
+| 별칭 kb 필터 조회(doc_type=policy, valid_from ≤ 기준일) | OK | HTTP 200 1건 ['POL-OMNI#제1조'] |
+| payload 필드 ⊂ ES 필드(이름 통일) | OK | ['body', 'chunk_id', 'clause_no', 'doc_id', 'doc_type', 'source', 'tags', 'title', 'valid_from'] |
+
+$ docker rm -f w1p302-estest w1p302-qdtest → 남은 컨테이너: 0
+
+종합: PASS
