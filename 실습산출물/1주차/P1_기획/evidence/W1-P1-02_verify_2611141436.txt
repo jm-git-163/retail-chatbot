@@ -1,0 +1,14 @@
+﻿RUN_TS=2611141436  (재검증: 개정본 푸시 후)
+## gh repo view
+{"name":"retail-chatbot","visibility":"PRIVATE"}
+## git check-ignore .env
+.env
+## ls-files .env count=0
+## CLAUDE.md R-1..R-11 present=11/11
+## 1주차 stage folders+app+index present=10/10
+## git status --porcelain lines=0 (0 = clean)
+## HEAD=aee9fde5205446e0e47b76a10035575b617e2f40
+## origin/main=aee9fde5205446e0e47b76a10035575b617e2f40
+## HEAD==origin/main: True
+## origin/main 업무조사.md 개정본 여부(Reuters·연초 이후 문구): True
+## origin/main 에 W1-P1-02_검증.md 존재: True
