@@ -1,0 +1,27 @@
+[
+  {
+    "id": "B-MOA",
+    "name": "모아베이직",
+    "description": "매일 입는 기본 의류"
+  },
+  {
+    "id": "B-LINO",
+    "name": "리노앤코",
+    "description": "린넨·면 소재 전문"
+  },
+  {
+    "id": "B-DAILY",
+    "name": "데일리핏",
+    "description": "출근·외출용 단정한 핏"
+  },
+  {
+    "id": "B-POGEUN",
+    "name": "포근한방",
+    "description": "침구·패브릭"
+  },
+  {
+    "id": "B-TERRA",
+    "name": "테라리빙",
+    "description": "러그·홈데코"
+  }
+]

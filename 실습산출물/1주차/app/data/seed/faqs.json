@@ -1,0 +1,224 @@
+[
+  {
+    "id": "FAQ-01",
+    "question": "온라인에서 산 걸 매장에서 반품할 수 있나요?",
+    "answer": "받은 날부터 7일 이내라면 전국 매장에서 반품할 수 있고, 매장 반품은 반품 배송비가 없습니다.",
+    "related_policy_ids": [
+      "POL-OMNI"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-02",
+    "question": "단순 변심으로 교환하면 배송비는 누가 내나요?",
+    "answer": "사이즈·색상 변경 같은 단순 변심 교환은 왕복 배송비 6,000원을 고객님이 부담합니다.",
+    "related_policy_ids": [
+      "POL-EXCHANGE"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-03",
+    "question": "주문하면 며칠 만에 받나요?",
+    "answer": "결제 후 영업일 1~3일 안에 출고되고, 출고 후 보통 1~2일 안에 도착합니다.",
+    "related_policy_ids": [
+      "POL-SHIP"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-04",
+    "question": "제주도도 배송 기간이 같나요?",
+    "answer": "제주·도서산간은 1~3일 더 걸릴 수 있고, 제주는 추가 배송비 3,000원이 붙습니다.",
+    "related_policy_ids": [
+      "POL-SHIP-REMOTE"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-05",
+    "question": "무료 배송 기준이 얼마인가요?",
+    "answer": "주문 금액 50,000원 이상이면 무료 배송입니다.",
+    "related_policy_ids": [
+      "POL-SHIP"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-06",
+    "question": "반품 신청은 언제까지 가능한가요?",
+    "answer": "상품을 받은 날부터 7일 이내에 신청할 수 있습니다.",
+    "related_policy_ids": [
+      "POL-RETURN"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-07",
+    "question": "환불은 언제 들어오나요?",
+    "answer": "반품 상품 검수 후 3영업일 안에 결제 수단으로 환불되며, 카드 취소 반영에 3~5영업일이 더 걸릴 수 있습니다.",
+    "related_policy_ids": [
+      "POL-REFUND"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-08",
+    "question": "사진과 색이 달라요. 반품되나요?",
+    "answer": "모니터 차이 정도의 색감 차이는 단순 변심 기준을 따르고, 상품 정보와 명백히 다른 색상은 오배송으로 처리합니다.",
+    "related_policy_ids": [
+      "POL-DEFECT",
+      "POL-RETURN"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-09",
+    "question": "택을 떼었는데 교환할 수 있나요?",
+    "answer": "택을 제거했거나 착용 흔적이 있으면 교환·반품이 어렵습니다.",
+    "related_policy_ids": [
+      "POL-EXCHANGE",
+      "POL-RETURN"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-10",
+    "question": "불량 상품을 받았어요.",
+    "answer": "하자 상품은 받은 날부터 3개월, 안 날부터 30일 이내에 신청할 수 있고 배송비는 회사가 부담합니다.",
+    "related_policy_ids": [
+      "POL-DEFECT"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-11",
+    "question": "쿠폰이랑 할인 행사를 같이 쓸 수 있나요?",
+    "answer": "'중복 가능'으로 표시된 프로모션만 장바구니 쿠폰과 함께 쓸 수 있습니다.",
+    "related_policy_ids": [
+      "POL-COUPON"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-12",
+    "question": "온라인 할인을 매장에서도 받을 수 있나요?",
+    "answer": "온라인 전용 프로모션은 매장에서 적용되지 않습니다. 매장 전용 행사도 온라인에는 적용되지 않습니다.",
+    "related_policy_ids": [
+      "POL-COUPON"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-13",
+    "question": "매장에서 산 옷을 온라인으로 반품할 수 있나요?",
+    "answer": "매장 구매 상품은 영수증을 가지고 7일 이내에 매장에서만 반품할 수 있습니다.",
+    "related_policy_ids": [
+      "POL-OMNI"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-14",
+    "question": "매장 반품할 때 무엇을 가져가야 하나요?",
+    "answer": "주문번호를 확인할 수 있는 화면과 택이 붙은 상품을 가져오시면 됩니다.",
+    "related_policy_ids": [
+      "POL-OMNI"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-15",
+    "question": "반품하면 배송비가 얼마인가요?",
+    "answer": "단순 변심 반품은 3,000원이고, 무료 배송으로 받은 주문은 최초 배송비를 합해 6,000원입니다.",
+    "related_policy_ids": [
+      "POL-RETURN"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-16",
+    "question": "쿠폰 쓴 주문을 반품하면 쿠폰은요?",
+    "answer": "전체 반품하면 쿠폰은 유효기간 안에서 다시 발급됩니다.",
+    "related_policy_ids": [
+      "POL-COUPON"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-17",
+    "question": "출고가 늦어지면 어떻게 되나요?",
+    "answer": "출고가 3영업일을 넘으면 문자로 안내드리며 주문 취소를 선택하실 수 있습니다.",
+    "related_policy_ids": [
+      "POL-SHIP"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-18",
+    "question": "매장에서 다른 사이즈로 바꿀 수 있나요?",
+    "answer": "그 매장에 같은 상품 재고가 있을 때만 매장 교환이 가능하고, 없으면 온라인 교환으로 안내합니다.",
+    "related_policy_ids": [
+      "POL-OMNI"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-19",
+    "question": "오배송 받았을 때 배송비는요?",
+    "answer": "오배송에 따른 배송비는 모두 회사가 부담합니다.",
+    "related_policy_ids": [
+      "POL-DEFECT"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  },
+  {
+    "id": "FAQ-20",
+    "question": "도서산간 지역 추가 배송비는 얼마인가요?",
+    "answer": "제주 외 도서산간 지역은 추가 배송비 5,000원이 붙고, 무료 배송 주문에도 부과됩니다.",
+    "related_policy_ids": [
+      "POL-SHIP-REMOTE"
+    ],
+    "doc_type": "faq",
+    "source": "모아리빙 자주 묻는 질문(합성)",
+    "valid_from": "2026-01-01"
+  }
+]

@@ -1,0 +1,27 @@
+﻿# W1-P3-02 SQL 적용 시험 — postgres:17.2-alpine (2026-11-14 15:35:40)
+$ uv run --with pyyaml --with pglast app/tools/check_data.py --inserts <임시파일>
+$ docker run --rm -d --name pgtest -e POSTGRES_PASSWORD=<무작위> postgres:17.2-alpine
+PostgreSQL 준비 완료: PostgreSQL 17.2 on x86_64-pc-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+$ psql -v ON_ERROR_STOP=1 < catalog V1
+  → OK
+$ psql -v ON_ERROR_STOP=1 < chat V1
+  → OK
+$ psql -v ON_ERROR_STOP=1 < 시드 INSERT
+  → OK
+$ 테이블 수(BASE TABLE)
+  catalog | 9
+  chat | 3
+  chat 뷰: 1
+$ 시드 행 수
+  product | 30
+  category | 6
+  brand | 5
+  promotion | 6
+  promotion_product | 10
+  store | 3
+  store_product | 26
+  product_pair | 8
+  policy_doc | 9
+$ 제약 음성 시험(거부되어야 정상)
+종합: FAIL — ERROR:  new row for relation "promotion_product" violates check constraint "promotion_product_check"
+$ docker rm -f pgtest → 컨테이너 삭제, 남은 pgtest: 0

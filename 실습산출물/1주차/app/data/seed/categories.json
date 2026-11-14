@@ -1,0 +1,32 @@
+[
+  {
+    "id": "C-SHIRT",
+    "name": "셔츠",
+    "parent_id": null
+  },
+  {
+    "id": "C-PANTS",
+    "name": "바지",
+    "parent_id": null
+  },
+  {
+    "id": "C-KNIT",
+    "name": "니트·가디건",
+    "parent_id": null
+  },
+  {
+    "id": "C-DRESS",
+    "name": "원피스",
+    "parent_id": null
+  },
+  {
+    "id": "C-BEDDING",
+    "name": "침구",
+    "parent_id": null
+  },
+  {
+    "id": "C-RUG",
+    "name": "러그·홈데코",
+    "parent_id": null
+  }
+]

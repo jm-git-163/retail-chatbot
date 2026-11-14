@@ -1,0 +1,45 @@
+{
+  "_comment": "W1-P3-02 Elasticsearch 인덱스 kb-v1(별칭 kb). 적용: PUT /kb-v1 에 이 파일에서 _comment 를 뺀 본문을 보낸다(W1-P4-01 apply-schemas). nori 설정 키는 공식 문서(analysis-nori-tokenizer, analysis-nori-speech) 기준.",
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "analysis": {
+      "tokenizer": {
+        "ko_nori_mixed": {
+          "type": "nori_tokenizer",
+          "decompound_mode": "mixed"
+        }
+      },
+      "filter": {
+        "ko_pos_filter": {
+          "type": "nori_part_of_speech"
+        }
+      },
+      "analyzer": {
+        "ko_text": {
+          "type": "custom",
+          "tokenizer": "ko_nori_mixed",
+          "filter": ["ko_pos_filter", "lowercase"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "doc_id":     { "type": "keyword" },
+      "chunk_id":   { "type": "keyword" },
+      "title":      { "type": "text", "analyzer": "ko_text", "fields": { "raw": { "type": "keyword" } } },
+      "body":       { "type": "text", "analyzer": "ko_text" },
+      "doc_type":   { "type": "keyword" },
+      "source":     { "type": "keyword" },
+      "valid_from": { "type": "date", "format": "yyyy-MM-dd" },
+      "tags":       { "type": "keyword" },
+      "clause_no":  { "type": "keyword" },
+      "product_id": { "type": "keyword" }
+    }
+  },
+  "aliases": {
+    "kb": {}
+  }
+}

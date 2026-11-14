@@ -17,5 +17,9 @@ trim_trailing_whitespace = false
 [*.{ps1,cmd,bat}]
 end_of_line = crlf
 
+# Windows PowerShell 5.1은 BOM 없는 UTF-8을 시스템 코드페이지로 읽는다
+[*.ps1]
+charset = utf-8-bom
+
 [Makefile]
 indent_style = tab

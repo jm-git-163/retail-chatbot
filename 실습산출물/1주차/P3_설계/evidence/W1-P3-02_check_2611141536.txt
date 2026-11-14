@@ -1,0 +1,54 @@
+# W1-P3-02 RUN_TS=2611141536
+$ python app/tools/gen_seed.py
+categories.json: 6
+brands.json: 5
+products.json: 30
+promotions.json: 6
+stores.json: 3
+policy_docs.json: 8
+faqs.json: 20
+brand_guide.json: 1
+$ git diff --stat app/data/seed (재생성 결과가 커밋 대상과 같은지)
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+$ uv run --with pyyaml --with pglast app/tools/check_data.py
+# check_data — W1-P3-02
+
+| 검사 | 기준 | 결과 | 값 |
+|---|---|---|---|
+| J1 JSON 파싱 | 전부 성공 | PASS | 10개 OK |
+| N1 시드 개수 = 맥락 규모 | 8종 일치 | PASS | brand_guide 1, brands 5, categories 6, faqs 20, policy_docs 8, products 30, promotions 6, stores 3 |
+| R1 참조 무결성·ID 중복 | 위반 0 | PASS | 0 |
+| S1 시나리오 성립(S1·S2·S4 데이터) | 위반 0 | PASS | 진행 4·종료 ['PR-2026-07']·시작 전 ['PR-2026-12'], 카테고리 경유 전용 8개, 린넨≤5만 ['P-1003', 'P-1021', 'P-1023'], 러그 ['P-1028'], 침구 ['P-1024', 'P-1027'] |
+| P1 개인정보 패턴 없음 | 0건 | PASS | 0건 |
+| Q1 SQL 문법(pglast) | catalog·chat 파싱 성공 | PASS | pglast v8.8 |
+| Q2 요구 테이블 10개 | 모두 있음 | PASS | 12개 테이블(2개 추가: store_product·product_pair) |
+| C1 계약 일치(API↔컬럼, ES·Qdrant·Neo4j, doc_type) | 위반 0 | PASS | OK |
+
+종합: PASS
+exit=0
+
+$ uv run --with pyyaml --with pglast app/tools/test_check_data.py  (음성 시험)
+| 사례 | 기대 FAIL 검사 | FAIL한 검사 | 판정 |
+|---|---|---|---|
+| 원본 | (없음) | - | OK |
+| D1 상품 1개 삭제(29개) | N1 | N1 | 탐지 |
+| D2 상품 카테고리 참조 깨짐 | R1 | R1 | 탐지 |
+| D3 FAQ 답변에 이메일 삽입 | P1 | P1 | 탐지 |
+| D4 종료 프로모션을 진행 중으로 변경 | S1 | S1 | 탐지 |
+| D5 catalog SQL 문법 오류 | Q1 | Q1,Q2 | 탐지 |
+| D6 chat.feedback 테이블 삭제 | Q2 | Q2,C1 | 탐지 |
+| D7 product.material 컬럼 삭제(API 불일치) | C1 | C1 | 탐지 |
+| D8 Qdrant 차원 768 | C1 | C1 | 탐지 |
+| D9 Neo4j Store 고유 제약 삭제 | C1 | C1 | 탐지 |
+| D10 ES body 분석기를 standard로 | C1 | C1 | 탐지 |
+| D11 JSON 파손 | J1 | J1,N1 | 탐지 |
+
+탐지 11/11 · 종합: PASS
+exit=0
+
+## W1-P3-01 회귀(retrieval.yaml DocType에 faq 추가)
+Woohoo! Your API descriptions are valid. 🎉
+You have 3 warnings.
+종합: PASS
+탐지 20/20 · 종합: PASS
