@@ -1,0 +1,45 @@
+{
+  "screen": "SCR-02",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "boxes": {
+    "promo-filter-channel": {
+      "x": 138,
+      "y": 116,
+      "w": 86,
+      "h": 37
+    },
+    "promo-filter-status": {
+      "x": 273,
+      "y": 116,
+      "w": 90,
+      "h": 37
+    },
+    "promo-count": {
+      "x": 379,
+      "y": 125,
+      "w": 24,
+      "h": 19
+    },
+    "promo-card-PR-2026-11D": {
+      "x": 104,
+      "y": 365,
+      "w": 403,
+      "h": 171
+    },
+    "promo-status": {
+      "x": 119,
+      "y": 182,
+      "w": 50,
+      "h": 18
+    },
+    "promo-discount": {
+      "x": 119,
+      "y": 235,
+      "w": 373,
+      "h": 26
+    }
+  }
+}

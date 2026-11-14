@@ -21,3 +21,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 ~$*
+
+# 테스트·캡처 도구 결과물
+test-results/
+playwright-report/

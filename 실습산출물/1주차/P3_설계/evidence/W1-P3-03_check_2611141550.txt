@@ -1,0 +1,60 @@
+# W1-P3-03 RUN_TS=2611141550
+$ npm --prefix app/services/web run build
+
+> retail-chatbot-web@0.1.0 build
+> vue-tsc --noEmit && vite build
+
+vite v6.0.7 building for production...
+transforming...
+✓ 44 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.31 kB
+dist/assets/index-DQv_iqYb.css    6.24 kB │ gzip:  1.71 kB
+dist/assets/index-DLLexLVF.js   127.51 kB │ gzip: 50.05 kB
+✓ built in 1.30s
+exit=0
+
+$ npm --prefix app/services/web run capture  (Playwright 1.49.1, chromium headless, 1440×900)
+  ✓  1 capture.spec.ts:33:3 › SCR-01 캡처 (3.3s)
+  ✓  2 capture.spec.ts:33:3 › SCR-02 캡처 (950ms)
+  ✓  3 capture.spec.ts:33:3 › SCR-03 캡처 (4.1s)
+  ✓  4 capture.spec.ts:33:3 › SCR-04 캡처 (883ms)
+  4 passed (13.9s)
+
+$ uv run --with python-pptx==1.0.2 app/tools/gen_screen_spec_pptx.py
+생성: P3_설계\W1-P3-03_화면설계서.pptx (슬라이드 6)
+$ uv run --with python-pptx==1.0.2 app/tools/gen_screen_spec_pptx.py --verify
+# verify — W1-P3-03_화면설계서.pptx
+
+| 검사 | 결과 | 값 |
+|---|---|---|
+| 슬라이드 수 = 2 + 화면 수 | PASS | 6 (기대 6) |
+| SCR-01 슬라이드(SCR ID·이미지 1·표 1·표 행 = 명세·마커 = 구성요소·좌표·이벤트/API/FR) | PASS | 이미지 1 · 표 1 · 행 8/8 · 마커 8 · 좌표 누락 [] |
+| SCR-02 슬라이드(SCR ID·이미지 1·표 1·표 행 = 명세·마커 = 구성요소·좌표·이벤트/API/FR) | PASS | 이미지 1 · 표 1 · 행 6/6 · 마커 6 · 좌표 누락 [] |
+| SCR-03 슬라이드(SCR ID·이미지 1·표 1·표 행 = 명세·마커 = 구성요소·좌표·이벤트/API/FR) | PASS | 이미지 1 · 표 1 · 행 9/9 · 마커 9 · 좌표 누락 [] |
+| SCR-04 슬라이드(SCR ID·이미지 1·표 1·표 행 = 명세·마커 = 구성요소·좌표·이벤트/API/FR) | PASS | 이미지 1 · 표 1 · 행 5/5 · 마커 5 · 좌표 누락 [] |
+
+| 슬라이드 | 화면 | SCR ID | 이미지 | 표 | 표 행 | 마커 |
+|---|---|---|---|---|---|---|
+| 1 | 표지 | - | - | - | - | - |
+| 2 | 화면 목록 | - | - | 1 | - | - |
+| 3 | SCR-01 | 있음 | 1 | 1 | 8 | 8 |
+| 4 | SCR-02 | 있음 | 1 | 1 | 6 | 6 |
+| 5 | SCR-03 | 있음 | 1 | 1 | 9 | 9 |
+| 6 | SCR-04 | 있음 | 1 | 1 | 5 | 5 |
+
+종합: PASS
+exit=0
+
+## 음성 시험(변조 사본 → FAIL 이어야 정상)
+### neg_table
+| SCR-01 슬라이드(SCR ID·이미지 1·표 1·표 행 = 명세·마커 = 구성요소·좌표·이벤트/API/FR) | FAIL | 이미지 1 · 표 0 · 행 0/8 · 마커 8 · 좌표 누락 [] |
+종합: FAIL
+### neg_marker
+| SCR-03 슬라이드(SCR ID·이미지 1·표 1·표 행 = 명세·마커 = 구성요소·좌표·이벤트/API/FR) | FAIL | 이미지 1 · 표 1 · 행 9/9 · 마커 8 · 좌표 누락 [] |
+종합: FAIL
+### neg_slide
+| 슬라이드 수 = 2 + 화면 수 | FAIL | 5 (기대 6) |
+| SCR-04 슬라이드 존재 | FAIL | 슬라이드 없음 |
+종합: FAIL

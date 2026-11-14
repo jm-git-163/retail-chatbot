@@ -1,0 +1,39 @@
+{
+  "screen": "SCR-04",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "boxes": {
+    "conversation-list": {
+      "x": 104,
+      "y": 116,
+      "w": 300,
+      "h": 240
+    },
+    "conversation-detail": {
+      "x": 416,
+      "y": 116,
+      "w": 920,
+      "h": 240
+    },
+    "feedback-filter": {
+      "x": 830,
+      "y": 385,
+      "w": 72,
+      "h": 37
+    },
+    "feedback-table": {
+      "x": 104,
+      "y": 370,
+      "w": 813,
+      "h": 211
+    },
+    "feedback-stats": {
+      "x": 929,
+      "y": 370,
+      "w": 407,
+      "h": 211
+    }
+  }
+}
