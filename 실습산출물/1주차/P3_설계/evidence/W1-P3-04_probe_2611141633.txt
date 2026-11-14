@@ -1,0 +1,62 @@
+# W1-P3-04 개정 1 실측 — create_agent 스트림 필터·반복 상한·한도 미들웨어·체크포인터 누적 RUN_TS=2611141633
+# 스크립트: P3_설계/evidence/W1-P3-04_probe_2611141633.py (가짜 모델, 네트워크 호출 없음)
+$ uv run --with langgraph==1.2.19 --with langchain==1.4.7 --with langchain-openai==1.7.3 python W1-P3-04_probe_2611141633.py
+versions: {'langchain': '1.4.7', 'langgraph': '1.2.19', 'langchain-core': '1.8.0'}
+
+## A. 스트림 필터 — 툴 호출 턴에 텍스트가 있는 경우(툴 1회 → 최종)
+A1 langgraph_node=='model' 필터만: '도구전문장0. 검색할게요.최종 첫 문장입니다. 최종 둘째 문장입니다.'
+A1 판정: 툴 호출 턴 텍스트 섞임
+A2 '툴 호출 없는 AI 메시지(id)'만: '최종 첫 문장입니다. 최종 둘째 문장입니다.'
+A2 판정: 최종 턴만
+A3 청크 순서(앞 6개): [('chunk', 'ai-0', '도구전문장0. ', False), ('chunk', 'ai-0', '검색할게요.', False), ('chunk', 'ai-0', '', True), ('chunk', 'lc_run--01a1d8fb-ebdf-7429-b128-50181e1e35a4', '', False), ('chunk', '01c839f6-2660-43ce-9cdc-afdc20a80850', '{"items":[],"total":0}', False), ('chunk', 'ai-final', '최종 ', False)] · 첫 tool_call_chunk 위치: 2
+A3 툴 호출 턴 id: ['ai-0'] — 판정 시점: 그 턴의 updates(model 노드 완료) 이후. 즉 턴이 끝나기 전에는 tool_calls 유무를 확정할 수 없음
+
+## B. 2단계(수집은 코드, 생성은 툴 없는 모델 스트림) — 생성 스트림 청크 전부가 최종 답변인지
+B1 청크 수: 11 tool_call_chunks 있음: False 본문: '최종 첫 문장입니다. 최종 둘째 문장입니다.'
+
+## C. 반복 상한 — 순차 툴 N회에 필요한 최소 recursion_limit(미들웨어 없음 / 있음)
+C 미들웨어=False 순차 툴 1회 → 최소 recursion_limit 4
+C 미들웨어=False 순차 툴 2회 → 최소 recursion_limit 6
+C 미들웨어=False 순차 툴 3회 → 최소 recursion_limit 8
+C 미들웨어=False 순차 툴 4회 → 최소 recursion_limit 10
+C 미들웨어=False 순차 툴 5회 → 최소 recursion_limit 12
+C 미들웨어=True 순차 툴 1회 → 최소 recursion_limit 10
+C 미들웨어=True 순차 툴 2회 → 최소 recursion_limit 15
+C 미들웨어=True 순차 툴 3회 → 최소 recursion_limit 20
+C 미들웨어=True 순차 툴 4회 → 최소 recursion_limit 25
+C 미들웨어=True 순차 툴 5회 → 최소 recursion_limit 30
+
+## D. 상한 초과 동작(ToolCallLimit run_limit=2, continue / ModelCallLimit run_limit=3, end), 모델은 툴 4회 시도
+D HumanMessage 'hi' 
+D AIMessage '도구전문장0. 검색할게요.' tool_calls
+D ToolMessage '{"items":[],"total":0}' 
+D AIMessage '도구전문장1. 검색할게요.' tool_calls
+D ToolMessage '{"items":[],"total":0}' 
+D AIMessage '도구전문장2. 검색할게요.' tool_calls
+D ToolMessage 'Tool call limit exceeded. Do not make additional tool calls.' 
+D AIMessage 'Model call limits exceeded: run limit (3/3)' []
+
+## E. recursion_limit 8 에서 순차 툴 4회(검수관 q4 재현, 미들웨어 없음)
+E 결과: GraphRecursionError Recursion limit of 8 reached without hitting a stop condition. You can increase 
+
+## F. 체크포인터 + 같은 thread_id 재호출 시 누적 리듀서(operator.add) 동작
+F1 같은 thread 2회째 warnings: ['턴 경고', '턴 경고'] (1회째: ['턴 경고'] )
+F2 새 thread(request_id) warnings: ['턴 경고']
+F3 체크포인터 없음 2회째: ['턴 경고'] ['턴 경고']
+rc=0
+
+# 검수관 q4.py 재실행(recursion_limit 8, 순차 툴 4회)
+create_agent params: ['model', 'tools', 'system_prompt', 'middleware', 'response_format', 'state_schema', 'context_schema', 'checkpointer', 'store', 'interrupt_before', 'interrupt_after', 'debug', 'name', 'cache', 'transformers']
+ChatOpenAI stream_usage field: True
+{'type': 'err', 'e': 'GraphRecursionError', 'msg': 'Recursion limit of 8 reached without hitting a stop condition. You can increase the limit by setting'}
+{'type': 'nodes', 'v': ['model', 'tools']}
+rc=0
+
+# 설치본 미들웨어 시그니처
+langchain 1.4.7 langgraph 1.2.19 langchain-core 1.8.0
+create_agent params: ['model', 'tools', 'system_prompt', 'middleware', 'response_format', 'state_schema', 'context_schema', 'checkpointer', 'store', 'interrupt_before', 'interrupt_after', 'debug', 'name', 'cache', 'transformers']
+ToolCallLimitMiddleware (self, *, tool_name: 'str | None' = None, thread_limit: 'int | None' = None, run_limit: 'int | None' = None, exit_behavior: 'ExitBehavior' = 'continue') -> 'None'
+  doc: Track tool call counts and enforces limits during agent execution. /  /     This middleware monitors the number of tool calls made and can terminate or /     restrict execution when limits are exceeded. It supports both thread-level /     (persistent across runs) and run-level (per invocation) call counting. / 
+ModelCallLimitMiddleware (self, *, thread_limit: 'int | None' = None, run_limit: 'int | None' = None, exit_behavior: "Literal['end', 'error']" = 'end') -> 'None'
+  doc: Tracks model call counts and enforces limits. /  /     This middleware monitors the number of model calls made during agent execution /     and can terminate the agent when specified limits are reached. It supports /     both thread-level and run-level call counting with configurable exit behaviors. / 
+ChatOpenAI stream_usage: True

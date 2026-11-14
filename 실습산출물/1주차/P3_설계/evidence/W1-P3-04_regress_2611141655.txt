@@ -1,0 +1,161 @@
+# 회귀 RUN_TS=2611141655 — W1-P3-04 개정 2(혼합안)로 P3-01·ADR-004·retrieval.yaml·정본 v0.7·명세서 수정 뒤(최종본)
+
+## 1. redocly
+$ npx -y @redocly/cli@2.78.0 lint P3_설계/api/*.yaml
+
+[90mP3_설계\api\retrieval.yaml: validated in 19ms
+
+[39m[32mWoohoo! Your API descriptions are valid. 🎉
+[39m[33mYou have 3 warnings.
+[39m
+rc=0
+
+## 2. check_architecture
+$ uv run --with pyyaml app/tools/check_architecture.py
+# check_architecture — 1주차
+
+| 검사 | 기준 | 결과 | 값 |
+|---|---|---|---|
+| A1 모든 FR → 서비스 ≥ 1 | 20건·미매핑 0 | PASS | 20건 |
+| A2 서비스 이름 유효 | 0 | PASS | 0 |
+| A3 정본 5.2 행렬 = 정본 FR 표 | 차이 0 | PASS | 0 |
+| A4 설계서 §8 = 정본 FR 표 | 차이 0 | PASS | 0 |
+| B1 시퀀스 3개(5.1 S1·5.2 S3·5.3 S4) | 3개 | PASS | 3 |
+| B2 시퀀스 흐름(Gateway 2종 송수신·반환 경로·직통 금지·critic 선행) | 위반 0 | PASS | 0 |
+| C1 판별자 매핑 6종 | agent·token·reset·citation·done·error | PASS | OK |
+| C2 이벤트별 필수 필드·type enum | 위반 0 | PASS | 0 |
+| D1 설계서 §6.1 이벤트·필드·error 코드 = chat.yaml(양방향) | 차이 0 | PASS | 0 |
+| E1 스트림 응답 = text/event-stream | chat·agent | PASS | OK |
+| F1 라우팅 표·SSE 타임아웃 해제 | 위반 0 | PASS | OK |
+| G1 ADR ≥ 4건·결정/근거/기각 대안(≥2)/결과 | 위반 0 | PASS | 4건 OK |
+| H1 뒤 단계 계약(W1-P3-02·03, W1-P4-02~05) | 누락 0 | PASS | OK |
+| I1 외부 경로 ⊂ 게이트웨이 접두사·내부 전용은 /api 아님 | 위반 0 | PASS | 0 |
+
+| 시퀀스 | 위반 | 메시지 수 |
+|---|---|---|
+| 5.1 S1 상품 추천 | 없음 | 33 |
+| 5.2 S3 정책 FAQ | 없음 | 32 |
+| 5.3 S4 홍보 문구 | 없음 | 37 |
+
+종합: PASS
+rc=0
+
+## 3. test_check_architecture
+$ uv run --with pyyaml app/tools/test_check_architecture.py
+| 사례 | 기대 | 결과 | FAIL한 검사 |
+|---|---|---|---|
+| 원본 | PASS | PASS | |
+| N1 S3: SCG를 자기 메시지만 남기고 브라우저→chat 직행 | FAIL | FAIL | B2 |
+| N2 S4: LiteLLM 응답을 모두 O->>O로, AI->>AI 1줄만 | FAIL | FAIL | B2 |
+| N3 TokenEvent seq·text 삭제 | FAIL | FAIL | C2 |
+| N4 DoneEvent needs_check·citations 필수 해제 | FAIL | FAIL | C2 |
+| N5 /api/chat/stream 응답을 application/json으로 | FAIL | FAIL | E1 |
+| N6 SSE 라우트 타임아웃 해제 삭제 | FAIL | FAIL | F1 |
+| N7 §6.1 error 행의 code 필드 삭제 | FAIL | FAIL | D1 |
+| N8 AgentRequest.user_type을 integer로 | FAIL | FAIL | H1 |
+| N9 ADR-002 기각 대안 절 삭제 | FAIL | FAIL | G1 |
+| N10 TokenEvent type enum을 agent로 | FAIL | FAIL | C2 |
+| N11 §8 FR-13에서 api-gateway 제거 | FAIL | FAIL | A4 |
+| N12 정본 FR-08 담당 서비스 공란 | FAIL | FAIL | A1,A3,A4 |
+| N13 S1: critic 단계 삭제(검증 전 token) | FAIL | FAIL | B2 |
+| N14 S3: orchestrator→브라우저 직통 이벤트 | FAIL | FAIL | B2 |
+| N15 reset 이벤트 판별자 매핑 삭제 | FAIL | FAIL | C1 |
+| N16 ChatRequest.length 삭제(SCR-03 길이) | FAIL | FAIL | H1 |
+| N17 피드백 조회 GET 삭제(SCR-04) | FAIL | FAIL | H1 |
+| N18 §6.1 token 행에 스키마에 없는 필드 추가 | FAIL | FAIL | D1 |
+| N19 S4: critic 단계(O->>O) 삭제, agent{critic retry} 이벤트만 남김(qc M1) | FAIL | FAIL | B2 |
+| N20 S4: 재생성 뒤 critic 재검사만 삭제 | FAIL | FAIL | B2 |
+
+탐지 20/20 · 종합: PASS
+rc=0
+
+## 4. check_requirements
+$ python app/tools/check_requirements.py
+# check_requirements — W1-P2-01_요구사항정본.md
+FR=20 AC=45 NFR=10
+
+| 검사 | 기준 | 결과 | 값 |
+|---|---|---|---|
+| FR 건수 | 15~20 | PASS | 20 |
+| NFR 건수 | 8~10 | PASS | 10 |
+| FR 필수 열 공란 | 0 | PASS | 0 |
+| FR 우선순위 MoSCoW | 모두 유효 | PASS | OK |
+| FR별 AC ≥ 1 | 누락 0 | PASS | 0 |
+| FR별 AC ≤ 3 | 초과 0 | PASS | 0 |
+| AC의 FR 참조 유효 | 고아 0 | PASS | 0 |
+| AC ID 형식 AC-FR번호-n | 불일치 0 | PASS | 0 |
+| AC EARS 구조(정규식) 일치(선언=판정) | 불일치 0 | PASS | 0 |
+| 비EARS 문장 | 0 | PASS | 0 |
+| AC 모호어 | 0 | PASS | 0 |
+| 시나리오별 FR ≥ 1 | 미매핑 0 | PASS | 0 |
+| 추적표 = FR 표 시나리오 열 | 차이 0 | PASS | 0 |
+| NFR 목표값·측정 방법 | 누락 0 | PASS | 0 |
+
+| EARS 패턴 | 개수 |
+|---|---|
+| Ubiquitous | 10 |
+| Event-driven | 19 |
+| State-driven | 3 |
+| Unwanted | 13 |
+| Optional | 0 |
+| NON-EARS | 0 |
+
+| 시나리오 | FR 수 | FR |
+|---|---|---|
+| S1 | 11 | FR-01, FR-02, FR-03, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-20 |
+| S2 | 11 | FR-04, FR-05, FR-06, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-20 |
+| S3 | 9 | FR-07, FR-08, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18 |
+| S4 | 11 | FR-09, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19 |
+
+종합: PASS
+rc=0
+
+## 5. 명세서 재생성·검증
+$ uv run --with openpyxl app/tools/gen_requirements_xlsx.py
+생성: P2_분석\W1-P2-02_요구사항명세서.xlsx  (FR 20 · AC 45 · NFR 10)
+rc=0
+$ uv run --with openpyxl app/tools/gen_requirements_xlsx.py --verify
+# verify — P2_분석\W1-P2-02_요구사항명세서.xlsx ↔ P2_분석\W1-P2-01_요구사항정본.md  (비교한 셀 672개)
+
+| 검사 | 기준 | 결과 | 값 |
+|---|---|---|---|
+| 시트 6개·순서 | 표지 / 개요 / 기능요구 / 비기능요구 / 추적표 / 변경이력 | PASS | 표지 / 개요 / 기능요구 / 비기능요구 / 추적표 / 변경이력 |
+| FR 개수 | 20 | PASS | 20 |
+| AC 개수 | 45 | PASS | 45 |
+| NFR 개수 | 10 | PASS | 10 |
+| 전체 셀 = 정본(6개 시트 모든 행·열) | 차이 0 | PASS | 0 |
+| AC ID 집합 = 정본 | 차이 0 | PASS | 45개 |
+| 필수 셀 공란 | 0 | PASS | 0 |
+| 추적표 시나리오×FR = 정본 5.1 | 차이 0 | PASS | 일치 |
+| 추적표 FR×서비스 = 정본 5.2 | 차이 0 | PASS | 일치 |
+| 우선순위 드롭다운(F열) | Must/Should/Could/Won't | PASS | {'F2:F21': '"Must,Should,Could,Won\'t"', 'J2:J21': '"초안,확정,구현,검증"'} |
+| 상태 드롭다운(J열) | 초안/확정/구현/검증 | PASS |  |
+| 우선순위·상태 값 ∈ 목록 | 위반 0 | PASS | 0 |
+| 머리글 고정·자동 필터(표지 제외) | 누락 0 | PASS | 0 |
+| 줄바꿈·테두리 | 누락 0 | PASS | OK |
+
+| 시트 | 데이터 행 수(머리글 제외) | 열 수 |
+|---|---|---|
+| 표지 | 7 | 2 |
+| 개요 | 26 | 2 |
+| 기능요구 | 20 | 11 |
+| 비기능요구 | 10 | 6 |
+| 추적표 | 20 | 13 |
+| 변경이력 | 7 | 4 |
+
+종합: PASS
+rc=0
+
+## 6. 줄끝(CRLF 유지)
+P3_설계/api/retrieval.yaml CRLF 유지: True
+P2_분석/W1-P2-01_요구사항정본.md CRLF 유지: True
+P3_설계/adr/ADR-004_게이트스트리밍.md CRLF 유지: True
+
+## 7. Mermaid(P3-01·ADR-004)
+block 0 (flowchart LR): OK {"diagramType":"flowchart-v2","config":{}}
+block 1 (sequenceDiagram): OK {"diagramType":"sequence","config":{}}
+block 2 (sequenceDiagram): OK {"diagramType":"sequence","config":{}}
+block 3 (sequenceDiagram): OK {"diagramType":"sequence","config":{}}
+negative control: ERROR as expected
+blocks=4 errors=0
+rc=0

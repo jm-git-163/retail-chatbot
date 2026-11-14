@@ -1,0 +1,32 @@
+{
+  "name": "get_categories",
+  "description": "카테고리 이름을 ID로 바꾼다(예: 셔츠 → C-SHIRT). catalog GET /api/catalog/categories 결과를 툴 계층이 프로세스 안에 캐시하고 name 으로 거른다(완전 일치 우선, 없으면 포함 일치). 0개면 오류가 아니라 items=[].",
+  "upstream": "catalog-service GET /api/catalog/categories",
+  "timeout_s": 5,
+  "x-api-mapping": {"name": "tool"},
+  "x-contract": {"items": "Category[]"},
+  "x-omitted": [],
+  "x-filled-by-tool": [],
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {"type": "string", "minLength": 1, "maxLength": 50, "description": "카테고리 이름(없으면 전체)"}
+    }
+  },
+  "output_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["items"],
+    "properties": {
+      "items": {"type": "array", "items": {"type": "object", "required": ["id", "name"], "properties": {
+        "id": {"type": "string"}, "name": {"type": "string"}, "parent_id": {"type": ["string", "null"]}}}}
+    }
+  },
+  "examples": {
+    "input": {"name": "셔츠"},
+    "output": {"items": [{"id": "C-SHIRT", "name": "셔츠", "parent_id": null}]},
+    "error": {"error": {"code": "TIMEOUT", "message": "catalog-service 5초 초과", "retryable": true, "upstream": "catalog-service", "http_status": null, "request_id": "6f1c"}}
+  }
+}

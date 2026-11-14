@@ -1,0 +1,40 @@
+# W1-P3-04 check RUN_TS=2611141654 (개정 2 혼합안, 5N+6)
+$ uv run --with langgraph==1.2.19 --with jsonschema==4.26.0 --with pyyaml==6.0.3 app/tools/check_agent_graph.py --json P3_설계/evidence/W1-P3-04_check_2611141654.json
+# check_agent_graph — W1-P3-04
+
+| 검사 | 결과 | 값 |
+|---|---|---|
+| T1 툴 스키마(2020-12)·예시·워커 툴 = 계약·오류 코드 = HTTP 매핑 | PASS | 5개 + 공통 오류(코드 4) |
+| T2 툴 ↔ OpenAPI(upstream·입력 매핑·출력 필드) | PASS | 5개 일치 |
+| T3 input/output_schema 에 properties 있음 | PASS | 모두 있음 |
+| G1 StateGraph 컴파일·간선 = 명세(Command[Literal] 기반) | PASS | 일치 |
+| G2 설계서 §1 Mermaid 간선 = draw_mermaid() | PASS | 일치 |
+| N1 설계서 §3 노드 표 = graph_spec(출력·모델·툴·검색 단계·타임아웃) | PASS | 9개 노드 일치 |
+| N2 설계서 §2 상태 표·코드 = graph_spec.state, writes ⊆ state | PASS | 19개 필드 일치 |
+| L1 설계서 §5.3·§4 수치 = graph_spec.limits | PASS | 13개 일치 |
+| L2 시간 값 = W1-P3-01 §4.2(①②③④⑤⑦·툴)·검색 단계 한도 규칙 | PASS | 일치 |
+| S0 필수 시나리오 ⊇ {S1,S2,S3,S4}·스텁 입력 있음 | PASS | 14개 |
+| S1 시나리오 경로 = 명세·END·루프 상한·expect | PASS | 14/14 |
+| E1 이벤트 순서(§6.1) | PASS | 위반 0 |
+| E2 이벤트 = chat.yaml StreamEvent·enum | PASS | 169개 이벤트 적합 |
+| D1 설계서 §8 시나리오 경로 표 = graph_spec | PASS | 일치 |
+
+| 시나리오 | 실행 경로 | 이벤트(종류 순) | done |
+|---|---|---|---|
+| S1 | router → product_agent → critic → responder → __end__ | agent·token·citation·done (13개) | {"intent": "S1", "needs_check": false, "citations": ["P-1023", "P-1021"]} |
+| S1-partial | router → product_agent → critic → product_agent → critic → responder → __end__ | agent·token·citation·done (17개) | {"intent": "S1", "needs_check": false, "citations": ["P-1023", "P-1021"]} |
+| S1-retry | router → product_agent → critic → product_agent → critic → responder → __end__ | agent·token·citation·done (15개) | {"intent": "S1", "needs_check": false, "citations": ["P-1023"]} |
+| S1-limit | router → product_agent → critic → product_agent → critic → product_agent → critic → responder → __end__ | agent·token·citation·done (20개) | {"intent": "S1", "needs_check": true, "citations": ["P-1023"]} |
+| S1-empty | router → product_agent → critic → responder → __end__ | agent·token·done (10개) | {"intent": "S1", "needs_check": false, "citations": []} |
+| S1-searchfail | router → product_agent → critic → responder → __end__ | agent·token·done (10개) | {"intent": "S1", "needs_check": true, "citations": []} |
+| S2 | router → promo_agent → critic → responder → __end__ | agent·token·citation·done (15개) | {"intent": "S2", "needs_check": false, "citations": ["PR-2026-11D", "G:P-1023>PR-2026-11D", "PR-2026-07", "G:P-1023>PR-2026-07"]} |
+| S3 | router → faq_agent → critic → responder → __end__ | agent·token·citation·done (11개) | {"intent": "S3", "needs_check": false, "citations": ["POL-OMNI#제1조"]} |
+| S3-noevidence | router → faq_agent → critic → responder → __end__ | agent·token·done (10개) | {"intent": "S3", "needs_check": true, "citations": []} |
+| S4 | router → copywriter_agent → critic → copywriter_agent → critic → responder → __end__ | agent·token·citation·done (18개) | {"intent": "S4", "needs_check": false, "citations": ["P-1023", "BG-MOA#제2조", "PR-2026-11D"], "variants": [{"variant": 1, "status": "ok"}, {"variant": 2, "status": "regenerated"}, {"variant": 3, "statu |
+| S4-budget | router → copywriter_agent → critic → responder → __end__ | agent·token·citation·done (12개) | {"intent": "S4", "needs_check": false, "citations": ["P-1023"], "variants": [{"variant": 1, "status": "ok"}, {"variant": 2, "status": "ok"}, {"variant": 3, "status": "excluded", "reason": "시간 예산 초과"}] |
+| S4-customer | router → out_of_scope → responder → __end__ | agent·token·done (6개) | {"intent": "out_of_scope", "needs_check": false, "citations": []} |
+| OOS | router → out_of_scope → responder → __end__ | agent·token·done (6개) | {"intent": "out_of_scope", "needs_check": false, "citations": []} |
+| CLARIFY | router → clarify → responder → __end__ | agent·token·done (6개) | {"intent": "S2", "needs_check": false, "citations": []} |
+
+종합: PASS
+rc=0

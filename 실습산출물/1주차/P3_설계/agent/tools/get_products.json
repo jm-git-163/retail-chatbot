@@ -1,8 +1,13 @@
 {
   "name": "get_products",
-  "description": "카탈로그에서 조건(카테고리·소재·색상·가격 범위·키워드) 또는 ID 목록으로 상품을 조회한다. 가격·소재 수치의 원본.",
+  "description": "카탈로그에서 조건(카테고리 ID·소재·색상·가격 범위·키워드) 또는 ID 목록으로 상품을 조회한다. 가격·소재 수치의 원본. 조건에 맞는 상품이 없으면 오류가 아니라 total=0·items=[](AC-FR02-1 경로). ids 조회는 GET /products/{productId} 를 id마다 부르고, 404인 id는 missing_ids 에 넣는다.",
   "upstream": "catalog-service GET /api/catalog/products, GET /api/catalog/products/{productId}",
   "timeout_s": 5,
+  "x-api-mapping": {"ids": "path:productId", "q": "query:q", "category_id": "query:categoryId", "material": "query:material", "color": "query:color",
+                    "min_price": "query:minPrice", "max_price": "query:maxPrice", "size": "query:size"},
+  "x-contract": {"$": "ProductPage"},
+  "x-omitted": ["page", "size"],
+  "x-filled-by-tool": ["missing_ids"],
   "input_schema": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
@@ -11,11 +16,11 @@
     "properties": {
       "ids": {"type": "array", "items": {"type": "string", "pattern": "^P-[0-9]{4}$"}, "maxItems": 10},
       "q": {"type": "string", "maxLength": 100},
-      "categoryId": {"type": "string", "pattern": "^C-[A-Z]+$"},
+      "category_id": {"type": "string", "pattern": "^C-[A-Z]+$", "description": "카테고리 이름은 get_categories 로 ID로 바꾼 뒤 넣는다"},
       "material": {"type": "string", "maxLength": 50},
       "color": {"type": "string", "maxLength": 30},
-      "minPrice": {"type": "integer", "minimum": 0},
-      "maxPrice": {"type": "integer", "minimum": 0},
+      "min_price": {"type": "integer", "minimum": 0},
+      "max_price": {"type": "integer", "minimum": 0},
       "size": {"type": "integer", "minimum": 1, "maximum": 20, "default": 10}
     }
   },
@@ -25,18 +30,20 @@
     "required": ["items", "total"],
     "properties": {
       "total": {"type": "integer", "minimum": 0},
+      "missing_ids": {"type": "array", "items": {"type": "string"}, "description": "ids 조회에서 404였던 ID(툴 계층이 채움)"},
       "items": {"type": "array", "items": {"type": "object", "required": ["id", "name", "price", "category_id"], "properties": {
-        "id": {"type": "string"}, "name": {"type": "string"}, "price": {"type": "integer"}, "category_id": {"type": "string"},
+        "id": {"type": "string"}, "name": {"type": "string"}, "description": {"type": "string"}, "price": {"type": "integer"}, "category_id": {"type": "string"},
         "brand_id": {"type": "string"}, "material": {"type": "string"}, "colors": {"type": "array", "items": {"type": "string"}},
         "tags": {"type": "array", "items": {"type": "string"}}, "image_url": {"type": "string"}}}}
     }
   },
   "examples": {
-    "input": {"categoryId": "C-SHIRT", "material": "린넨", "maxPrice": 50000},
+    "input": {"category_id": "C-SHIRT", "material": "린넨", "max_price": 50000},
     "output": {"total": 3, "items": [
       {"id": "P-1003", "name": "린넨 반팔 셔츠", "price": 36000, "category_id": "C-SHIRT", "material": "린넨 100%"},
       {"id": "P-1021", "name": "린넨 레귤러 반팔 셔츠", "price": 32000, "category_id": "C-SHIRT", "material": "린넨 100%"},
       {"id": "P-1023", "name": "린넨 레귤러 셔츠", "price": 45000, "category_id": "C-SHIRT", "material": "린넨 100%"}]},
-    "error": {"error": {"code": "BAD_INPUT", "message": "maxPrice 는 0 이상 정수", "retryable": false, "upstream": "catalog-service", "request_id": "6f1c"}}
+    "output_empty": {"total": 0, "items": []},
+    "error": {"error": {"code": "BAD_INPUT", "message": "maxPrice 는 0 이상 정수(400)", "retryable": false, "upstream": "catalog-service", "http_status": 400, "request_id": "6f1c"}}
   }
 }

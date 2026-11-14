@@ -238,9 +238,11 @@ components:
           items:
             type: string
           example: ['(Promotion PR-2026-07)', '-[:APPLIES_TO]->', '(Category 셔츠)', '<-[:IN_CATEGORY]-', '(Product P-1023)']
+          description: 첫 경로. 같은 사실에 경로가 여럿이면(직접 + 카테고리 경유) 전부를 properties.paths 에 둔다
         properties:
           type: object
           additionalProperties: true
+          description: '템플릿 반환 열. 프로모션 템플릿(product_promotions·category_promotions) — status(active·ended·upcoming), starts_on, ends_on(date), channel, stackable, paths(직접·카테고리 경유 경로 전부, 각 원소는 path 형식). category_promotions 는 scopes(category·product) 추가. product_co_purchase — name, price. brand_stores — name, product_ids'
     GraphResponse:
       type: object
       required: [entities, facts, template]

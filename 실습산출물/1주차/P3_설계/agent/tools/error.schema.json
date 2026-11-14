@@ -1,22 +1,94 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "tool-error.schema.json",
-  "title": "ToolError — 모든 툴의 공통 오류 형식(예외를 던지지 않고 ToolMessage 내용으로 돌려준다)",
+  "title": "ToolError — 모든 툴의 공통 오류 형식(예외를 던지지 않고 ToolMessage 내용으로 돌려준다). 검색 품질 저하(degraded)는 오류가 아니라 search_hybrid 출력 플래그다",
   "type": "object",
-  "required": ["error"],
+  "required": [
+    "error"
+  ],
   "additionalProperties": false,
   "properties": {
     "error": {
       "type": "object",
-      "required": ["code", "message", "retryable", "upstream", "request_id"],
+      "required": [
+        "code",
+        "message",
+        "retryable",
+        "upstream",
+        "request_id"
+      ],
       "additionalProperties": false,
       "properties": {
-        "code": {"enum": ["BAD_INPUT", "NOT_FOUND", "TIMEOUT", "UPSTREAM_ERROR", "DEGRADED"]},
-        "message": {"type": "string"},
-        "retryable": {"type": "boolean"},
-        "upstream": {"enum": ["retrieval-service", "catalog-service"]},
-        "request_id": {"type": "string"}
+        "code": {
+          "enum": [
+            "BAD_INPUT",
+            "NOT_FOUND",
+            "TIMEOUT",
+            "UPSTREAM_ERROR"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean",
+          "description": "같은 입력으로 다시 부르면 성공할 수 있으면 true(x-http-mapping 으로 고정). 입력을 바꿔 다시 부르는 것은 재시도가 아니다"
+        },
+        "upstream": {
+          "enum": [
+            "retrieval-service",
+            "catalog-service"
+          ]
+        },
+        "http_status": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "업스트림 HTTP 상태(타임아웃·연결 실패는 null)"
+        },
+        "request_id": {
+          "type": "string"
+        }
       }
     }
-  }
+  },
+  "x-http-mapping": [
+    {
+      "when": "HTTP 400",
+      "code": "BAD_INPUT",
+      "retryable": false,
+      "worker": "같은 입력으로 재시도하지 않는다. 검색 단계 모델(create_agent)이 오류 메시지를 보고 입력을 고쳐 다시 부를 수는 있다(ToolCallLimitMiddleware run_limit 에 포함). 끝내 실패하면 그 근거 없이 진행 → 게이트 C-5"
+    },
+    {
+      "when": "HTTP 404(경로 단건 조회 /{id})",
+      "code": "NOT_FOUND",
+      "retryable": false,
+      "worker": "ids 조회의 404는 오류로 올리지 않고 출력 missing_ids 에 넣는다. 그 밖의 404만 NOT_FOUND"
+    },
+    {
+      "when": "HTTP 503",
+      "code": "UPSTREAM_ERROR",
+      "retryable": true,
+      "worker": "검색 단계(15초) 남은 시간 안에서 같은 입력으로 1회 재시도(툴 계층 코드, run_limit 에 포함하지 않음)"
+    },
+    {
+      "when": "HTTP 500·502·504(그 밖의 5xx)",
+      "code": "UPSTREAM_ERROR",
+      "retryable": true,
+      "worker": "검색 단계(15초) 남은 시간 안에서 같은 입력으로 1회 재시도(툴 계층 코드, run_limit 에 포함하지 않음)"
+    },
+    {
+      "when": "클라이언트 타임아웃(min(툴 timeout_s, 검색 단계 남은 시간))",
+      "code": "TIMEOUT",
+      "retryable": true,
+      "worker": "검색 단계(15초) 남은 시간 안에서 같은 입력으로 1회 재시도(툴 계층 코드, run_limit 에 포함하지 않음)"
+    },
+    {
+      "when": "연결 실패(DNS·거부)",
+      "code": "UPSTREAM_ERROR",
+      "retryable": true,
+      "worker": "검색 단계(15초) 남은 시간 안에서 같은 입력으로 1회 재시도(툴 계층 코드, run_limit 에 포함하지 않음)"
+    }
+  ]
 }

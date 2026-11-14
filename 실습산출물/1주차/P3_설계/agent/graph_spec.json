@@ -1,39 +1,565 @@
 {
   "doc_id": "W1-P3-04",
-  "versions": {"langgraph": "1.2.19", "langchain": "1.4.7", "langchain-openai": "1.7.3"},
-  "entry": "router",
-  "nodes": {
-    "router":           {"kind": "classifier", "model": "chat-small", "tools": [], "timeout_s": 8,  "writes": ["intent", "scenario", "request", "trace"], "next": ["product_agent", "promo_agent", "faq_agent", "copywriter_agent", "clarify", "out_of_scope"]},
-    "product_agent":    {"kind": "worker", "model": "chat-large", "tools": ["get_products", "search_hybrid"], "timeout_s": 40, "unit": "sentence", "writes": ["retrieved", "draft", "trace"], "next": ["critic"]},
-    "promo_agent":      {"kind": "worker", "model": "chat-large", "tools": ["search_graph", "get_promotions", "get_products"], "timeout_s": 40, "unit": "sentence", "writes": ["retrieved", "facts", "draft", "trace"], "next": ["critic"]},
-    "faq_agent":        {"kind": "worker", "model": "chat-large", "tools": ["search_hybrid"], "timeout_s": 40, "unit": "sentence", "writes": ["retrieved", "draft", "trace"], "next": ["critic"]},
-    "copywriter_agent": {"kind": "worker", "model": "chat-large", "tools": ["get_products", "get_promotions", "search_hybrid"], "timeout_s": 20, "unit": "variant", "writes": ["retrieved", "draft", "trace"], "next": ["critic"]},
-    "critic":           {"kind": "verifier", "model": null, "tools": [], "timeout_s": 2, "rules": ["C-1", "C-2", "C-3", "C-4", "C-5"], "writes": ["critique", "loop_count", "variant_retries", "citations", "needs_check", "trace"], "next": ["product_agent", "promo_agent", "faq_agent", "copywriter_agent", "responder"]},
-    "clarify":          {"kind": "template", "model": null, "tools": [], "timeout_s": 1, "writes": ["needs_check", "trace"], "next": ["responder"]},
-    "out_of_scope":     {"kind": "template", "model": null, "tools": [], "timeout_s": 1, "writes": ["trace"], "next": ["responder"]},
-    "responder":        {"kind": "finalizer", "model": null, "tools": [], "timeout_s": 1, "writes": ["trace"], "next": ["__end__"]}
+  "revision": "개정 2: 혼합안(검색 단계 create_agent + 생성 단계 툴 없는 스트림)",
+  "versions": {
+    "langgraph": "1.2.19",
+    "langchain": "1.4.7",
+    "langchain-openai": "1.7.3"
   },
-  "routes": {"S1": "product_agent", "S2": "promo_agent", "S3": "faq_agent", "S4": "copywriter_agent", "out_of_scope": "out_of_scope", "clarify": "clarify"},
+  "entry": "router",
+  "state": {
+    "messages": "add_messages",
+    "request": "overwrite",
+    "intent": "overwrite",
+    "classified_intent": "overwrite",
+    "entities": "overwrite",
+    "scenario": "overwrite",
+    "retrieved": "merge_by_id",
+    "facts": "merge_by_id",
+    "passed_units": "operator.add",
+    "held_units": "overwrite",
+    "critique": "overwrite",
+    "loop_count": "overwrite",
+    "variant_retries": "overwrite",
+    "variants": "merge_variants",
+    "warnings": "operator.add",
+    "citations": "merge_by_id",
+    "needs_check": "overwrite",
+    "usage": "sum_usage",
+    "trace": "operator.add"
+  },
+  "nodes": {
+    "router": {
+      "kind": "classifier",
+      "event_node": "router",
+      "model": "chat-small",
+      "tools": [],
+      "timeout_s": 8,
+      "writes": [
+        "intent",
+        "classified_intent",
+        "entities",
+        "scenario",
+        "loop_count",
+        "variant_retries",
+        "trace"
+      ],
+      "next": [
+        "product_agent",
+        "promo_agent",
+        "faq_agent",
+        "copywriter_agent",
+        "clarify",
+        "out_of_scope"
+      ]
+    },
+    "product_agent": {
+      "kind": "worker",
+      "event_node": "product_agent",
+      "model": "chat-large",
+      "tools": [
+        "get_categories",
+        "get_products",
+        "search_hybrid"
+      ],
+      "search_model": "chat-small",
+      "tool_call_limit": 4,
+      "model_call_limit": 5,
+      "search_recursion_limit": 26,
+      "timeout_s": 75,
+      "search_s": 15,
+      "generation_s": 60,
+      "unit": "sentence",
+      "writes": [
+        "retrieved",
+        "passed_units",
+        "held_units",
+        "usage",
+        "trace"
+      ],
+      "next": [
+        "critic"
+      ]
+    },
+    "promo_agent": {
+      "kind": "worker",
+      "event_node": "promo_agent",
+      "model": "chat-large",
+      "tools": [
+        "search_graph",
+        "get_promotions",
+        "get_products"
+      ],
+      "search_model": "chat-small",
+      "tool_call_limit": 4,
+      "model_call_limit": 5,
+      "search_recursion_limit": 26,
+      "timeout_s": 75,
+      "search_s": 15,
+      "generation_s": 60,
+      "unit": "sentence",
+      "writes": [
+        "retrieved",
+        "facts",
+        "passed_units",
+        "held_units",
+        "usage",
+        "trace"
+      ],
+      "next": [
+        "critic"
+      ]
+    },
+    "faq_agent": {
+      "kind": "worker",
+      "event_node": "faq_agent",
+      "model": "chat-large",
+      "tools": [
+        "search_hybrid"
+      ],
+      "search_model": "chat-small",
+      "tool_call_limit": 2,
+      "model_call_limit": 3,
+      "search_recursion_limit": 16,
+      "timeout_s": 75,
+      "search_s": 15,
+      "generation_s": 60,
+      "unit": "sentence",
+      "writes": [
+        "retrieved",
+        "passed_units",
+        "held_units",
+        "usage",
+        "trace"
+      ],
+      "next": [
+        "critic"
+      ]
+    },
+    "copywriter_agent": {
+      "kind": "worker",
+      "event_node": "copywriter_agent",
+      "model": "chat-large",
+      "tools": [
+        "get_products",
+        "get_promotions",
+        "search_hybrid"
+      ],
+      "search_model": "chat-small",
+      "tool_call_limit": 4,
+      "model_call_limit": 5,
+      "search_recursion_limit": 26,
+      "timeout_s": 75,
+      "search_s": 15,
+      "timeout_s_per_variant": 20,
+      "unit": "variant",
+      "writes": [
+        "retrieved",
+        "passed_units",
+        "held_units",
+        "variants",
+        "warnings",
+        "usage",
+        "trace"
+      ],
+      "next": [
+        "critic"
+      ]
+    },
+    "critic": {
+      "kind": "verifier",
+      "event_node": "critic",
+      "model": null,
+      "tools": [],
+      "timeout_s": 2,
+      "gate_rules_in_worker": [
+        "C-1",
+        "C-2",
+        "C-3",
+        "C-4",
+        "C-5"
+      ],
+      "final_checks": [
+        "사실 단위 0개",
+        "상한·예산 판정",
+        "인용 확정"
+      ],
+      "writes": [
+        "critique",
+        "loop_count",
+        "variant_retries",
+        "variants",
+        "warnings",
+        "citations",
+        "needs_check",
+        "trace"
+      ],
+      "next": [
+        "product_agent",
+        "promo_agent",
+        "faq_agent",
+        "copywriter_agent",
+        "responder"
+      ]
+    },
+    "clarify": {
+      "kind": "template",
+      "event_node": "responder",
+      "model": null,
+      "tools": [],
+      "timeout_s": 1,
+      "writes": [
+        "needs_check",
+        "trace"
+      ],
+      "next": [
+        "responder"
+      ]
+    },
+    "out_of_scope": {
+      "kind": "template",
+      "event_node": "responder",
+      "model": null,
+      "tools": [],
+      "timeout_s": 1,
+      "writes": [
+        "needs_check",
+        "trace"
+      ],
+      "next": [
+        "responder"
+      ]
+    },
+    "responder": {
+      "kind": "finalizer",
+      "event_node": "responder",
+      "model": null,
+      "tools": [],
+      "timeout_s": 1,
+      "writes": [
+        "trace"
+      ],
+      "next": [
+        "__end__"
+      ]
+    }
+  },
+  "routes": {
+    "S1": "product_agent",
+    "S2": "promo_agent",
+    "S3": "faq_agent",
+    "S4": "copywriter_agent",
+    "out_of_scope": "out_of_scope",
+    "clarify": "clarify"
+  },
+  "event_intent_map": {
+    "S1": "S1",
+    "S2": "S2",
+    "S3": "S3",
+    "S4": "S4",
+    "out_of_scope": "out_of_scope",
+    "clarify": "$classified_intent"
+  },
   "limits": {
     "s1_s3_regen_total": 2,
     "s4_regen_per_variant": 1,
     "min_budget_s_for_regen": 25,
     "deadline_s": 90,
     "router_confidence_min": 0.6,
-    "worker_recursion_limit": 8,
     "graph_recursion_limit": 25,
-    "history_turns": 6
+    "history_turns": 6,
+    "search_stage_s": 15,
+    "generation_s": 60,
+    "variant_timeout_s": 20,
+    "tool_retry_max": 1,
+    "relevance_rank_max": 3,
+    "tool_timeout_s": 5
   },
+  "required_scenarios": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
   "scenarios": [
-    {"id": "S1",       "desc": "상품 추천 — critic 1회 통과",                     "path": ["router", "product_agent", "critic", "responder", "__end__"]},
-    {"id": "S1-retry", "desc": "상품 추천 — 문장 C-1 위반 1회 → 이어 쓰기 재생성",   "path": ["router", "product_agent", "critic", "product_agent", "critic", "responder", "__end__"]},
-    {"id": "S1-limit", "desc": "상품 추천 — 계속 위반 → 상한 2회 후 확인 필요",       "path": ["router", "product_agent", "critic", "product_agent", "critic", "product_agent", "critic", "responder", "__end__"]},
-    {"id": "S2",       "desc": "프로모션 — 그래프(직접+카테고리 경유) → catalog 확인", "path": ["router", "promo_agent", "critic", "responder", "__end__"]},
-    {"id": "S3",       "desc": "정책 FAQ — 근거 충분",                           "path": ["router", "faq_agent", "critic", "responder", "__end__"]},
-    {"id": "S3-noevidence", "desc": "정책 FAQ — 근거 0개(C-5) → 확인 불가",       "path": ["router", "faq_agent", "critic", "responder", "__end__"]},
-    {"id": "S4",       "desc": "홍보 문구 3안 — 안 2 재생성 1회, 안 3 제외",         "path": ["router", "copywriter_agent", "critic", "copywriter_agent", "critic", "responder", "__end__"]},
-    {"id": "S4-customer", "desc": "고객 모드에서 홍보 문구 요청 → 범위 밖(AC-FR19-2)", "path": ["router", "out_of_scope", "responder", "__end__"]},
-    {"id": "OOS",      "desc": "결제·주문 변경 요청 → 범위 밖(FR-17)",              "path": ["router", "out_of_scope", "responder", "__end__"]},
-    {"id": "CLARIFY",  "desc": "지시어 대상 2개 이상 → 되묻기(AC-FR20-2)",          "path": ["router", "clarify", "responder", "__end__"]}
+    {
+      "id": "S1",
+      "desc": "상품 추천 — 두 문장 모두 게이트 통과",
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "S1",
+        "needs_check": false,
+        "citations_min": 1,
+        "loop_count": 0
+      }
+    },
+    {
+      "id": "S1-partial",
+      "desc": "상품 추천 — 1문장 통과·전송, 2문장 C-1 보류 → 이어 쓰기 1회(툴 재호출 0)",
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "S1",
+        "needs_check": false,
+        "citations": 2,
+        "loop_count": 1,
+        "retry_tool_calls": 0
+      }
+    },
+    {
+      "id": "S1-retry",
+      "desc": "상품 추천 — 첫 문장 C-1 보류 → 이어 쓰기 1회",
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "S1",
+        "needs_check": false,
+        "citations_min": 1,
+        "loop_count": 1
+      }
+    },
+    {
+      "id": "S1-limit",
+      "desc": "상품 추천 — 1문장 통과, 2문장 계속 C-2 위반 → 상한 2회 후 확인 필요(통과 문장 인용 유지)",
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "product_agent",
+        "critic",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "S1",
+        "needs_check": true,
+        "citations": 1,
+        "loop_count": 2
+      }
+    },
+    {
+      "id": "S1-empty",
+      "desc": "상품 추천 — 조건에 맞는 상품 0개(total=0) → 없음 + 완화 제안(C-5 예외, AC-FR02-1)",
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "S1",
+        "needs_check": false,
+        "citations": 0,
+        "loop_count": 0
+      }
+    },
+    {
+      "id": "S1-searchfail",
+      "desc": "상품 추천 — 검색 단계 GraphRecursionError(툴 결과 0) → 근거 없이 진행 → C-5 보류, 재검색 예산 없음 → 확인 필요",
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "S1",
+        "needs_check": true,
+        "citations": 0,
+        "loop_count": 0
+      }
+    },
+    {
+      "id": "S2",
+      "desc": "프로모션 — 그래프(직접+카테고리 경유, 진행 중·종료) → catalog 수치 확인",
+      "path": [
+        "router",
+        "promo_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "S2",
+        "needs_check": false,
+        "citations_min": 2,
+        "citation_kinds": [
+          "graph",
+          "promotion"
+        ]
+      }
+    },
+    {
+      "id": "S3",
+      "desc": "정책 FAQ — 근거 충분(TBD-06 규칙 통과)",
+      "path": [
+        "router",
+        "faq_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "S3",
+        "needs_check": false,
+        "citations_min": 1,
+        "citation_kinds": [
+          "policy"
+        ]
+      }
+    },
+    {
+      "id": "S3-noevidence",
+      "desc": "정책 FAQ — 관련도 미달(TBD-06) → 생성 안 함 → 확인 불가",
+      "path": [
+        "router",
+        "faq_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "S3",
+        "needs_check": true,
+        "citations": 0
+      }
+    },
+    {
+      "id": "S4",
+      "desc": "홍보 문구 3안 — 안 2 재생성 1회 통과, 안 3 수치 불일치로 제외",
+      "path": [
+        "router",
+        "copywriter_agent",
+        "critic",
+        "copywriter_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "S4",
+        "needs_check": false,
+        "citations_min": 1,
+        "variants": [
+          [
+            1,
+            "ok"
+          ],
+          [
+            2,
+            "regenerated"
+          ],
+          [
+            3,
+            "excluded"
+          ]
+        ],
+        "variant_reasons": {
+          "3": "수치 불일치"
+        },
+        "warnings_contains": "수치 불일치"
+      }
+    },
+    {
+      "id": "S4-budget",
+      "desc": "홍보 문구 3안 — 안 3 시작 전 남은 예산 < 25초 → 안 3 excluded{시간 예산 초과}",
+      "path": [
+        "router",
+        "copywriter_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "S4",
+        "needs_check": false,
+        "variants": [
+          [
+            1,
+            "ok"
+          ],
+          [
+            2,
+            "ok"
+          ],
+          [
+            3,
+            "excluded"
+          ]
+        ],
+        "variant_reasons": {
+          "3": "시간 예산 초과"
+        }
+      }
+    },
+    {
+      "id": "S4-customer",
+      "desc": "고객 모드에서 홍보 문구 요청 → 범위 밖(AC-FR19-2)",
+      "path": [
+        "router",
+        "out_of_scope",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "out_of_scope",
+        "needs_check": false,
+        "citations": 0
+      }
+    },
+    {
+      "id": "OOS",
+      "desc": "결제·주문 변경 요청 → 범위 밖(FR-17)",
+      "path": [
+        "router",
+        "out_of_scope",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "out_of_scope",
+        "needs_check": false,
+        "citations": 0
+      }
+    },
+    {
+      "id": "CLARIFY",
+      "desc": "지시어 대상 2개 이상 → 되묻기(AC-FR20-2). done.intent = 분류값(S2)",
+      "path": [
+        "router",
+        "clarify",
+        "responder",
+        "__end__"
+      ],
+      "expect": {
+        "intent": "S2",
+        "needs_check": false,
+        "citations": 0
+      }
+    }
   ]
 }

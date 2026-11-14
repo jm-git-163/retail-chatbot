@@ -1,0 +1,23 @@
+# W1-P3-04 개정 2 실측 RUN_TS=2611141654 — A~F + C2(한도 초과 시도의 recursion) + G(graph_spec 한도로 create_agent 를 상위 그래프 노드 안에서 실행)
+$ uv run --with langgraph==1.2.19 --with langchain==1.4.7 --with langchain-openai==1.7.3 python P3_설계/evidence/W1-P3-04_probe_2611141654.py P3_설계/agent/graph_spec.json
+  File "C:\dev\workspace-igm\matchup-x-ai-contents\retail-chatbot\실습산출물\1주차\P3_설계\evidence\W1-P3-04_probe_2611141654.py", line 218
+    print("
+          ^
+SyntaxError: unterminated string literal (detected at line 218)
+rc=1
+
+# 검수관 q4.py 재실행
+create_agent params: ['model', 'tools', 'system_prompt', 'middleware', 'response_format', 'state_schema', 'context_schema', 'checkpointer', 'store', 'interrupt_before', 'interrupt_after', 'debug', 'name', 'cache', 'transformers']
+ChatOpenAI stream_usage field: True
+{'type': 'err', 'e': 'GraphRecursionError', 'msg': 'Recursion limit of 8 reached without hitting a stop condition. You can increase the limit by setting'}
+{'type': 'nodes', 'v': ['model', 'tools']}
+rc=0
+
+# 설치본 미들웨어 시그니처
+langchain 1.4.7 langgraph 1.2.19 langchain-core 1.8.0
+create_agent params: ['model', 'tools', 'system_prompt', 'middleware', 'response_format', 'state_schema', 'context_schema', 'checkpointer', 'store', 'interrupt_before', 'interrupt_after', 'debug', 'name', 'cache', 'transformers']
+ToolCallLimitMiddleware (self, *, tool_name: 'str | None' = None, thread_limit: 'int | None' = None, run_limit: 'int | None' = None, exit_behavior: 'ExitBehavior' = 'continue') -> 'None'
+  doc: Track tool call counts and enforces limits during agent execution. /  /     This middleware monitors the number of tool calls made and can terminate or /     restrict execution when limits are exceeded. It supports both thread-level /     (persistent across runs) and run-level (per invocation) call counting. / 
+ModelCallLimitMiddleware (self, *, thread_limit: 'int | None' = None, run_limit: 'int | None' = None, exit_behavior: "Literal['end', 'error']" = 'end') -> 'None'
+  doc: Tracks model call counts and enforces limits. /  /     This middleware monitors the number of model calls made during agent execution /     and can terminate the agent when specified limits are reached. It supports /     both thread-level and run-level call counting with configurable exit behaviors. / 
+ChatOpenAI stream_usage: True
