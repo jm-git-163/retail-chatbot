@@ -1,0 +1,61 @@
+# W1-P3-04 RUN_TS=2611141601
+$ uv run --with langgraph==1.2.19 --with jsonschema==4.26.0 app/tools/check_agent_graph.py
+# check_agent_graph — W1-P3-04
+
+| 검사 | 결과 | 값 |
+|---|---|---|
+| T1 툴 스키마(2020-12)·예시 적합·워커 툴 = 계약 | PASS | 4개 + 공통 오류 |
+| G1 StateGraph 컴파일·간선 = 명세(Command[Literal] 기반) | PASS | 일치 |
+| S1 시나리오 10개 경로 = 명세·END 도달·루프 상한·결과 | PASS | 10/10 |
+| E1 이벤트 순서(§6.1) | PASS | 위반 0 |
+| D1 설계서 시나리오 경로 표 = graph_spec | PASS | 일치 |
+
+| 시나리오 | 실행 경로 | 이벤트(종류 순) |
+|---|---|---|
+| S1 | router → product_agent → critic → responder → __end__ | agent·token·citation·done (7개) |
+| S1-retry | router → product_agent → critic → product_agent → critic → responder → __end__ | agent·token·citation·done (10개) |
+| S1-limit | router → product_agent → critic → product_agent → critic → product_agent → critic → responder → __end__ | agent·token·done (12개) |
+| S2 | router → promo_agent → critic → responder → __end__ | agent·token·citation·done (7개) |
+| S3 | router → faq_agent → critic → responder → __end__ | agent·token·citation·done (7개) |
+| S3-noevidence | router → faq_agent → critic → responder → __end__ | agent·token·done (6개) |
+| S4 | router → copywriter_agent → critic → copywriter_agent → critic → responder → __end__ | agent·token·citation·done (11개) |
+| S4-customer | router → out_of_scope → responder → __end__ | agent·token·done (5개) |
+| OOS | router → out_of_scope → responder → __end__ | agent·token·done (5개) |
+| CLARIFY | router → clarify → responder → __end__ | agent·token·done (5개) |
+
+종합: PASS
+exit=0
+
+$ uv run --with langgraph==1.2.19 --with jsonschema==4.26.0 app/tools/test_check_agent_graph.py  (음성 시험)
+| 사례 | 기대 FAIL | FAIL한 검사 | 판정 |
+|---|---|---|---|
+| 원본 | (없음) | - | OK |
+| A1 툴 입력 스키마 type 오타(strin) | T1 | T1 | 탐지 |
+| A2 툴 예시 출력이 스키마 위반(price 문자열) | T1 | T1 | 탐지 |
+| A3 오류 예시 code 가 enum 밖 | T1 | T1 | 탐지 |
+| A4 워커가 계약 없는 툴 사용 | T1 | T1 | 탐지 |
+| A5 critic 재생성 상한 2→3(명세 경로와 어긋남) | S1 | S1 | 탐지 |
+| A6 S4 안별 상한 1→0 | S1 | S1 | 탐지 |
+| A7 명세 시나리오 경로에서 critic 누락 | S1 | S1,D1 | 탐지 |
+| A8 router 다음 노드에서 clarify 제거(간선 불일치) | G1 | G1 | 탐지 |
+| A9 설계서 경로 표 변조 | D1 | D1 | 탐지 |
+| E 규칙: citation 뒤 token | E1 | 위반 검출 | 탐지 |
+| E 규칙: done 2회 | E1 | 위반 검출 | 탐지 |
+| E 규칙: done 마지막 아님 | E1 | 위반 검출 | 탐지 |
+| E 규칙: seq 역순 | E1 | 위반 검출 | 탐지 |
+
+탐지 13/13 · 종합: PASS
+exit=0
+
+$ python -m json.tool (툴 스키마·graph_spec JSON 파싱)
+OK P3_설계/agent/graph_spec.json
+OK P3_설계/agent/tools/error.schema.json
+OK P3_설계/agent/tools/get_products.json
+OK P3_설계/agent/tools/get_promotions.json
+OK P3_설계/agent/tools/search_graph.json
+OK P3_설계/agent/tools/search_hybrid.json
+
+$ node parse.mjs (mermaid.parse, 설계서 블록)
+block 0 (graph TD;): OK {"diagramType":"flowchart-v2","config":{}}
+negative control: ERROR as expected
+blocks=1 errors=0

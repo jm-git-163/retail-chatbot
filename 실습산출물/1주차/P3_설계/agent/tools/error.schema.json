@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tool-error.schema.json",
+  "title": "ToolError — 모든 툴의 공통 오류 형식(예외를 던지지 않고 ToolMessage 내용으로 돌려준다)",
+  "type": "object",
+  "required": ["error"],
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "type": "object",
+      "required": ["code", "message", "retryable", "upstream", "request_id"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {"enum": ["BAD_INPUT", "NOT_FOUND", "TIMEOUT", "UPSTREAM_ERROR", "DEGRADED"]},
+        "message": {"type": "string"},
+        "retryable": {"type": "boolean"},
+        "upstream": {"enum": ["retrieval-service", "catalog-service"]},
+        "request_id": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "search_graph",
+  "description": "질문 속 상품·브랜드·카테고리 이름을 찾아 템플릿 Cypher로 다중 홉 조회한다(상품→프로모션 직접·카테고리 경유, 함께 구매, 브랜드→매장). 진행 중·종료를 status로 구분해 모두 돌려준다.",
+  "upstream": "retrieval-service POST /search/graph",
+  "timeout_s": 5,
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["query"],
+    "additionalProperties": false,
+    "properties": {
+      "query": {"type": "string", "minLength": 1, "maxLength": 500},
+      "at": {"type": "string", "format": "date-time", "description": "질의 시각(KST로 변환해 날짜 판정, 기본 = 요청 시각)"}
+    }
+  },
+  "output_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["entities", "template", "facts"],
+    "properties": {
+      "entities": {"type": "array", "items": {"type": "object", "required": ["name", "label", "id"], "properties": {"name": {"type": "string"}, "label": {"enum": ["Product", "Category", "Brand", "Promotion", "Store"]}, "id": {"type": "string"}}}},
+      "template": {"enum": ["product_promotions", "category_promotions", "product_co_purchase", "brand_stores", "none"]},
+      "facts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["subject", "relation", "object", "path"],
+          "properties": {
+            "subject": {"type": "string"},
+            "relation": {"enum": ["APPLIES_TO", "IN_CATEGORY", "OF_BRAND", "PAIRS_WITH", "STOCKS"]},
+            "object": {"type": "string"},
+            "path": {"type": "array", "items": {"type": "string"}, "minItems": 2},
+            "status": {"enum": ["active", "ended", "upcoming"], "description": "프로모션 사실일 때만"},
+            "properties": {"type": "object"}
+          }
+        }
+      }
+    }
+  },
+  "examples": {
+    "input": {"query": "린넨 레귤러 셔츠에 적용되는 할인", "at": "2026-11-14T10:00:00+09:00"},
+    "output": {"entities": [{"name": "린넨 레귤러 셔츠", "label": "Product", "id": "P-1023"}], "template": "product_promotions", "facts": [
+      {"subject": "PR-2026-11D", "relation": "APPLIES_TO", "object": "P-1023", "path": ["PR-2026-11D", "APPLIES_TO", "P-1023"], "status": "active"},
+      {"subject": "PR-2026-07", "relation": "APPLIES_TO", "object": "P-1023", "path": ["PR-2026-07", "APPLIES_TO", "C-SHIRT", "IN_CATEGORY", "P-1023"], "status": "ended"}]},
+    "error": {"error": {"code": "UPSTREAM_ERROR", "message": "neo4j 연결 실패", "retryable": true, "upstream": "retrieval-service", "request_id": "6f1c"}}
+  }
+}

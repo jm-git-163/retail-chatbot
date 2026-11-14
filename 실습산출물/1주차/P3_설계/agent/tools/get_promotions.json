@@ -1,0 +1,37 @@
+{
+  "name": "get_promotions",
+  "description": "프로모션 상세(할인율·기간·채널·중복 가능)를 catalog 원본에서 읽는다. product_id/category_id 로 진행 중 목록(at 기준), ids 로 개별 상세(종료 포함, active=false).",
+  "upstream": "catalog-service GET /api/catalog/promotions, GET /api/catalog/promotions/{promotionId}",
+  "timeout_s": 5,
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "minProperties": 1,
+    "properties": {
+      "ids": {"type": "array", "items": {"type": "string", "pattern": "^PR-[0-9]{4}-[0-9A-Z]+$"}, "maxItems": 10},
+      "product_id": {"type": "string", "pattern": "^P-[0-9]{4}$"},
+      "category_id": {"type": "string", "pattern": "^C-[A-Z]+$"},
+      "channel": {"enum": ["online", "store", "all"]},
+      "at": {"type": "string", "format": "date-time"}
+    }
+  },
+  "output_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["items"],
+    "properties": {
+      "items": {"type": "array", "items": {"type": "object", "required": ["id", "name", "discount_type", "discount_value", "starts_on", "ends_on", "channel", "stackable", "active"], "properties": {
+        "id": {"type": "string"}, "name": {"type": "string"}, "discount_type": {"enum": ["percent", "amount"]}, "discount_value": {"type": "integer", "minimum": 1},
+        "starts_on": {"type": "string", "format": "date"}, "ends_on": {"type": "string", "format": "date"}, "channel": {"enum": ["online", "store", "all"]},
+        "stackable": {"type": "boolean"}, "conditions": {"type": "string"}, "active": {"type": "boolean"}}}}
+    }
+  },
+  "examples": {
+    "input": {"ids": ["PR-2026-11D", "PR-2026-07"]},
+    "output": {"items": [
+      {"id": "PR-2026-11D", "name": "린넨 셔츠 앙코르", "discount_type": "percent", "discount_value": 10, "starts_on": "2026-11-01", "ends_on": "2026-11-30", "channel": "online", "stackable": true, "active": true},
+      {"id": "PR-2026-07", "name": "여름 린넨 세일", "discount_type": "percent", "discount_value": 20, "starts_on": "2026-07-01", "ends_on": "2026-08-31", "channel": "all", "stackable": false, "active": false}]},
+    "error": {"error": {"code": "NOT_FOUND", "message": "PR-2026-99 없음", "retryable": false, "upstream": "catalog-service", "request_id": "6f1c"}}
+  }
+}

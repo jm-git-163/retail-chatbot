@@ -1,0 +1,639 @@
+{
+  "checks": [
+    [
+      "T1 툴 스키마(2020-12)·예시 적합·워커 툴 = 계약",
+      true,
+      "4개 + 공통 오류"
+    ],
+    [
+      "G1 StateGraph 컴파일·간선 = 명세(Command[Literal] 기반)",
+      true,
+      "일치"
+    ],
+    [
+      "S1 시나리오 10개 경로 = 명세·END 도달·루프 상한·결과",
+      true,
+      "10/10"
+    ],
+    [
+      "E1 이벤트 순서(§6.1)",
+      true,
+      "위반 0"
+    ],
+    [
+      "D1 설계서 시나리오 경로 표 = graph_spec",
+      true,
+      "일치"
+    ]
+  ],
+  "results": {
+    "S1": {
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S1"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "검증된 문장"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "citation",
+          "id": "EV-product_agent"
+        },
+        {
+          "type": "done",
+          "intent": "S1",
+          "needs_check": false,
+          "citations": [
+            "EV-product_agent"
+          ],
+          "variants": null
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {},
+        "needs_check": false,
+        "citations": [
+          {
+            "id": "EV-product_agent"
+          }
+        ]
+      }
+    },
+    "S1-retry": {
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S1"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "retry"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "검증된 문장"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "citation",
+          "id": "EV-product_agent"
+        },
+        {
+          "type": "done",
+          "intent": "S1",
+          "needs_check": false,
+          "citations": [
+            "EV-product_agent"
+          ],
+          "variants": null
+        }
+      ],
+      "final": {
+        "loop_count": 1,
+        "variant_retries": {},
+        "needs_check": false,
+        "citations": [
+          {
+            "id": "EV-product_agent"
+          }
+        ]
+      }
+    },
+    "S1-limit": {
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "product_agent",
+        "critic",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S1"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "retry"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "retry"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "확인 필요 — 상담원 연결 안내"
+        },
+        {
+          "type": "done",
+          "intent": "S1",
+          "needs_check": true,
+          "citations": [],
+          "variants": null
+        }
+      ],
+      "final": {
+        "loop_count": 2,
+        "variant_retries": {},
+        "needs_check": true,
+        "citations": []
+      }
+    },
+    "S2": {
+      "path": [
+        "router",
+        "promo_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S2"
+        },
+        {
+          "type": "agent",
+          "node": "promo_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "검증된 문장"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "citation",
+          "id": "EV-promo_agent"
+        },
+        {
+          "type": "done",
+          "intent": "S2",
+          "needs_check": false,
+          "citations": [
+            "EV-promo_agent"
+          ],
+          "variants": null
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {},
+        "needs_check": false,
+        "citations": [
+          {
+            "id": "EV-promo_agent"
+          }
+        ]
+      }
+    },
+    "S3": {
+      "path": [
+        "router",
+        "faq_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S3"
+        },
+        {
+          "type": "agent",
+          "node": "faq_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "검증된 문장"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "citation",
+          "id": "EV-faq_agent"
+        },
+        {
+          "type": "done",
+          "intent": "S3",
+          "needs_check": false,
+          "citations": [
+            "EV-faq_agent"
+          ],
+          "variants": null
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {},
+        "needs_check": false,
+        "citations": [
+          {
+            "id": "EV-faq_agent"
+          }
+        ]
+      }
+    },
+    "S3-noevidence": {
+      "path": [
+        "router",
+        "faq_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S3"
+        },
+        {
+          "type": "agent",
+          "node": "faq_agent",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "확인 필요 — 상담원 연결 안내"
+        },
+        {
+          "type": "done",
+          "intent": "S3",
+          "needs_check": true,
+          "citations": [],
+          "variants": null
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {},
+        "needs_check": true,
+        "citations": []
+      }
+    },
+    "S4": {
+      "path": [
+        "router",
+        "copywriter_agent",
+        "critic",
+        "copywriter_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S4"
+        },
+        {
+          "type": "agent",
+          "node": "copywriter_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "안1",
+          "variant": 1
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "retry"
+        },
+        {
+          "type": "agent",
+          "node": "copywriter_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 1,
+          "text": "안2",
+          "variant": 2
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "citation",
+          "id": "EV-copywriter_agent"
+        },
+        {
+          "type": "done",
+          "intent": "S4",
+          "needs_check": false,
+          "citations": [
+            "EV-copywriter_agent"
+          ],
+          "variants": [
+            3
+          ]
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {
+          "2": 1,
+          "3": 1
+        },
+        "needs_check": false,
+        "citations": [
+          {
+            "id": "EV-copywriter_agent"
+          }
+        ]
+      }
+    },
+    "S4-customer": {
+      "path": [
+        "router",
+        "out_of_scope",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "out_of_scope"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "그 요청은 처리할 수 없어요. 마이페이지·상담원을 이용해 주세요."
+        },
+        {
+          "type": "done",
+          "intent": "out_of_scope",
+          "needs_check": false,
+          "citations": [],
+          "variants": null
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {}
+      }
+    },
+    "OOS": {
+      "path": [
+        "router",
+        "out_of_scope",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "out_of_scope"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "그 요청은 처리할 수 없어요. 마이페이지·상담원을 이용해 주세요."
+        },
+        {
+          "type": "done",
+          "intent": "out_of_scope",
+          "needs_check": false,
+          "citations": [],
+          "variants": null
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {}
+      }
+    },
+    "CLARIFY": {
+      "path": [
+        "router",
+        "clarify",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S2"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "어떤 상품을 말씀하시는지 골라 주세요."
+        },
+        {
+          "type": "done",
+          "intent": "clarify",
+          "needs_check": false,
+          "citations": [],
+          "variants": null
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {},
+        "needs_check": false
+      }
+    }
+  },
+  "pass": true
+}
