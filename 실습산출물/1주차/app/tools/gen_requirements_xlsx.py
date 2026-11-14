@@ -94,7 +94,7 @@ def parse_source(src: Path) -> dict:
     sc_trace = _table(trace_sec, "시나리오")
     svc_trace = _table(trace_sec, "FR")
     glossary = _table(_section(text, "6."), "용어")
-    history = _table(_section(text, "7."), "버전")
+    history = _table(_section(text, "8."), "버전")
     return dict(title=title, meta=meta, scope=scope, fr=fr, ac=ac, nfr=nfr,
                 sc_trace=sc_trace, svc_trace=svc_trace, glossary=glossary, history=history)
 
