@@ -23,4 +23,5 @@ $rows = @(
     [pscustomobject]@{ 구분 = 'Elasticsearch'; 주소 = 'http://localhost:9200'; 접근 = 'kubectl -n data port-forward svc/elasticsearch 9200:9200'; 확인 = '보안 끔(로컬 전용)' },
     [pscustomobject]@{ 구분 = 'Qdrant 대시보드'; 주소 = 'http://localhost:6333/dashboard'; 접근 = 'kubectl -n data port-forward svc/qdrant 6333:6333'; 확인 = '-' }
 )
-$rows | Format-Table -AutoSize -Wrap
+# 콘솔 폭이 좁아도 '확인' 열이 잘리지 않게 넓은 폭으로 문자열화한다
+$rows | Format-Table -AutoSize -Wrap | Out-String -Width 300
