@@ -4,6 +4,10 @@ import { api } from '@/api/client'
 import { useAppStore } from '@/stores/app'
 import { useStudioStore } from '@/stores/chat'
 import type { Channel, Length, Product } from '@/api/types'
+import CitationChips from '@/components/CitationChips.vue'
+import ErrorBox from '@/components/ErrorBox.vue'
+import { toTurnError } from '@/stores/chat'
+import type { TurnError } from '@/api/types'
 
 // SCR-03 마케터 홍보 문구 스튜디오 — FR-09·10·11·19, AC-FR09-2(근거 ID)·10-2·11-1·11-2(제외 사실 표시)·13-3(재시도)
 // 스튜디오 대화 상태는 채팅(SCR-01)과 분리된 스토어를 쓴다.
@@ -16,7 +20,12 @@ const tone = ref('산뜻')
 const length = ref<Length>('short')
 const extra = ref('11월 온라인 할인 강조')
 
-onMounted(async () => { products.value = await api.listProducts() })
+const loadError = ref<TurnError | null>(null)
+async function load() {
+  loadError.value = null
+  try { products.value = await api.listProducts() } catch (e) { loadError.value = toTurnError(e) }
+}
+onMounted(load)
 const marketer = computed(() => app.userType === 'marketer')
 const banner = computed(() => channel.value === 'web_banner')
 const last = computed(() => [...studio.turns].reverse().find((t) => t.role === 'assistant'))
@@ -36,8 +45,10 @@ async function generate() {
   <section class="studio" data-testid="scr-03">
     <div class="page-head">
       <h1>홍보 문구 스튜디오</h1>
-      <span class="agent-chip" :class="{ live: studio.agentLabel }" role="status" data-testid="agent-chip">{{ studio.agentLabel || '대기 중' }}</span>
+      <span class="agent-chip" :class="{ live: studio.agentLabel }" role="status" data-testid="agent-chip" :data-node="studio.agentNode || undefined" :title="studio.agentNode || undefined">{{ studio.agentLabel || '대기 중' }}</span>
+      <button v-if="studio.busy" class="ghost" data-testid="studio-stop" @click="studio.stop()">중단</button>
     </div>
+    <ErrorBox v-if="loadError" :error="loadError" title="상품 목록을 불러오지 못했어요" testid="studio-load-error" retry-testid="studio-load-retry" @retry="load" />
 
     <div v-if="!marketer" class="notice" data-testid="mode-required">
       홍보 문구 생성은 마케터 모드에서만 쓸 수 있어요.
@@ -68,10 +79,7 @@ async function generate() {
       <button type="submit" :disabled="!marketer || studio.busy" data-testid="studio-generate">3안 생성</button>
     </form>
 
-    <div v-if="last?.error" class="error" role="alert" data-testid="studio-error">
-      문구를 만들지 못했어요({{ last.error.code }}).
-      <button v-if="last.error.retryable" data-testid="studio-retry" @click="studio.retry(last)">다시 시도</button>
-    </div>
+    <ErrorBox v-if="last?.error" :error="last.error" title="문구를 만들지 못했어요" testid="studio-error" retry-testid="studio-retry" @retry="studio.retry(last)" />
 
     <div class="variants" aria-live="polite" data-testid="variant-board">
       <article v-for="n in 3" :key="n" class="variant" :class="statusOf(n)?.status" :data-testid="`variant-${n}`">
@@ -90,8 +98,6 @@ async function generate() {
       <li v-for="w in last.warnings" :key="w">{{ w }}</li>
     </ul>
 
-    <div v-if="last?.citations.length" class="chips" data-testid="studio-citation-list">
-      <span v-for="c in last.citations" :key="c.id" class="chip" data-testid="citation-chip" :data-citation-id="c.id">근거 · {{ c.id }} {{ c.title }}</span>
-    </div>
+    <CitationChips v-if="last" :citations="last.citations" testid="studio-citation-list" include-products />
   </section>
 </template>

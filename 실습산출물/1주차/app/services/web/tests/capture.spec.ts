@@ -1,16 +1,21 @@
 import { test, expect, type Locator, type Page } from '@playwright/test'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { dirname, join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 
 // W1-P3-03 화면 캡처: 화면 명세(screen_spec.json)의 상태를 만들고 1440×900으로 찍은 뒤,
 // 구성요소의 좌표를 SCR-0n.boxes.json 으로 저장한다(PPT 테두리·지시선 위치).
 // 각 구성요소는 (scope 안에서) 정확히 1개, 보이고(visible), 뷰포트 안에 완전히 들어와야 한다.
 const here = dirname(fileURLToPath(import.meta.url))
-const screensDir = join(here, '../../../../P3_설계/screens')
+const specDir = join(here, '../../../../P3_설계/screens')
+// 출력 위치(W1-P4-05 변경): 기본은 test-results/capture — 검수 A 를 받은 P3_설계/screens 를 회귀 확인 때 덮어쓰지 않는다.
+// 화면설계서를 다시 만들 때만 CAPTURE_TO_SPEC=1(→ P3_설계/screens), 또는 CAPTURE_OUT_DIR=<경로>.
+const screensDir = process.env.CAPTURE_OUT_DIR
+  ? resolve(process.env.CAPTURE_OUT_DIR)
+  : process.env.CAPTURE_TO_SPEC === '1' ? specDir : join(here, '../test-results/capture')
 interface Comp { no: number; testid: string; scope?: string }
 interface Screen { id: string; path: string; components: Comp[] }
-const spec = JSON.parse(readFileSync(join(screensDir, 'screen_spec.json'), 'utf-8')) as { screens: Screen[]; viewport: [number, number] }
+const spec = JSON.parse(readFileSync(join(specDir, 'screen_spec.json'), 'utf-8')) as { screens: Screen[]; viewport: [number, number] }
 const [VW, VH] = spec.viewport
 
 async function prepare(page: Page, id: string) {

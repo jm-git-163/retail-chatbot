@@ -7,6 +7,8 @@ export default defineConfig({
   timeout: 60_000,
   workers: 1,
   reporter: 'list',
+  // Playwright 는 실행마다 outputDir 을 비운다 — test-results/live·캡처 비교 결과가 지워지지 않게 하위 폴더로 둔다
+  outputDir: 'test-results/.pw-capture',
   use: {
     baseURL: 'http://localhost:5173',
     viewport: { width: 1440, height: 900 },

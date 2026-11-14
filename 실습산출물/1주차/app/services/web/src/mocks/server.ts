@@ -5,12 +5,14 @@ import productsJson from '@seed/products.json'
 import promotionsJson from '@seed/promotions.json'
 import policyJson from '@seed/policy_docs.json'
 import brandGuideJson from '@seed/brand_guide.json'
-import type { ChatApi } from '@/api/client'
+import categoriesJson from '@seed/categories.json'
+import type { ChatApi } from '@/api/http'
 import type {
-  ChatRequest, Citation, Conversation, FeedbackItem, FeedbackStat, Intent, Message, Product, Promotion, StreamEvent, Variant,
+  Category, ChatRequest, Citation, Conversation, FeedbackItem, FeedbackStat, Intent, Message, Product, Promotion, StreamEvent, Variant,
 } from '@/api/types'
 import { makeVariants, type CopyVariant } from './copy'
 import { nowKstIso } from '@/utils/time'
+import { MOCK_TODAY, promoStatus as statusOn } from '@/utils/promo'
 
 interface PolicyClause { no: string; title: string; text: string }
 interface PolicyDoc { id: string; title: string; source: string; clauses: PolicyClause[] }
@@ -19,12 +21,10 @@ const products = productsJson as unknown as Product[]
 const promotions = promotionsJson as unknown as Promotion[]
 const policies = policyJson as unknown as PolicyDoc[]
 const FORBIDDEN = (brandGuideJson as unknown as { forbidden_expressions: string[] }).forbidden_expressions
-export const TODAY = import.meta.env.VITE_MOCK_TODAY ?? '2026-11-14'
+export const TODAY = MOCK_TODAY
 
 export function promoStatus(p: Promotion, today = TODAY): 'active' | 'ended' | 'upcoming' {
-  if (p.ends_on < today) return 'ended'
-  if (p.starts_on > today) return 'upcoming'
-  return 'active'
+  return statusOn(p, today)
 }
 
 /** 상품에 걸린 프로모션(직접 + 카테고리 경유) */
@@ -171,8 +171,9 @@ function seedHistory() {
 seedHistory()
 
 export const server: ChatApi = {
-  async streamChat(req, onEvent, signal) {
+  async streamChat(req, onEvent, signal, onOpen) {
     const requestId = `mock-${Date.now().toString(36)}`
+    onOpen?.({ requestId, status: 200 })
     const plan = planFor(req)
     const emit = (ev: StreamEvent) => { if (!signal?.aborted) onEvent(ev) }
     let s = 0
@@ -239,6 +240,7 @@ export const server: ChatApi = {
   },
   async listPromotions() { return promotions.map((p) => ({ ...p, active: promoStatus(p) === 'active' })) },
   async listProducts() { return products },
+  async listCategories() { return categoriesJson as unknown as Category[] },
   async listConversations() {
     return [...conversations].sort((a, b) => Date.parse(b.updated_at ?? b.created_at) - Date.parse(a.updated_at ?? a.created_at))
   },

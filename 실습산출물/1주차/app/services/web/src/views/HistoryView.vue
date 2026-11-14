@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { api } from '@/api/client'
-import type { Conversation, FeedbackItem, FeedbackStat, Message } from '@/api/types'
+import type { Conversation, FeedbackItem, FeedbackStat, Message, TurnError } from '@/api/types'
 import { fmtKst } from '@/utils/time'
+import { toTurnError } from '@/stores/chat'
+import CitationChips from '@/components/CitationChips.vue'
+import ErrorBox from '@/components/ErrorBox.vue'
 
 // SCR-04 대화 이력·피드백 관리 — FR-15·16, GET /api/chat/conversations · …/messages · /api/chat/feedback · /stats
 const conversations = ref<Conversation[]>([])
@@ -11,15 +14,29 @@ const msgs = ref<Message[]>([])
 const feedback = ref<FeedbackItem[]>([])
 const stats = ref<FeedbackStat[]>([])
 const rating = ref<'all' | 'up' | 'down'>('all')
+const loadError = ref<TurnError | null>(null)
+const msgError = ref<TurnError | null>(null)
 
 async function open(id: string) {
   selected.value = id
-  msgs.value = await api.listMessages(id)
+  msgError.value = null
+  try {
+    const list = await api.listMessages(id)
+    if (selected.value === id) msgs.value = list   // 빠르게 다른 대화를 누르면 늦게 온 응답은 버린다
+  } catch (e) {
+    if (selected.value === id) { msgs.value = []; msgError.value = toTurnError(e) }
+  }
 }
-onMounted(async () => {
-  ;[conversations.value, feedback.value, stats.value] = await Promise.all([api.listConversations(), api.listFeedback(), api.feedbackStats()])
-  if (conversations.value[0]) await open(conversations.value[0].id)
-})
+async function load() {
+  loadError.value = null
+  try {
+    ;[conversations.value, feedback.value, stats.value] = await Promise.all([api.listConversations(), api.listFeedback(), api.feedbackStats()])
+    if (conversations.value[0]) await open(conversations.value[0].id)
+  } catch (e) {
+    loadError.value = toTurnError(e)
+  }
+}
+onMounted(load)
 const shownFeedback = computed(() => feedback.value.filter((f) => rating.value === 'all' || f.rating === rating.value))
 const fmt = (s: string) => fmtKst(s)
 </script>
@@ -27,6 +44,7 @@ const fmt = (s: string) => fmtKst(s)
 <template>
   <section class="history" data-testid="scr-04">
     <div class="page-head"><h1>대화 이력·피드백</h1></div>
+    <ErrorBox v-if="loadError" :error="loadError" title="이력을 불러오지 못했어요" testid="history-error" retry-testid="history-retry" @retry="load" />
     <div class="history-grid">
       <aside class="conv-list" data-testid="conversation-list">
         <button
@@ -37,13 +55,15 @@ const fmt = (s: string) => fmtKst(s)
           @click="open(c.id)"
         >
           <strong>{{ c.title ?? '(제목 없음)' }}</strong>
-          <span class="muted small">{{ fmt(c.updated_at ?? c.created_at) }} · {{ c.user_type === 'marketer' ? '마케터' : '고객' }}</span>
+          <span class="muted small">{{ fmt(c.updated_at ?? c.created_at) }}<template v-if="c.user_type"> · {{ c.user_type === 'marketer' ? '마케터' : '고객' }}</template></span>
         </button>
       </aside>
       <div class="conv-detail" data-testid="conversation-detail">
+        <ErrorBox v-if="msgError" :error="msgError" title="메시지를 불러오지 못했어요" testid="history-msg-error" retry-testid="history-msg-retry" @retry="selected && open(selected)" />
         <div v-for="m in msgs" :key="m.id" class="bubble" :class="m.role === 'user' ? 'user' : 'bot'" data-testid="history-message">
           {{ m.content }}
           <span v-if="m.role === 'assistant'" class="muted small"> · {{ m.intent }} {{ m.rating === 'up' ? '👍' : m.rating === 'down' ? '👎' : '' }}</span>
+          <CitationChips v-if="m.citations?.length" :citations="m.citations" testid="history-citation-list" include-products />
         </div>
       </div>
     </div>

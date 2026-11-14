@@ -74,7 +74,7 @@ export type StreamEvent = AgentEvent | TokenEvent | ResetEvent | CitationEvent |
 export interface Conversation {
   id: string
   title?: string
-  user_type: UserType
+  user_type?: UserType   // chat.yaml Conversation 에서 선택 필드
   created_at: string
   updated_at?: string
 }
@@ -127,4 +127,30 @@ export interface Product {
   colors?: string[]
   tags?: string[]
   image_url?: string
+}
+
+export interface Category { id: string; name: string; parent_id?: string | null }
+
+/** catalog.yaml·chat.yaml 의 *Page 공통 모양 */
+export interface Page<T> { items: T[]; page: number; size: number; total: number }
+
+/** 스트림 시작 전 오류 본문(chat.yaml·catalog.yaml Problem) */
+export interface Problem { code: string; message: string; request_id?: string }
+
+/** POST /api/chat/feedback 201 응답(chat.yaml Feedback) */
+export interface Feedback { id: string; message_id: string; rating: 'up' | 'down'; created_at: string }
+
+/**
+ * 화면이 다루는 오류. 서버 error 이벤트 코드에 클라이언트 쪽 원인을 더했다(계약 밖 코드는 웹 내부 전용).
+ * - HTTP: 스트림 시작 전 비정상 상태 코드(Problem.code 가 있으면 그 값을 code 로 씀)
+ * - NETWORK: fetch 실패·읽는 중 연결 끊김 · IDLE_TIMEOUT: 하트비트(15초)도 없이 너무 오래 조용함
+ * - INCOMPLETE: done/error 없이 스트림이 끝남 · PROTOCOL: data 가 JSON 이 아님 · ABORTED: 사용자가 중단
+ */
+export type ClientErrorCode = 'HTTP' | 'NETWORK' | 'IDLE_TIMEOUT' | 'INCOMPLETE' | 'PROTOCOL' | 'ABORTED'
+export interface TurnError {
+  code: ErrorEvent['code'] | ClientErrorCode | string
+  message: string
+  retryable: boolean
+  request_id?: string
+  status?: number
 }

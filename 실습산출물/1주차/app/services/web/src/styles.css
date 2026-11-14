@@ -85,3 +85,12 @@ table { width: 100%; border-collapse: collapse; font-size: 13px; } th, td { text
 .warnings { color: var(--warn); font-size: 13px; margin: 8px 0 0; }
 .studio .error { margin-top: 10px; }
 select:disabled { background: #f3f4f6; color: var(--muted); }
+/* W1-P4-05 출처 칩(kind·ID·제목·그래프 경로), 중단 버튼, 오류 요청 ID */
+.chip { display: inline-flex; gap: 5px; align-items: baseline; flex-wrap: wrap; }
+.chip .ck { font-weight: 600; color: var(--accent); }
+.chip .cid { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--muted); }
+.chip .cp { flex-basis: 100%; color: var(--muted); }
+.chips { align-items: flex-start; }
+.chip.k-graph { border-style: dashed; border-radius: 10px; }
+.composer .stop { background: var(--panel); color: var(--bad); border-color: var(--line); }
+.error .err-msg { color: var(--ink); margin: 0 4px; }

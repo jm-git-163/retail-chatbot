@@ -8,7 +8,8 @@
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "capture": "playwright test -c playwright.config.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "capture:live": "playwright test -c playwright.live.config.ts"
   },
   "dependencies": {
     "pinia": "2.3.0",
@@ -19,6 +20,8 @@
     "@playwright/test": "1.49.1",
     "@types/node": "22.10.5",
     "@vitejs/plugin-vue": "5.2.1",
+    "@vue/test-utils": "2.4.6",
+    "jsdom": "25.0.1",
     "typescript": "5.7.3",
     "vite": "6.0.7",
     "vitest": "3.0.5",

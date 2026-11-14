@@ -1,0 +1,13 @@
+# W1-P4-05 web — test·build·capture (RUN_TS 2611141759)
+$ npm --prefix app/services/web run test
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m244 passed[39m[22m[90m (244)[39m
+$ npm --prefix app/services/web run build
+[2mdist/[22m[35massets/index-CS1ZWdVe.css  [39m[1m[2m  6.95 kB[22m[1m[22m[2m │ gzip:  1.91 kB[22m
+[2mdist/[22m[36massets/index-iXcfeEZr.js   [39m[1m[2m144.88 kB[22m[1m[22m[2m │ gzip: 56.51 kB[22m
+[32m✓ built in 1.04s[39m
+exit 0
+$ npm --prefix app/services/web run capture
+  5 passed (17.9s)
+$ sha256 P3_설계/screens (덮어쓰기 없음 확인)
+(빈 줄 = 변경 없음)
