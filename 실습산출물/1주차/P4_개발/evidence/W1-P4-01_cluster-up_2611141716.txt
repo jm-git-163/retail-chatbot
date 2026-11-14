@@ -1,0 +1,15 @@
+﻿==> 도구 확인
+==> .env 필수 키 확인
+powershell : .env 에 값이 비었거나 없는 키: POSTGRES_PASSWORD, NEO4J_PASSWORD, LITELLM_MASTER_KEY
+At line:1 char:632
++ ... UN_TS=$ts"; powershell -NoProfile -ExecutionPolicy Bypass -File app/s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (.env 에 값이 비었거나 ...ELLM_MASTER_KEY:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+At C:\dev\workspace-igm\matchup-x-ai-contents\retail-chatbot\실습산출물\1주차\app\scripts\cluster-up.ps1:51 char:23
++ ... issing.Count) { throw ".env 에 값이 비었거나 없는 키: $($missing -join ', ')" }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (.env 에 값이 비었거나 ...ELLM_MASTER_KEY:String) [], RuntimeException
+    + FullyQualifiedErrorId : .env 에 값이 비었거나 없는 키: POSTGRES_PASSWORD, NEO4J_PASSWORD, LITELLM_MASTER_KEY
+ 
