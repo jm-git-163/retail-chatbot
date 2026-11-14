@@ -1,0 +1,190 @@
+{
+  "checks": [
+    {
+      "name": "A1 모든 FR → 서비스 ≥ 1",
+      "criterion": "20건·미매핑 0",
+      "passed": true,
+      "value": "20건"
+    },
+    {
+      "name": "A2 서비스 이름 유효",
+      "criterion": "0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "A3 정본 5.2 행렬 = 정본 FR 표",
+      "criterion": "차이 0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "A4 설계서 §8 = 정본 FR 표",
+      "criterion": "차이 0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "B1 시퀀스 3개(5.1 S1·5.2 S3·5.3 S4)",
+      "criterion": "3개",
+      "passed": true,
+      "value": "3"
+    },
+    {
+      "name": "B2 시퀀스 흐름(Gateway 2종 송수신·반환 경로·직통 금지·critic 선행)",
+      "criterion": "위반 0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "C1 판별자 매핑 6종",
+      "criterion": "agent·token·reset·citation·done·error",
+      "passed": true,
+      "value": "OK"
+    },
+    {
+      "name": "C2 이벤트별 필수 필드·type enum",
+      "criterion": "위반 0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "D1 설계서 §6.1 이벤트·필드·error 코드 = chat.yaml(양방향)",
+      "criterion": "차이 0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "E1 스트림 응답 = text/event-stream",
+      "criterion": "chat·agent",
+      "passed": true,
+      "value": "OK"
+    },
+    {
+      "name": "F1 라우팅 표·SSE 타임아웃 해제",
+      "criterion": "위반 0",
+      "passed": true,
+      "value": "OK"
+    },
+    {
+      "name": "G1 ADR ≥ 4건·결정/근거/기각 대안(≥2)/결과",
+      "criterion": "위반 0",
+      "passed": true,
+      "value": "4건 OK"
+    },
+    {
+      "name": "H1 뒤 단계 계약(W1-P3-02·03, W1-P4-02~05)",
+      "criterion": "누락 0",
+      "passed": true,
+      "value": "OK"
+    },
+    {
+      "name": "I1 외부 경로 ⊂ 게이트웨이 접두사·내부 전용은 /api 아님",
+      "criterion": "위반 0",
+      "passed": true,
+      "value": "0"
+    }
+  ],
+  "info": {
+    "fr_services": {
+      "FR-01": [
+        "agent-orchestrator",
+        "catalog-service",
+        "retrieval-service"
+      ],
+      "FR-02": [
+        "agent-orchestrator"
+      ],
+      "FR-03": [
+        "web"
+      ],
+      "FR-04": [
+        "agent-orchestrator",
+        "catalog-service",
+        "retrieval-service"
+      ],
+      "FR-05": [
+        "catalog-service",
+        "retrieval-service"
+      ],
+      "FR-06": [
+        "agent-orchestrator",
+        "catalog-service"
+      ],
+      "FR-07": [
+        "agent-orchestrator",
+        "retrieval-service"
+      ],
+      "FR-08": [
+        "agent-orchestrator"
+      ],
+      "FR-09": [
+        "agent-orchestrator",
+        "catalog-service",
+        "retrieval-service"
+      ],
+      "FR-10": [
+        "agent-orchestrator"
+      ],
+      "FR-11": [
+        "agent-orchestrator"
+      ],
+      "FR-12": [
+        "agent-orchestrator"
+      ],
+      "FR-13": [
+        "agent-orchestrator",
+        "api-gateway",
+        "chat-service",
+        "web"
+      ],
+      "FR-14": [
+        "agent-orchestrator",
+        "chat-service",
+        "web"
+      ],
+      "FR-15": [
+        "chat-service"
+      ],
+      "FR-16": [
+        "chat-service",
+        "web"
+      ],
+      "FR-17": [
+        "agent-orchestrator",
+        "chat-service"
+      ],
+      "FR-18": [
+        "api-gateway",
+        "catalog-service"
+      ],
+      "FR-19": [
+        "agent-orchestrator",
+        "chat-service",
+        "web"
+      ],
+      "FR-20": [
+        "agent-orchestrator",
+        "chat-service"
+      ]
+    },
+    "sequences": [
+      [
+        "5.1 S1 상품 추천",
+        [],
+        31
+      ],
+      [
+        "5.2 S3 정책 FAQ",
+        [],
+        30
+      ],
+      [
+        "5.3 S4 홍보 문구",
+        [],
+        35
+      ]
+    ]
+  },
+  "pass": true
+}

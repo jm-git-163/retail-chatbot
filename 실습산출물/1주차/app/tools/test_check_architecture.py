@@ -73,6 +73,10 @@ CASES = [
     ("N16 ChatRequest.length 삭제(SCR-03 길이)", [resub(CHAT, r"^        length:\n          type: string\n          enum: \[short, medium, long\]\n          description: S4 전용[^\n]*\n", "")]),
     ("N17 피드백 조회 GET 삭제(SCR-04)", [resub(CHAT, r"^    get:\n      tags: \[feedback\]\n      operationId: listFeedback.*?(?=^    post:)", "")]),
     ("N18 §6.1 token 행에 스키마에 없는 필드 추가", [sub(ARCH, "`type`, `seq`(0부터), `text`, `variant`", "`type`, `seq`(0부터), `text`, `variant`, `confidence`")]),
+    ("N19 S4: critic 단계(O->>O) 삭제, agent{critic retry} 이벤트만 남김(qc M1)",
+     [in_section(ARCH, "### 5.3", "## 6.", lambda s: s.replace("    O->>O: critic 규칙 — 수치 대조, 금지 표현, 길이\n", "").replace("      O->>O: critic 재검사\n", ""))]),
+    ("N20 S4: 재생성 뒤 critic 재검사만 삭제",
+     [in_section(ARCH, "### 5.3", "## 6.", lambda s: s.replace("      O->>O: critic 재검사\n", ""))]),
 ]
 
 

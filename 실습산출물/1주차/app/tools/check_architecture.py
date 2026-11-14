@@ -142,14 +142,18 @@ def check(ctx: Ctx) -> tuple[list[tuple[str, str, bool, str]], dict]:
         direct = [f"{a}->{b}" for a, b, _ in msgs if a in INTERNAL_PARTICIPANTS and b in actors]
         if direct:
             probs.append("내부→브라우저 직통 " + ",".join(sorted(set(direct))))
-        # 게이트: 첫 chat-large 생성 뒤, O가 보내는 첫 token 전에 critic 단계가 있어야 한다
-        idx_gen = next((i for i, (a, b, t) in enumerate(msgs) if b == ai and "chat-large" in t), None)
-        if idx_gen is not None:
-            idx_tok = next((i for i, (a, b, t) in enumerate(msgs) if i > idx_gen and a == "O" and "event: token" in t), None)
-            if idx_tok is None or not any("critic" in t for _, _, t in msgs[idx_gen:idx_tok]):
-                probs.append("critic 전 token")
-        else:
+        # 게이트: chat-large 생성(재생성 포함)마다, 그 뒤 O가 보내는 첫 token 전에 critic 단계가 있어야 한다.
+        # critic 단계 = orchestrator 자기 메시지(O->>O)이면서 'critic' 을 포함한 줄. agent 이벤트(critic retry)는 단계가 아니다.
+        gens = [i for i, (a, b, t) in enumerate(msgs) if b == ai and "chat-large" in t]
+        if not gens:
             probs.append("chat-large 생성 없음")
+        for g in gens:
+            tok = next((i for i, (a, b, t) in enumerate(msgs) if i > g and a == "O" and "event: token" in t), None)
+            if tok is None:
+                probs.append(f"생성#{g} 뒤 token 없음")
+                continue
+            if not any(a == "O" and b == "O" and "critic" in t for a, b, t in msgs[g + 1:tok]):
+                probs.append(f"생성#{g} critic 전 token")
         seq_info.append((f"{num} {title.split(' — ')[0]}", probs, len(msgs)))
         if probs:
             seq_fail.append(f"{num}:{'/'.join(probs)}")
