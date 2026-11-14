@@ -1,0 +1,7 @@
+# W1-P4-03 retrieval-service — uv run pytest (RUN_TS 2611141756)
+uv 0.12.12 (c4be69153 2026-09-09 x86_64-pc-windows-msvc)
+Python 3.12.10
+Resolved 53 packages in 2ms
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+79 passed, 1 warning in 2.52s

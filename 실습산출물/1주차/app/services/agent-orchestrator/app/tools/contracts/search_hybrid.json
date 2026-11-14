@@ -1,0 +1,59 @@
+{
+  "name": "search_hybrid",
+  "description": "정책·FAQ·브랜드 가이드·상품 설명을 BM25(nori)+벡터 RRF로 검색한다. 결과 doc_id/chunk_id 를 근거 ID로 쓴다. bm25_rank·vector_rank 는 관련도 판정(TBD-06)에 쓴다. 벡터 검색 실패는 오류가 아니라 degraded=true.",
+  "upstream": "retrieval-service POST /search/hybrid",
+  "timeout_s": 5,
+  "x-api-mapping": {"query": "body.query", "top_k": "body.top_k", "filters": "body.filters"},
+  "x-contract": {"$": "HybridResponse"},
+  "x-omitted": [],
+  "x-filled-by-tool": [],
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["query"],
+    "additionalProperties": false,
+    "properties": {
+      "query": {"type": "string", "minLength": 1, "maxLength": 500},
+      "top_k": {"type": "integer", "minimum": 1, "maximum": 20, "default": 5},
+      "filters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "doc_type": {"enum": ["policy", "faq", "brand_guide", "product"]},
+          "tags": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  },
+  "output_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["hits", "degraded"],
+    "properties": {
+      "degraded": {"type": "boolean"},
+      "hits": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["doc_id", "title", "snippet", "score", "source"],
+          "properties": {
+            "doc_id": {"type": "string"},
+            "chunk_id": {"type": "string"},
+            "title": {"type": "string"},
+            "snippet": {"type": "string"},
+            "score": {"type": "number"},
+            "bm25_rank": {"type": ["integer", "null"]},
+            "vector_rank": {"type": ["integer", "null"]},
+            "source": {"type": "string"},
+            "doc_type": {"enum": ["policy", "faq", "brand_guide", "product"]}
+          }
+        }
+      }
+    }
+  },
+  "examples": {
+    "input": {"query": "온라인에서 산 걸 매장에서 반품", "top_k": 3, "filters": {"doc_type": "policy"}},
+    "output": {"degraded": false, "hits": [{"doc_id": "POL-OMNI", "chunk_id": "POL-OMNI#제1조", "title": "온라인 구매 상품의 매장 반품·교환", "snippet": "받은 날부터 7일 이내에 전국 모아리빙 매장에서 반품할 수 있다", "score": 0.0325, "bm25_rank": 1, "vector_rank": 2, "source": "모아리빙 고객센터 정책(합성) 제1조", "doc_type": "policy"}]},
+    "error": {"error": {"code": "TIMEOUT", "message": "retrieval-service 5초 초과", "retryable": true, "upstream": "retrieval-service", "http_status": null, "request_id": "6f1c"}}
+  }
+}
