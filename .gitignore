@@ -1,0 +1,23 @@
+# 비밀 (CLAUDE.md R-3) — .env.example 만 커밋
+.env
+.env.*
+!.env.example
+
+# 빌드 산출물
+build/
+target/
+node_modules/
+.venv/
+dist/
+
+# 도구·OS
+.gradle/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+~$*

@@ -1,0 +1,9 @@
+# W1-P1-01 URL check (curl -L, browser UA) RUN_TS=2611141415
+# 1차 실행: retaildive.com 403(봇 차단) -> Yahoo Finance(CX Dive 전재)로 교체 후 재실행
+200 https://corporate.zalando.com/en/financials/zalando-q1-2026-results
+200 https://finance.yahoo.com/sectors/technology/articles/lowe-courts-diy-shoppers-ai-151806884.html
+200 https://help.shopify.com/en/manual/products/details/product-descriptions/generate
+200 https://www.aboutamazon.com/news/retail/amazon-agentic-ai-gen-ai-shopping
+200 https://www.consultancy.uk/news/34534/supermarket-giant-carrefour-launches-chatgpt-tools-for-shoppers
+200 https://www.forrester.com/blogs/ai-helped-ikea-create-e1-3-billion-in-new-revenue-but-not-how-you-think/
+200 https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/
