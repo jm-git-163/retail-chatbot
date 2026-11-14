@@ -1,0 +1,423 @@
+{
+  "doc": "C:\\dev\\workspace-igm\\matchup-x-ai-contents\\retail-chatbot\\실습산출물\\1주차\\P2_분석\\W1-P2-01_요구사항정본.md",
+  "fr": 20,
+  "ac": 45,
+  "nfr": 10,
+  "checks": [
+    {
+      "name": "FR 건수",
+      "criterion": "15~20",
+      "passed": true,
+      "value": "20"
+    },
+    {
+      "name": "NFR 건수",
+      "criterion": "8~10",
+      "passed": true,
+      "value": "10"
+    },
+    {
+      "name": "FR 필수 열 공란",
+      "criterion": "0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "FR 우선순위 MoSCoW",
+      "criterion": "모두 유효",
+      "passed": true,
+      "value": "OK"
+    },
+    {
+      "name": "FR별 AC ≥ 1",
+      "criterion": "누락 0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "FR별 AC ≤ 3",
+      "criterion": "초과 0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "AC의 FR 참조 유효",
+      "criterion": "고아 0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "AC ID 형식 AC-FR번호-n",
+      "criterion": "불일치 0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "AC EARS 구조(정규식) 일치(선언=판정)",
+      "criterion": "불일치 0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "비EARS 문장",
+      "criterion": "0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "AC 모호어",
+      "criterion": "0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "시나리오별 FR ≥ 1",
+      "criterion": "미매핑 0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "추적표 = FR 표 시나리오 열",
+      "criterion": "차이 0",
+      "passed": true,
+      "value": "0"
+    },
+    {
+      "name": "NFR 목표값·측정 방법",
+      "criterion": "누락 0",
+      "passed": true,
+      "value": "0"
+    }
+  ],
+  "ears": [
+    {
+      "ac": "AC-FR01-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR01-2",
+      "declared": "Ubiquitous",
+      "judged": "Ubiquitous",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR02-1",
+      "declared": "Unwanted",
+      "judged": "Unwanted",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR02-2",
+      "declared": "Ubiquitous",
+      "judged": "Ubiquitous",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR03-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR04-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR04-2",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR04-3",
+      "declared": "Unwanted",
+      "judged": "Unwanted",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR05-1",
+      "declared": "Ubiquitous",
+      "judged": "Ubiquitous",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR05-2",
+      "declared": "Unwanted",
+      "judged": "Unwanted",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR06-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR06-2",
+      "declared": "State-driven",
+      "judged": "State-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR06-3",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR07-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR07-2",
+      "declared": "Ubiquitous",
+      "judged": "Ubiquitous",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR07-3",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR08-1",
+      "declared": "Unwanted",
+      "judged": "Unwanted",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR09-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR09-2",
+      "declared": "Ubiquitous",
+      "judged": "Ubiquitous",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR10-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR10-2",
+      "declared": "Unwanted",
+      "judged": "Unwanted",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR11-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR11-2",
+      "declared": "Unwanted",
+      "judged": "Unwanted",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR12-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR12-2",
+      "declared": "Ubiquitous",
+      "judged": "Ubiquitous",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR12-3",
+      "declared": "Ubiquitous",
+      "judged": "Ubiquitous",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR13-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR13-2",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR13-3",
+      "declared": "Unwanted",
+      "judged": "Unwanted",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR14-1",
+      "declared": "Ubiquitous",
+      "judged": "Ubiquitous",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR14-2",
+      "declared": "Unwanted",
+      "judged": "Unwanted",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR14-3",
+      "declared": "Unwanted",
+      "judged": "Unwanted",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR15-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR15-2",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR16-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR16-2",
+      "declared": "Ubiquitous",
+      "judged": "Ubiquitous",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR17-1",
+      "declared": "Unwanted",
+      "judged": "Unwanted",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR17-2",
+      "declared": "Unwanted",
+      "judged": "Unwanted",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR17-3",
+      "declared": "Unwanted",
+      "judged": "Unwanted",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR18-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR18-2",
+      "declared": "Ubiquitous",
+      "judged": "Ubiquitous",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR19-1",
+      "declared": "State-driven",
+      "judged": "State-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR19-2",
+      "declared": "State-driven",
+      "judged": "State-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR20-1",
+      "declared": "Event-driven",
+      "judged": "Event-driven",
+      "ok": true
+    },
+    {
+      "ac": "AC-FR20-2",
+      "declared": "Unwanted",
+      "judged": "Unwanted",
+      "ok": true
+    }
+  ],
+  "ears_count": {
+    "Event-driven": 19,
+    "Ubiquitous": 10,
+    "Unwanted": 13,
+    "State-driven": 3
+  },
+  "scenario_map": {
+    "S1": [
+      "FR-01",
+      "FR-02",
+      "FR-03",
+      "FR-12",
+      "FR-13",
+      "FR-14",
+      "FR-15",
+      "FR-16",
+      "FR-17",
+      "FR-18",
+      "FR-20"
+    ],
+    "S2": [
+      "FR-04",
+      "FR-05",
+      "FR-06",
+      "FR-12",
+      "FR-13",
+      "FR-14",
+      "FR-15",
+      "FR-16",
+      "FR-17",
+      "FR-18",
+      "FR-20"
+    ],
+    "S3": [
+      "FR-07",
+      "FR-08",
+      "FR-12",
+      "FR-13",
+      "FR-14",
+      "FR-15",
+      "FR-16",
+      "FR-17",
+      "FR-18"
+    ],
+    "S4": [
+      "FR-09",
+      "FR-10",
+      "FR-11",
+      "FR-12",
+      "FR-13",
+      "FR-14",
+      "FR-15",
+      "FR-16",
+      "FR-17",
+      "FR-18",
+      "FR-19"
+    ]
+  },
+  "pass": true
+}
