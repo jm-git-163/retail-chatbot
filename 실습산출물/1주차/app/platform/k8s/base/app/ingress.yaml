@@ -1,0 +1,25 @@
+# W1-P7-01 Ingress(Traefik, k3d 기본) — 외부 주소 http://localhost:8080 (k3d -p 8080:80@loadbalancer)
+# "/api" → api-gateway, "/" → web. 더 긴 경로(/api)가 먼저 매칭된다(Prefix 최장 일치).
+# SSE: Traefik 은 기본적으로 응답을 버퍼링하지 않는다(확인 필요: TBD-11 — W1-P7-01 스모크에서 token 이벤트 분할 수신으로 확인).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: retail
+  namespace: app
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: api-gateway
+                port: { number: 8080 }
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port: { number: 80 }

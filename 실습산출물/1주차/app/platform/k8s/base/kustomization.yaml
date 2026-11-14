@@ -1,0 +1,13 @@
+# W1-P4-01 플랫폼 기본 매니페스트(라이트 프로필 리소스).
+# Secret retail-secrets · ConfigMap litellm-config 는 여기 두지 않는다 — cluster-up.ps1 가 .env·config.yaml 에서 만든다(R-3).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespaces.yaml
+  - postgres.yaml
+  - elasticsearch.yaml
+  - qdrant.yaml
+  - neo4j.yaml
+  - litellm.yaml
+  - app
+  - jobs

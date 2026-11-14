@@ -1,0 +1,54 @@
+# W1-P7-01 catalog-service(Spring Boot + JPA, 8082) — PostgreSQL catalog 스키마, 시작 시 시드 멱등 적재(SEED_ON_START).
+# DB 자격 증명: Secret retail-secrets 의 POSTGRES_USER·POSTGRES_PASSWORD → DB_USER·DB_PASSWORD.
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog-service
+  namespace: app
+spec:
+  selector: { app: catalog-service }
+  ports:
+    - name: http
+      port: 8082
+      targetPort: 8082
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-service
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: catalog-service }
+  template:
+    metadata:
+      labels: { app: catalog-service }
+    spec:
+      containers:
+        - name: catalog-service
+          image: retail/catalog-service:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8082
+          env:
+            - { name: SERVER_PORT, value: "8082" }
+            - { name: DB_URL, value: "jdbc:postgresql://postgres.data.svc.cluster.local:5432/retail" }
+            - name: DB_USER
+              valueFrom: { secretKeyRef: { name: retail-secrets, key: POSTGRES_USER } }
+            - name: DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: retail-secrets, key: POSTGRES_PASSWORD } }
+            - { name: SEED_ON_START, value: "true" }
+            - { name: JAVA_TOOL_OPTIONS, value: "-XX:MaxRAMPercentage=75" }
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8082 }
+            initialDelaySeconds: 20
+            periodSeconds: 5
+            failureThreshold: 24          # 첫 기동: Flyway + 시드 적재가 readiness 전에 끝난다
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8082 }
+            initialDelaySeconds: 120
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 100m, memory: 320Mi }
+            limits: { memory: 640Mi }

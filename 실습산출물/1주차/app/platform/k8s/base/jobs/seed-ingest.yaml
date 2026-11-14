@@ -1,0 +1,45 @@
+# W1-P7-01 시드 색인 Job — 클러스터 안에서 retrieval-service POST /ingest/seed 를 1회 호출한다.
+# 멱등: ingest 자체가 결정적 ID(uuid5)·MERGE 라 여러 번 돌아도 건수가 같다(W1-P4-03). 409(이미 적재 중)는 재시도한다.
+# retrieval-service 가 준비되기 전에 시작돼도 최대 5분 동안 /healthz 를 기다린다.
+# 다시 돌리려면: kubectl -n app delete job seed-ingest && kubectl apply -k app/platform/k8s/overlays/local
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: seed-ingest
+  namespace: app
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: ingest
+          image: retail/retrieval-service:0.1.0      # 같은 이미지의 python 을 HTTP 클라이언트로 쓴다(추가 이미지 없음)
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - -c
+            - |
+              import json, sys, time, urllib.request, urllib.error
+              base = "http://retrieval-service.app.svc.cluster.local:8091"
+              for i in range(60):
+                  try:
+                      if urllib.request.urlopen(base + "/healthz", timeout=3).status == 200:
+                          break
+                  except Exception as e:
+                      print(json.dumps({"msg": "waiting retrieval-service", "try": i, "err": str(e)[:80]}), flush=True)
+                  time.sleep(5)
+              else:
+                  sys.exit("retrieval-service not ready")
+              # 계약(retrieval.yaml ingestSeed): 요청 본문 없음
+              req = urllib.request.Request(base + "/ingest/seed", data=b"", method="POST",
+                                           headers={"X-Request-Id": "job-seed-ingest"})
+              try:
+                  with urllib.request.urlopen(req, timeout=600) as r:
+                      print(json.dumps({"msg": "ingest done", "status": r.status, "body": json.loads(r.read())}, ensure_ascii=False), flush=True)
+              except urllib.error.HTTPError as e:
+                  print(json.dumps({"msg": "ingest failed", "status": e.code, "body": e.read().decode()[:500]}, ensure_ascii=False), flush=True)
+                  sys.exit(1)
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { memory: 128Mi }

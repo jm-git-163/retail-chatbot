@@ -1,0 +1,53 @@
+# W1-P7-01 retrieval-service(FastAPI, 8091) — 내부 전용(Ingress 없음). ES·Qdrant·Neo4j(data) + 임베딩(ai-gateway embed).
+apiVersion: v1
+kind: Service
+metadata:
+  name: retrieval-service
+  namespace: app
+spec:
+  selector: { app: retrieval-service }
+  ports:
+    - name: http
+      port: 8091
+      targetPort: 8091
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: retrieval-service
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: retrieval-service }
+  template:
+    metadata:
+      labels: { app: retrieval-service }
+    spec:
+      containers:
+        - name: retrieval-service
+          image: retail/retrieval-service:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8091
+          env:
+            - { name: AI_GATEWAY_URL, value: "http://ai-gateway.ai.svc.cluster.local:4000" }
+            - name: LITELLM_MASTER_KEY
+              valueFrom: { secretKeyRef: { name: retail-secrets, key: LITELLM_MASTER_KEY } }
+            - { name: ES_URL, value: "http://elasticsearch.data.svc.cluster.local:9200" }
+            - { name: QDRANT_URL, value: "http://qdrant.data.svc.cluster.local:6333" }
+            - { name: NEO4J_URI, value: "bolt://neo4j.data.svc.cluster.local:7687" }
+            - { name: NEO4J_USER, value: neo4j }
+            - name: NEO4J_PASSWORD
+              valueFrom: { secretKeyRef: { name: retail-secrets, key: NEO4J_PASSWORD } }
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8091 }   # 200 = ok·degraded, 503 = 저장소 전부 다운
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket: { port: 8091 }                  # 저장소 장애로 재시작되지 않게 프로세스 생존만 본다
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 100m, memory: 192Mi }
+            limits: { memory: 512Mi }

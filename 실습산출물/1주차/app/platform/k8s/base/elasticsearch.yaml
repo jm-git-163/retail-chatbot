@@ -1,0 +1,62 @@
+# Elasticsearch 8.15.3 + analysis-nori(커스텀 이미지 app/platform/data/es/Dockerfile → k3d image import).
+# 단일 노드·로컬 전용이라 보안(xpack.security) 끔(R-2 로컬 전용, 클러스터 밖으로 노출하지 않음).
+# node.store.allow_mmap=false: k3d 노드의 vm.max_map_count 를 바꾸지 않고 기동(공식 문서: 운영 비권장, 로컬 개발용).
+# 리소스: 라이트 프로필(힙 512MB).
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch
+  namespace: data
+spec:
+  selector: { app: elasticsearch }
+  ports:
+    - name: http
+      port: 9200
+      targetPort: 9200
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: elasticsearch
+  namespace: data
+spec:
+  serviceName: elasticsearch
+  replicas: 1
+  selector:
+    matchLabels: { app: elasticsearch }
+  template:
+    metadata:
+      labels: { app: elasticsearch }
+    spec:
+      containers:
+        - name: elasticsearch
+          image: retail/es-nori:8.15.3
+          imagePullPolicy: Never              # k3d image import 로 반입한 로컬 이미지
+          ports:
+            - containerPort: 9200
+          env:
+            - { name: discovery.type, value: single-node }
+            - { name: xpack.security.enabled, value: "false" }
+            - { name: node.store.allow_mmap, value: "false" }
+            - { name: ES_JAVA_OPTS, value: "-Xms512m -Xmx512m" }
+          readinessProbe:
+            httpGet:
+              path: /_cluster/health?wait_for_status=yellow&timeout=2s
+              port: 9200
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests: { cpu: 250m, memory: 1Gi }
+            limits: { memory: 1536Mi }
+          volumeMounts:
+            - name: data
+              mountPath: /usr/share/elasticsearch/data
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 2Gi
