@@ -1,0 +1,25 @@
+# W1-P4-02 build RUN_TS 2611141746
+openjdk version "17.0.20" 2026-07-21
+
+## api-gateway: gradlew.bat --no-daemon clean test bootJar
+BUILD SUCCESSFUL in 1m 3s
+exit=0
+junit: tests=25 failures=0 errors=0 skipped=0
+jar api-gateway-0.0.1-SNAPSHOT.jar 52294401
+
+## chat-service: gradlew.bat --no-daemon clean test bootJar
+BUILD SUCCESSFUL in 1m 25s
+exit=0
+junit: tests=54 failures=0 errors=0 skipped=0
+jar chat-service-0.0.1-SNAPSHOT.jar 148819496
+
+## catalog-service: gradlew.bat --no-daemon clean test bootJar
+BUILD SUCCESSFUL in 48s
+exit=0
+junit: tests=66 failures=0 errors=0 skipped=0
+jar catalog-service-0.0.1-SNAPSHOT.jar 60454912
+
+## 참고: 위 java -version 은 PATH 의 시스템 java(17). Gradle 은 JAVA_HOME 을 쓴다:
+Gradle 9.8.2
+Launcher JVM:  21.0.13 (Eclipse Adoptium 21.0.13+9-LTS)
+Daemon JVM:    C:\Users\user\dev-tools\jdk-21.0.13+9 (no Daemon JVM specified, using current Java home)
