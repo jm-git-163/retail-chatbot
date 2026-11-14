@@ -1,0 +1,11 @@
+# W1-P1-01 개정1 URL check RUN_TS=2611141422
+200 https://arstechnica.com/tech-policy/2024/02/air-canada-must-honor-refund-policy-invented-by-airlines-chatbot/
+200 https://byline.network/2024/06/10_291872091/
+200 https://corporate.lowes.com/newsroom/press-releases/lowes-deploys-first-scale-ai-assistant-retail-associates-05-05-25
+200 https://corporate.zalando.com/en/financials/zalando-q1-2026-results
+200 https://finance.yahoo.com/sectors/technology/articles/lowe-courts-diy-shoppers-ai-151806884.html
+200 https://help.shopify.com/en/manual/products/details/product-descriptions/generate
+200 https://www.aboutamazon.com/news/retail/amazon-agentic-ai-gen-ai-shopping
+200 https://www.consultancy.uk/news/34534/supermarket-giant-carrefour-launches-chatgpt-tools-for-shoppers
+200 https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/
+200 https://www.thestar.com.my/tech/tech-news/2023/06/13/ikea-bets-on-remote-interior-design-as-ai-changes-sales-strategy

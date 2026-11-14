@@ -1,0 +1,10 @@
+S1 questions= 3 success_criteria= True PASS
+S2 questions= 3 success_criteria= True PASS
+S3 questions= 3 success_criteria= True PASS
+S4 questions= 3 success_criteria= True PASS
+시나리오 성공률 | method_chars= 138 | w1= True | w2= True PASS
+근거 표시율 | method_chars= 212 | w1= True | w2= True PASS
+첫 토큰 지연(로컬 p95) | method_chars= 168 | w1= True | w2= True PASS
+사용자 만족(👍 비율) | method_chars= 172 | w1= True | w2= True PASS
+범위 밖 거절 정확도(보조) | method_chars= 78 | w1= True | w2= True PASS
+TBD_rows= 5
