@@ -1,0 +1,19 @@
+# W1-P4-02 개정 2 재빌드 RUN_TS 2611141954 (JAVA_HOME=jdk-21.0.13+9)
+
+## api-gateway: gradlew.bat --no-daemon clean test bootJar
+BUILD SUCCESSFUL in 1m 5s
+exit=0
+junit: tests=26 failures=0 errors=0 skipped=0
+jar api-gateway-0.0.1-SNAPSHOT.jar 52294515
+
+## chat-service: gradlew.bat --no-daemon clean test bootJar
+BUILD SUCCESSFUL in 1m 40s
+exit=0
+junit: tests=61 failures=0 errors=0 skipped=0
+jar chat-service-0.0.1-SNAPSHOT.jar 148820503
+
+## catalog-service: gradlew.bat --no-daemon clean test bootJar
+BUILD SUCCESSFUL in 1m 7s
+exit=0
+junit: tests=68 failures=0 errors=0 skipped=0
+jar catalog-service-0.0.1-SNAPSHOT.jar 60454912

@@ -306,11 +306,47 @@ class ChatStreamIntegrationTest extends IntegrationTestBase {
 		// 하위 연결 취소 전파
 		assertThat(ORCHESTRATOR.disconnected.await(5, TimeUnit.SECONDS)).isTrue();
 		assertStreamContract(result);
-		// router 를 지나 intent 를 알므로 지금까지의 부분 답변(여기선 빈 문자열)을 needs_check=true 로 저장
-		assertThat(assistantRows()).singleElement()
-			.satisfies((row) -> assertThat(row).containsEntry("content", "")
-				.containsEntry("needs_check", true)
-				.containsEntry("intent", "S1"));
+		// intent 는 알지만 받은 token 이 없다 → 빈 답변은 저장하지 않는다
+		assertThat(assistantRows()).isEmpty();
+		assertUnansweredTurnExcludedFromNextHistory("셔츠 scenario:stall");
+	}
+
+	/** 방금 끝난(답변 없는) 턴의 user 메시지가 같은 대화의 다음 턴 history 에서 빠지는지. */
+	private void assertUnansweredTurnExcludedFromNextHistory(String unansweredMessage) throws Exception {
+		String conversationId = this.jdbc.sql("SELECT conversation_id::text FROM chat.message LIMIT 1")
+			.query(String.class)
+			.single();
+		Result next = stream("다음 질문", conversationId, "it-req-next");
+		assertThat(next.last().event()).isEqualTo("done");
+		JsonNode history = ORCHESTRATOR.lastRequest().body().get("history");
+		assertThat(history).as("답변 없는 user 턴은 history 에서 빠진다").isEmpty();
+		Long unanswered = this.jdbc.sql("SELECT COUNT(*) FROM chat.message WHERE role = 'user' AND content = ?")
+			.param(unansweredMessage)
+			.query(Long.class)
+			.single();
+		assertThat(unanswered).as("user 메시지 자체는 저장돼 있다").isEqualTo(1L);
+	}
+
+	@Test
+	void token_0개에서_하위가_LLM_STREAM_INTERRUPTED로_끝내면_빈_답변을_저장하지_않는다() throws Exception {
+		Result result = stream("셔츠 scenario:error0", null, "it-req-error0");
+		assertThat(result.eventNames()).containsExactly("agent", "error");
+		assertThat(data(result.last()).get("code").asString()).isEqualTo("LLM_STREAM_INTERRUPTED");
+		assertStreamContract(result);
+		assertThat(assistantRows()).isEmpty();
+		assertUnansweredTurnExcludedFromNextHistory("셔츠 scenario:error0");
+	}
+
+	@Test
+	void token_0개에서_연결이_끊겨_chat이_LLM_STREAM_INTERRUPTED로_판정해도_빈_답변을_저장하지_않는다() throws Exception {
+		Result result = stream("셔츠 scenario:eof0", null, "it-req-eof0");
+		assertThat(result.eventNames()).containsExactly("agent", "error");
+		JsonNode error = data(result.last());
+		assertThat(error.get("code").asString()).isEqualTo("LLM_STREAM_INTERRUPTED");
+		assertThat(error.get("request_id").asString()).isEqualTo("it-req-eof0");
+		assertStreamContract(result);
+		assertThat(assistantRows()).isEmpty();
+		assertUnansweredTurnExcludedFromNextHistory("셔츠 scenario:eof0");
 	}
 
 	@Test

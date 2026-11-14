@@ -1,0 +1,36 @@
+| 서비스 | 엔드포인트 | 계약 | 구현 | 일치 | 차이 |
+|---|---|---|---|---|---|
+| chat | GET /api/chat/conversations | O | O | O |  |
+| chat | GET /api/chat/conversations/{conversationId}/messages | O | O | O |  |
+| chat | GET /api/chat/feedback | O | O | O |  |
+| chat | POST /api/chat/feedback | O | O | O |  |
+| chat | GET /api/chat/feedback/stats | O | O | O |  |
+| chat | POST /api/chat/stream | O | O | O |  |
+| catalog | GET /api/catalog/categories | O | O | O |  |
+| catalog | GET /api/catalog/policies | O | O | O |  |
+| catalog | GET /api/catalog/policies/{docId} | O | O | O |  |
+| catalog | GET /api/catalog/products | O | O | O |  |
+| catalog | GET /api/catalog/products/{productId} | O | O | O |  |
+| catalog | GET /api/catalog/promotions | O | O | O |  |
+| catalog | GET /api/catalog/promotions/{promotionId} | O | O | O |  |
+| catalog | GET /api/catalog/stores | O | O | O |  |
+
+| 게이트웨이 | 엔드포인트 | 매칭 라우트 | 일치 | 차이 |
+|---|---|---|---|---|
+| api-gateway | GET /api/chat/conversations | chat | O |  |
+| api-gateway | GET /api/chat/conversations/{conversationId}/messages | chat | O |  |
+| api-gateway | GET /api/chat/feedback | chat | O |  |
+| api-gateway | POST /api/chat/feedback | chat | O |  |
+| api-gateway | GET /api/chat/feedback/stats | chat | O |  |
+| api-gateway | POST /api/chat/stream | chat-stream | O |  |
+| api-gateway | GET /api/catalog/categories | catalog | O |  |
+| api-gateway | GET /api/catalog/policies | catalog | O |  |
+| api-gateway | GET /api/catalog/policies/{docId} | catalog | O |  |
+| api-gateway | GET /api/catalog/products | catalog | O |  |
+| api-gateway | GET /api/catalog/products/{productId} | catalog | O |  |
+| api-gateway | GET /api/catalog/promotions | catalog | O |  |
+| api-gateway | GET /api/catalog/promotions/{promotionId} | catalog | O |  |
+| api-gateway | GET /api/catalog/stores | catalog | O |  |
+
+불일치 0 / 28
+종합: PASS

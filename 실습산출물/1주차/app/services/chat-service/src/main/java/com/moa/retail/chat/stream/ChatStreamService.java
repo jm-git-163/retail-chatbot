@@ -204,12 +204,13 @@ public class ChatStreamService {
 	/**
 	 * 오류로 끝나는 턴의 부분 답변 저장(설계서 §2 "모든 종료 분기에서 메시지 저장").
 	 * router 를 지나 intent 를 알 때(lastIntent)만, 생성 도중 끊김·마감 초과 오류에 한해 지금까지 받은 token 을
-	 * needs_check=true 로 저장한다. intent 를 모르면 DDL(message_assistant_intent)상 저장할 수 없으므로 저장하지 않는다 —
-	 * 그 user 메시지는 짝이 없어 최근 턴(history)에서 빠진다.
+	 * needs_check=true 로 저장한다. intent 를 모르면 DDL(message_assistant_intent)상 저장할 수 없으므로 저장하지 않는다.
+	 * 받은 token 이 없거나 공백뿐이면 저장하지 않는다 — 빈 답변이 이력·피드백·통계 분모·다음 턴 history 에 들어가지 않게 한다.
+	 * 저장하지 않은 턴의 user 메시지는 짝이 없어 최근 턴(history)에서 빠진다.
 	 */
 	private Publisher<ServerSentEvent<String>> savePartialThen(RelayState state, String code,
 			ServerSentEvent<String> terminal) {
-		if (state.lastIntent == null || !PARTIAL_SAVE_CODES.contains(code)) {
+		if (state.lastIntent == null || !PARTIAL_SAVE_CODES.contains(code) || state.content().isBlank()) {
 			return Flux.just(terminal);
 		}
 		return Mono.fromCallable(() -> {

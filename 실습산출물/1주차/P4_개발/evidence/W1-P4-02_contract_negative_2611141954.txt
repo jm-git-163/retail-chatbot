@@ -1,0 +1,20 @@
+| 사례 | 기대 | 결과 |
+|---|---|---|
+| 원본 | PASS | PASS |
+| E1 구현에서 경로 삭제 | FAIL | FAIL |
+| E1 계약에 없는 경로 추가 | FAIL | FAIL |
+| E2 page required=true | FAIL | FAIL |
+| E2 파라미터 q 삭제 | FAIL | FAIL |
+| E3 404 응답 삭제 | FAIL | FAIL |
+| E5 응답 속성 이름 변경 | FAIL | FAIL |
+| E4 요청 required 에서 message 제거 | FAIL | FAIL |
+| G1 catalog 라우트 대상 변경 | FAIL | FAIL |
+| G1 POST 허용 라우트 없음 | FAIL | FAIL |
+| E5 페이지 래퍼 안 Conversation.title → name(T1) | FAIL | FAIL |
+| E5 Message.role enum 에 system 추가(T6) | FAIL | FAIL |
+| E5 Message.created_at 타입 integer(T7) | FAIL | FAIL |
+| E5 nullable 속성을 nullable:false 로 | FAIL | FAIL |
+| G2 chat-stream 라우트 삭제(T4) | FAIL | FAIL |
+| G2 SSE 응답 타임아웃 해제 삭제(T5) | FAIL | FAIL |
+
+종합: PASS

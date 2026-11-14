@@ -137,6 +137,18 @@ public final class FakeOrchestrator {
 							"{\"type\":\"error\",\"code\":\"LLM_STREAM_INTERRUPTED\",\"message\":\"생성 중단\",\"retryable\":true,\"request_id\":\"from-orchestrator\"}");
 					return;
 				}
+				case "error0" -> {
+					// router 는 끝났지만(intent S1) 첫 token 전에 하위가 오류로 끝낸다
+					sleep(TOKEN_GAP_MS);
+					send(out, 1, "error",
+							"{\"type\":\"error\",\"code\":\"LLM_STREAM_INTERRUPTED\",\"message\":\"생성 중단\",\"retryable\":true,\"request_id\":\"from-orchestrator\"}");
+					return;
+				}
+				case "eof0" -> {
+					// router 는 끝났지만 첫 token 전에 연결이 끝난다(chat 이 LLM_STREAM_INTERRUPTED 판정)
+					sleep(TOKEN_GAP_MS);
+					return;
+				}
 				case "eof" -> {
 					sleep(TOKEN_GAP_MS);
 					send(out, 1, "token", token(0, "끊기기 전 문장. "));
