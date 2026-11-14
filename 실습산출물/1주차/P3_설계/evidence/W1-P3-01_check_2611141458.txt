@@ -1,0 +1,67 @@
+# W1-P3-01 RUN_TS=2611141458
+$ uv run --with pyyaml app/tools/check_architecture.py
+# check_architecture — W1-P3-01
+
+| 검사 | 기준 | 결과 | 값 |
+|---|---|---|---|
+| 모든 FR → 서비스 ≥ 1 (정본 FR 표) | 20건 미매핑 0 | PASS | 20건 |
+| 서비스 이름 유효 | 알 수 없는 이름 0 | PASS | 0 |
+| 정본 5.2 행렬 = 정본 FR 표 | 차이 0 | PASS | 0 |
+| 설계서 §8 = 정본 FR 표 | 차이 0 | PASS | 0 |
+| 시퀀스 3개(S1·S3·S4) | 3개 | PASS | 3 |
+| 시퀀스마다 SCG·LiteLLM 참가 + 메시지 송수신 | 3/3 | PASS | 5.1 S1=OK, 5.2 S3=OK, 5.3 S4=OK |
+| 스트림 이벤트 5종 스키마(chat.yaml) | agent·token·citation·done·error | PASS | OK |
+| 설계서 §6 이벤트 = chat.yaml | 일치 | PASS | agent,citation,done,error,token |
+| 뒤 단계 프롬프트 계약(엔드포인트·필드) | 12개 일치 | PASS | 12개 |
+| 외부 API 경로 ⊂ 게이트웨이 라우트 접두사 | 위반 0 | PASS | 0 |
+| 내부 전용 API가 /api 로 노출되지 않음 | 위반 0 | PASS | 0 |
+| 설계서 라우팅 표 3개 라우트 | chat-stream·chat·catalog | PASS | [('chat-stream', '/api/chat/stream'), ('chat', '/api/chat/**'), ('catalog', '/api/catalog/**')] |
+
+| 시퀀스 | api-gateway(SCG) 메시지 | ai-gateway(LiteLLM) 메시지 | 메시지 수 |
+|---|---|---|---|
+| 5.1 S1 상품 추천 | 있음 | 있음 | 26 |
+| 5.2 S3 정책 FAQ | 있음 | 있음 | 19 |
+| 5.3 S4 홍보 문구 | 있음 | 있음 | 23 |
+
+| FR | 담당 서비스 |
+|---|---|
+| FR-01 | catalog-service, agent-orchestrator, retrieval-service |
+| FR-02 | agent-orchestrator |
+| FR-03 | web |
+| FR-04 | catalog-service, agent-orchestrator, retrieval-service |
+| FR-05 | catalog-service, retrieval-service |
+| FR-06 | catalog-service, agent-orchestrator |
+| FR-07 | agent-orchestrator, retrieval-service |
+| FR-08 | agent-orchestrator |
+| FR-09 | catalog-service, agent-orchestrator, retrieval-service |
+| FR-10 | agent-orchestrator |
+| FR-11 | agent-orchestrator |
+| FR-12 | agent-orchestrator |
+| FR-13 | web, api-gateway, chat-service, agent-orchestrator |
+| FR-14 | web, chat-service, agent-orchestrator |
+| FR-15 | chat-service |
+| FR-16 | web, chat-service |
+| FR-17 | chat-service, agent-orchestrator |
+| FR-18 | api-gateway, catalog-service |
+| FR-19 | web, chat-service |
+| FR-20 | chat-service, agent-orchestrator |
+
+종합: PASS
+exit=0
+
+## 음성 시험 1: S3 시퀀스에서 ai-gateway 참가자·메시지 제거 → FAIL 이어야 정상
+| 시퀀스마다 SCG·LiteLLM 참가 + 메시지 송수신 | 3/3 | FAIL | 5.1 S1=OK, 5.2 S3=NG, 5.3 S4=OK |
+종합: FAIL
+
+## 음성 시험 2: 정본 FR-08 담당 서비스 공란 → FAIL 이어야 정상
+| 모든 FR → 서비스 ≥ 1 (정본 FR 표) | 20건 미매핑 0 | FAIL | FR-08 |
+| 정본 5.2 행렬 = 정본 FR 표 | 차이 0 | FAIL | FR-08 |
+| 설계서 §8 = 정본 FR 표 | 차이 0 | FAIL | FR-08 |
+종합: FAIL
+
+$ python app/tools/check_requirements.py (정본 v0.5)
+FR=20 AC=45 NFR=10
+종합: PASS
+$ uv run --with openpyxl app/tools/gen_requirements_xlsx.py --verify (Excel 재생성 후)
+| 전체 셀 = 정본(6개 시트 모든 행·열) | 차이 0 | PASS | 0 |
+종합: PASS

@@ -1,0 +1,35 @@
+# W1-P3-01 RUN_TS=2611141458
+$ npx @redocly/cli@2.78.0 lint P3_설계/api/*.yaml --format=stylish
+No configurations were provided -- using built in recommended configuration by default.
+
+validating P3_설계\api\agent.yaml...
+P3_설계\api\agent.yaml:
+  68:7  warning  operation-4xx-response  Operation must have at least one `4XX` response.
+
+P3_설계\api\agent.yaml: validated in 47ms
+
+No configurations were provided -- using built in recommended configuration by default.
+
+validating P3_설계\api\catalog.yaml...
+P3_설계\api\catalog.yaml: validated in 13ms
+
+No configurations were provided -- using built in recommended configuration by default.
+
+validating P3_설계\api\chat.yaml...
+P3_설계\api\chat.yaml:
+  238:5  warning  no-unused-components  Component: "StreamEvent" is never used.
+
+P3_설계\api\chat.yaml: validated in 18ms
+
+No configurations were provided -- using built in recommended configuration by default.
+
+validating P3_설계\api\retrieval.yaml...
+P3_설계\api\retrieval.yaml:
+  107:7  warning  operation-4xx-response  Operation must have at least one `4XX` response.
+
+P3_설계\api\retrieval.yaml: validated in 15ms
+
+Woohoo! Your API descriptions are valid. 🎉
+You have 3 warnings.
+
+exit=0

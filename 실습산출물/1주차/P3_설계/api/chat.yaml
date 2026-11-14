@@ -1,0 +1,480 @@
+openapi: 3.0.3
+info:
+  title: chat-service API
+  version: 0.1.0
+  description: |
+    대화 스트림·대화 이력·피드백 API (W1-P3-01 초안). 외부 경로는 api-gateway `/api/chat/**` 를 거친다.
+    스트림 이벤트(agent·token·citation·done·error) 스키마의 정본이다. agent.yaml 이 이 파일을 참조한다.
+    관련 요구: FR-13·14·15·16·17·19·20, NFR-05.
+  license:
+    name: Internal (training)
+    url: https://example.invalid/license
+servers:
+  - url: /
+    description: 같은 출처 — 로컬 k3d Ingress(http://localhost:8080) → api-gateway
+security: []
+tags:
+  - name: stream
+    description: 답변 스트리밍
+  - name: conversations
+    description: 대화 이력
+  - name: feedback
+    description: 응답 피드백
+paths:
+  /api/chat/stream:
+    post:
+      tags: [stream]
+      operationId: streamChat
+      summary: 메시지를 보내고 답변을 SSE로 받는다
+      description: |
+        응답은 `text/event-stream`. 이벤트 순서 — agent(0..n) → token(0..n) → citation(0..n) → done 또는 error(정확히 1회).
+        각 이벤트 data는 아래 StreamEvent 스키마의 JSON 한 줄이다. 15초마다 `: ping` 주석 줄을 보낸다.
+        user_type=customer 인데 S4(홍보 문구)로 분류되면 error OUT_OF_SCOPE_BLOCKED 로 끝난다(AC-FR19-2).
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+            example:
+              conversation_id: null
+              message: 여름 출근용 린넨 셔츠 5만 원 이하로 추천해 줘
+              user_type: customer
+      responses:
+        '200':
+          description: SSE 스트림
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/XRequestId'
+          content:
+            text/event-stream:
+              schema:
+                type: string
+                description: SSE 프레임(id·event·data). data 형식은 StreamEvent.
+              example: |
+                id: 0
+                event: agent
+                data: {"node":"router","status":"end","intent":"S1"}
+
+                id: 1
+                event: token
+                data: {"seq":0,"text":"조건에 맞는 "}
+
+                id: 9
+                event: citation
+                data: {"id":"P-1023","kind":"product","title":"린넨 레귤러 셔츠","card":{"name":"린넨 레귤러 셔츠","price":45000,"material":"린넨 100%"}}
+
+                id: 10
+                event: done
+                data: {"intent":"S1","citations":["P-1023"],"needs_check":false,"usage":{"model":"chat-large","prompt_tokens":812,"completion_tokens":143},"request_id":"6f1c…","conversation_id":"c-01","message_id":"m-07"}
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /api/chat/conversations:
+    get:
+      tags: [conversations]
+      operationId: listConversations
+      summary: 대화 목록(최근순)
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+      responses:
+        '200':
+          description: 대화 목록
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConversationPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /api/chat/conversations/{conversationId}/messages:
+    get:
+      tags: [conversations]
+      operationId: listMessages
+      summary: 한 대화의 메시지를 시간순으로 조회(AC-FR15-2)
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - name: conversationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 메시지 목록(시간 오름차순)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Message'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/chat/feedback:
+    post:
+      tags: [feedback]
+      operationId: createFeedback
+      summary: 응답에 👍/👎 를 남긴다(AC-FR16-1)
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackRequest'
+      responses:
+        '201':
+          description: 저장됨
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Feedback'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/chat/feedback/stats:
+    get:
+      tags: [feedback]
+      operationId: getFeedbackStats
+      summary: 시나리오별 👍 비율(AC-FR16-2)
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      responses:
+        '200':
+          description: 시나리오별 집계
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FeedbackStat'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+components:
+  parameters:
+    RequestId:
+      name: X-Request-Id
+      in: header
+      required: false
+      description: 없으면 api-gateway가 생성한다(NFR-05)
+      schema:
+        type: string
+    Page:
+      name: page
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    Size:
+      name: size
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+  headers:
+    XRequestId:
+      description: 요청 추적 ID
+      schema:
+        type: string
+  responses:
+    BadRequest:
+      description: 잘못된 요청
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    NotFound:
+      description: 대상 없음
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    ServerError:
+      description: 서버 오류(스트림 시작 전)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    UserType:
+      type: string
+      enum: [customer, marketer]
+    Intent:
+      type: string
+      enum: [S1, S2, S3, S4, out_of_scope]
+    ChatRequest:
+      type: object
+      required: [message, user_type]
+      properties:
+        conversation_id:
+          type: string
+          nullable: true
+          description: 없으면 새 대화를 만든다
+        message:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        user_type:
+          $ref: '#/components/schemas/UserType'
+        channel:
+          type: string
+          enum: [instagram, web_banner]
+          description: S4 전용(마케터 모드)
+        tone:
+          type: string
+          maxLength: 50
+          description: S4 전용
+    StreamEvent:
+      description: SSE data 페이로드. SSE event 이름과 type 값이 같다.
+      oneOf:
+        - $ref: '#/components/schemas/AgentEvent'
+        - $ref: '#/components/schemas/TokenEvent'
+        - $ref: '#/components/schemas/CitationEvent'
+        - $ref: '#/components/schemas/DoneEvent'
+        - $ref: '#/components/schemas/ErrorEvent'
+      discriminator:
+        propertyName: type
+        mapping:
+          agent: '#/components/schemas/AgentEvent'
+          token: '#/components/schemas/TokenEvent'
+          citation: '#/components/schemas/CitationEvent'
+          done: '#/components/schemas/DoneEvent'
+          error: '#/components/schemas/ErrorEvent'
+    AgentEvent:
+      type: object
+      required: [type, node, status]
+      properties:
+        type:
+          type: string
+          enum: [agent]
+        node:
+          type: string
+          enum: [router, product_agent, promo_agent, faq_agent, copywriter_agent, critic, responder]
+        status:
+          type: string
+          enum: [start, end, retry]
+        intent:
+          $ref: '#/components/schemas/Intent'
+    TokenEvent:
+      type: object
+      required: [type, seq, text]
+      properties:
+        type:
+          type: string
+          enum: [token]
+        seq:
+          type: integer
+          minimum: 0
+        text:
+          type: string
+    Citation:
+      type: object
+      required: [id, kind, title]
+      properties:
+        id:
+          type: string
+          description: 데이터 저장소에 존재하는 ID(코드가 붙임, AC-FR14-1·2)
+        kind:
+          type: string
+          enum: [product, promotion, policy, brand_guide, graph]
+        title:
+          type: string
+        source:
+          type: string
+          description: 문서명·조항 번호 등
+        snippet:
+          type: string
+        card:
+          $ref: '#/components/schemas/ProductCard'
+        path:
+          type: array
+          description: 그래프 근거 경로(kind=graph)
+          items:
+            type: string
+    CitationEvent:
+      allOf:
+        - type: object
+          required: [type]
+          properties:
+            type:
+              type: string
+              enum: [citation]
+        - $ref: '#/components/schemas/Citation'
+    ProductCard:
+      type: object
+      required: [name, price]
+      properties:
+        name:
+          type: string
+        price:
+          type: integer
+          description: 원
+        material:
+          type: string
+        image_url:
+          type: string
+    Usage:
+      type: object
+      properties:
+        model:
+          type: string
+          description: 실제 응답한 별칭(폴백 시 chat-small)
+        prompt_tokens:
+          type: integer
+        completion_tokens:
+          type: integer
+    DoneEvent:
+      type: object
+      required: [type, intent, citations, needs_check, request_id]
+      properties:
+        type:
+          type: string
+          enum: [done]
+        intent:
+          $ref: '#/components/schemas/Intent'
+        citations:
+          type: array
+          items:
+            type: string
+        needs_check:
+          type: boolean
+          description: 근거 부족으로 확인 필요 답변을 했는지(AC-FR08-1·AC-FR14-3)
+        warnings:
+          type: array
+          items:
+            type: string
+        usage:
+          $ref: '#/components/schemas/Usage'
+        request_id:
+          type: string
+        conversation_id:
+          type: string
+          description: chat-service가 보강
+        message_id:
+          type: string
+          description: chat-service가 보강
+    ErrorEvent:
+      type: object
+      required: [type, code, message, retryable, request_id]
+      properties:
+        type:
+          type: string
+          enum: [error]
+        code:
+          type: string
+          enum: [BAD_REQUEST, OUT_OF_SCOPE_BLOCKED, LLM_UNAVAILABLE, LLM_STREAM_INTERRUPTED, UPSTREAM_TIMEOUT, INTERNAL]
+        message:
+          type: string
+        retryable:
+          type: boolean
+        request_id:
+          type: string
+    Conversation:
+      type: object
+      required: [id, created_at]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+          description: Spring AI(chat-small) 요약 제목
+        user_type:
+          $ref: '#/components/schemas/UserType'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    ConversationPage:
+      type: object
+      required: [items, page, size, total]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Conversation'
+        page:
+          type: integer
+        size:
+          type: integer
+        total:
+          type: integer
+    Message:
+      type: object
+      required: [id, role, content, created_at]
+      properties:
+        id:
+          type: string
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+          description: 개인정보는 마스킹된 값(AC-FR17-2)
+        intent:
+          $ref: '#/components/schemas/Intent'
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+        created_at:
+          type: string
+          format: date-time
+    FeedbackRequest:
+      type: object
+      required: [message_id, rating]
+      properties:
+        message_id:
+          type: string
+        rating:
+          type: string
+          enum: [up, down]
+    Feedback:
+      type: object
+      required: [id, message_id, rating, created_at]
+      properties:
+        id:
+          type: string
+        message_id:
+          type: string
+        rating:
+          type: string
+          enum: [up, down]
+        created_at:
+          type: string
+          format: date-time
+    FeedbackStat:
+      type: object
+      required: [intent, up, down, up_ratio]
+      properties:
+        intent:
+          $ref: '#/components/schemas/Intent'
+        up:
+          type: integer
+        down:
+          type: integer
+        up_ratio:
+          type: number
+          format: double
+    Problem:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        request_id:
+          type: string
