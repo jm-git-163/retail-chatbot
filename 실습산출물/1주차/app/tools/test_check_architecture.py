@@ -77,6 +77,10 @@ CASES = [
      [in_section(ARCH, "### 5.3", "## 6.", lambda s: s.replace("    O->>O: critic 규칙 — 수치 대조, 금지 표현, 길이\n", "").replace("      O->>O: critic 재검사\n", ""))]),
     ("N20 S4: 재생성 뒤 critic 재검사만 삭제",
      [in_section(ARCH, "### 5.3", "## 6.", lambda s: s.replace("      O->>O: critic 재검사\n", ""))]),
+    ("N21 Citation.kind 에서 faq 삭제(retrieval DocType faq 를 인용할 수 없음)",
+     [sub(CHAT, "enum: [product, promotion, policy, faq, brand_guide, graph]", "enum: [product, promotion, policy, brand_guide, graph]")]),
+    ("N22 §6.1 citation 행 kind 에서 faq 삭제(문서 ≠ 스키마)",
+     [sub(ARCH, "`kind`(product·promotion·policy·faq·brand_guide·graph)", "`kind`(product·promotion·policy·brand_guide·graph)")]),
 ]
 
 

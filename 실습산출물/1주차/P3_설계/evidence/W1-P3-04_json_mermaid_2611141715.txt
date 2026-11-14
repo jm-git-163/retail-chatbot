@@ -1,0 +1,14 @@
+# JSON 파싱 RUN_TS=2611141715
+OK P3_설계/agent/graph_spec.json
+OK P3_설계/agent/tools/error.schema.json
+OK P3_설계/agent/tools/get_categories.json
+OK P3_설계/agent/tools/get_products.json
+OK P3_설계/agent/tools/get_promotions.json
+OK P3_설계/agent/tools/search_graph.json
+OK P3_설계/agent/tools/search_hybrid.json
+
+# Mermaid 문법
+block 0 (graph TD;): OK {"diagramType":"flowchart-v2","config":{}}
+negative control: ERROR as expected
+blocks=1 errors=0
+rc=0

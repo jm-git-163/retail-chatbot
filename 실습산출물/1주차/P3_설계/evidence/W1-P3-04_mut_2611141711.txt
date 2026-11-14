@@ -1,0 +1,15 @@
+# qc-chief 검수관 변조 스크립트(mut.py, 변조 12건) RUN_TS=2611141711
+# 원본 경로: C:/Users/user/AppData/Local/Temp/claude/C--dev-workspace-igm-matchup-x-ai-contents/45093373-1d53-4c62-91df-304412e6ee4c/scratchpad/mut/mut.py
+M1 S2 시나리오를 spec·설계서 둘 다에서 삭제 | rc=1 | FAIL=S0 | 탐지 | 
+M2 S1 하나만 남기고 전부 삭제(spec·doc) | rc=1 | FAIL=L1,S0 | 탐지 | 
+M3 노드 모델 별칭 chat-large→gpt-4o | rc=1 | FAIL=N1 | 탐지 | 
+M4 노드 timeout 40→400 | rc=1 | FAIL=N1,L2 | 탐지 | 
+M5 툴 upstream 존재하지 않는 엔드포인트 | rc=1 | FAIL=T2 | 탐지 | 
+M6 툴 출력 필드 doc_id→docId (스키마+예시 동시) | rc=1 | FAIL=T2 | 탐지 | 
+M7 설계서 §5.3 상한 2회→5회 문구 | rc=1 | FAIL=L1 | 탐지 | 
+M8 설계서 Mermaid 간선 삭제(critic→responder) | rc=1 | FAIL=G2 | 탐지 | 
+M9 deadline_s·min_budget 0 | rc=1 | FAIL=L1,L2,S1 | 탐지 | 
+M10 툴 output_schema 를 빈 스키마 {} | rc=1 | FAIL=T2,T3 | 탐지 | 
+M11 설계서 §2 상태 스키마에서 loop_count 행 삭제 | rc=1 | FAIL=N2 | 탐지 | 
+M12 router_confidence_min 0.6→0.99 | rc=1 | FAIL=L1 | 탐지 | 
+rc=0

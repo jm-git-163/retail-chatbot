@@ -1,0 +1,69 @@
+# W1-P3-04 negative tests RUN_TS=2611141715
+$ uv run --with langgraph==1.2.19 --with jsonschema==4.26.0 --with pyyaml==6.0.3 app/tools/test_check_agent_graph.py
+| 사례 | 기대 FAIL | FAIL한 검사 | 판정 |
+|---|---|---|---|
+| 원본 | (없음) | - | OK |
+| A1 툴 입력 스키마 type 오타(strin) | T1 | T1,T2 | 탐지 |
+| A2 툴 예시 출력이 스키마 위반(price 문자열) | T1 | T1 | 탐지 |
+| A3 오류 예시 code 가 enum 밖 | T1 | T1 | 탐지 |
+| A4 워커가 계약 없는 툴 사용 | T1 | T1,N1 | 탐지 |
+| A5 critic 재생성 상한 2→3(명세 경로와 어긋남) | S1 | L1,S1 | 탐지 |
+| A6 S4 안별 상한 1→0 | S1 | L1,S1 | 탐지 |
+| A7 명세 시나리오 경로에서 critic 누락 | S1 | S1,D1 | 탐지 |
+| A8 router 다음 노드에서 clarify 제거(간선 불일치) | G1 | G1,G2 | 탐지 |
+| A9 설계서 경로 표 변조 | D1 | D1 | 탐지 |
+| M1 S2 시나리오를 spec·설계서 둘 다에서 삭제 | S0 | S0 | 탐지 |
+| M2 S1 하나만 남기고 전부 삭제(spec·doc) | S0 | L1,S0 | 탐지 |
+| M3 노드 모델 별칭 chat-large→gpt-4o | N1 | N1 | 탐지 |
+| M4 노드 timeout 75→400 | N1 | N1,L2 | 탐지 |
+| M5 툴 upstream 존재하지 않는 엔드포인트 | T2 | T2 | 탐지 |
+| M6 툴 출력 필드 doc_id→docId(스키마+예시 동시) | T2 | T2 | 탐지 |
+| M7 설계서 §5.3 상한 2회→5회 문구 | L1 | L1 | 탐지 |
+| M8 설계서 Mermaid 간선 삭제(critic→responder) | G2 | G2 | 탐지 |
+| M9 deadline_s·min_budget 0 | L1 | L1,L2,S1 | 탐지 |
+| M10 툴 output_schema 를 빈 스키마 {} | T3 | T2,T3 | 탐지 |
+| M11 설계서 §2 상태 표에서 loop_count 행 삭제 | N2 | N2 | 탐지 |
+| M12 router_confidence_min 0.6→0.99 | L1 | L1 | 탐지 |
+| X1 템플릿 노드 이벤트 이름 clarify(AgentEvent.node 밖) | E2 | E2 | 탐지 |
+| X2 clarify → done.intent 'clarify'(Intent 밖) | E2 | S1,E2 | 탐지 |
+| X3 search_hybrid 출력에서 bm25_rank 삭제 | T2 | T2 | 탐지 |
+| X4 get_promotions active 를 툴 계층 채움 목록에서 삭제 | T2 | T2 | 탐지 |
+| X5 입력 매핑 max_price→query:maxPrize(없는 파라미터) | T2 | T2 | 탐지 |
+| X6 입력 매핑 누락(get_promotions.at) | T2 | T2 | 탐지 |
+| X7 오류 코드 DEGRADED 재추가(HTTP 매핑 없음) | T1 | T1 | 탐지 |
+| X8 오류 예시 retryable 이 매핑과 다름(UPSTREAM_ERROR false) | T1 | T1 | 탐지 |
+| X9 copywriter 안별 타임아웃 20→30(P3-01 ⑦과 어긋남) | L2 | N1,L2 | 탐지 |
+| X10 생성 60→90초(P3-01 ④와 어긋남, 설계서 §5.3도) | L2 | L1,L2 | 탐지 |
+| X11 S1-limit expect needs_check 뒤집기 | S1 | S1 | 탐지 |
+| X12 S1-partial 재생성 툴 호출 기대 1(재사용 규칙 위반) | S1 | S1 | 탐지 |
+| X13 S4-budget 제외 사유 기대 변조 | S1 | S1 | 탐지 |
+| X14 S4 를 S4x 로 개명(spec·doc) — 필수 시나리오 누락 | S0 | S0 | 탐지 |
+| X15 상태에 없는 필드를 노드가 씀 | N2 | N1,N2 | 탐지 |
+| X16 설계서 §3 툴 칸 변조(get_categories 삭제) | N1 | N1 | 탐지 |
+| X17 limits 키 추가(설계서 §5.3 에 없음) | L1 | L1 | 탐지 |
+| X18 리듀서 이름 변조(passed_units → overwrite) | N2 | N2,S1 | 탐지 |
+| X19 검색 단계 recursion_limit 5N+6 규칙 위반(26→25, 한도 안 종료값 5N+5) | L2 | N1,L2 | 탐지 |
+| X20 모델 호출 한도 ≠ N+1(5→9) | L2 | N1,L2 | 탐지 |
+| X21 설계서 §3 검색 단계 모델 변조(chat-small→chat-large) | N1 | N1 | 탐지 |
+| X22 워커 search_s 를 개정 전 5초로(P3-01 ③ 15초와 어긋남) | L2 | N1,L2 | 탐지 |
+| X23 limits.search_stage_s 15→5 | L2 | L1,L2,S1 | 탐지 |
+| X24 S1-searchfail expect needs_check 뒤집기 | S1 | S1 | 탐지 |
+| X25 툴 timeout_s 5→15(P3-01 툴 호출 1회 5초와 어긋남) | L2 | L2 | 탐지 |
+| X26 설계서 §2 Evidence kind 에서 faq 삭제(Citation.kind 와 어긋남) | E2 | E2 | 탐지 |
+| E 규칙: citation 뒤 token | E1 | 위반 검출 | 탐지 |
+| E 규칙: done 2회 | E1 | 위반 검출 | 탐지 |
+| E 규칙: done 마지막 아님 | E1 | 위반 검출 | 탐지 |
+| E 규칙: seq 역순 | E1 | 위반 검출 | 탐지 |
+| V 양성: 정상 done | (통과) | 적합 | OK |
+| V 스키마: done 에 request_id 없음 | E2 | 위반 검출 | 탐지 |
+| V 스키마: done.intent = clarify | E2 | 위반 검출 | 탐지 |
+| V 스키마: done.variants 가 숫자 배열 | E2 | 위반 검출 | 탐지 |
+| V 스키마: citation 에 kind·title 없음 | E2 | 위반 검출 | 탐지 |
+| V 스키마: agent.node = clarify | E2 | 위반 검출 | 탐지 |
+| V 스키마: token.variant = 4 | E2 | 위반 검출 | 탐지 |
+| U END 판정: 마지막 updates 가 critic | S1 | ? | 탐지 |
+| U END 판정: 스트림 예외로 중단 | S1 | ? | 탐지 |
+| U END 판정: updates 없음 | S1 | ? | 탐지 |
+
+탐지 60/60 · 종합: PASS
+rc=0

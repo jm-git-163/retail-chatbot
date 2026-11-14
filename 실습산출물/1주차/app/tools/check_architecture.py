@@ -5,7 +5,7 @@
   B. 시퀀스 S1·S3·S4: SCG·LiteLLM 참가, 브라우저→SCG→chat-service 유입, 다른 참가자↔LiteLLM 양방향,
      반환 경로 chat-service→SCG→브라우저, 내부 서비스→브라우저 직통 금지, chat-large 생성 뒤 critic이 token보다 먼저
   C. 스트림 이벤트 6종(agent·token·reset·citation·done·error): 판별자 매핑, 이벤트별 필수 필드, type enum = 이벤트 이름
-  D. 설계서 §6.1 필드·error 코드 = chat.yaml 스키마(양방향)
+  D. 설계서 §6.1 필드·error 코드 = chat.yaml 스키마(양방향), D2 인용 종류 enum(Citation.kind ⊇ retrieval DocType ∪ {promotion, graph}, §6.1 citation kind = 스키마)
   E. 스트림 응답 content-type = text/event-stream(chat·agent)
   F. 라우팅 표: 3개 라우트, SSE 라우트 `response-timeout: -1`
   G. ADR: 4건 이상, 각각 결정·근거·기각한 대안(2행 이상)·결과 절
@@ -204,6 +204,19 @@ def check(ctx: Ctx) -> tuple[list[tuple[str, str, bool, str]], dict]:
         if doc_codes != sch_codes:
             d_bad.append(f"error code 문서{sorted(doc_codes)}≠스키마{sorted(sch_codes)}")
     C.append(("D1 설계서 §6.1 이벤트·필드·error 코드 = chat.yaml(양방향)", "차이 0", not d_bad, "; ".join(d_bad) or "0"))
+
+    # D2. 인용 종류 enum: §6.1 citation kind = chat.yaml Citation.kind ⊇ retrieval DocType(인용되는 문서 종류) ∪ {promotion, graph}
+    d2 = []
+    kind_enum = set(ctx.deref("chat.yaml", sch.get("Citation", {})).get("properties", {}).get("kind", {}).get("enum", []))
+    doc_types = set(ctx.deref("retrieval.yaml", ctx.load("retrieval.yaml")["components"]["schemas"].get("DocType", {})).get("enum", []))
+    need = doc_types | {"promotion", "graph"}
+    if not need <= kind_enum:
+        d2.append(f"Citation.kind 누락 {sorted(need - kind_enum)}")
+    cit_row = next((r for r in rows if r[0].strip("`") == "citation"), None)
+    doc_kinds = set(re.search(r"`kind`\(([^)]*)\)", cit_row[2]).group(1).split("·")) if cit_row and "`kind`(" in cit_row[2] else set()
+    if doc_kinds != kind_enum:
+        d2.append(f"§6.1 citation kind 문서{sorted(doc_kinds)}≠스키마{sorted(kind_enum)}")
+    C.append(("D2 인용 종류: §6.1 citation kind = Citation.kind ⊇ DocType ∪ {promotion, graph}", "차이 0", not d2, "; ".join(d2) or f"{len(kind_enum)}종"))
 
     # ---- E. content-type
     ct_bad = []

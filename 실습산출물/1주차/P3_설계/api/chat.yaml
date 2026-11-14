@@ -358,7 +358,7 @@ components:
           description: 데이터 저장소에 존재하는 ID(코드가 붙임, AC-FR14-1·2)
         kind:
           type: string
-          enum: [product, promotion, policy, brand_guide, graph]
+          enum: [product, promotion, policy, faq, brand_guide, graph]
         title:
           type: string
         source:

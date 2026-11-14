@@ -136,6 +136,7 @@ CASES = [
     ("X23 limits.search_stage_s 15→5", [jedit(SPEC, lambda d: d["limits"].update(search_stage_s=5))], "L2"),
     ("X24 S1-searchfail expect needs_check 뒤집기", [jedit(SPEC, set_expect("S1-searchfail", needs_check=False))], "S1"),
     ("X25 툴 timeout_s 5→15(P3-01 툴 호출 1회 5초와 어긋남)", [jedit(f"{TOOLS}/get_categories.json", lambda d: d.update(timeout_s=15))], "L2"),
+    ("X26 설계서 §2 Evidence kind 에서 faq 삭제(Citation.kind 와 어긋남)", [sub(DOC, "kind(product·promotion·policy·faq·brand_guide·graph)", "kind(product·promotion·policy·brand_guide·graph)")], "E2"),
 ]
 
 

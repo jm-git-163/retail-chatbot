@@ -1,0 +1,32 @@
+# 줄끝 회귀 RUN_TS=2611141718 — 변경한 모든 파일 vs 기준 커밋 e862894(없으면 HEAD~·HEAD, 새 파일은 혼합 금지). 앞 실행 …_2611141715 은 git 경로 버그(하위 폴더에서 rev:path 를 저장소 루트 기준으로 해석)로 모두 '새 파일'로 나와 무효 — rev:./path 로 고쳐 다시 실행
+$ python P3_설계/evidence/W1-P3-04_eol_2611141718.py e862894 <파일 21개>
+| 파일 | 기준 | 기준 줄끝(CR 수) | 지금 줄끝(CR 수) | 판정 |
+|---|---|---|---|---|
+| 00_산출물목록.md | e862894 | LF(0) | LF(0) | OK |
+| P2_분석/W1-P2-01_요구사항정본.md | e862894 | CRLF(198) | CRLF(199) | OK |
+| P3_설계/W1-P3-01_검증.md | e862894 | LF(0) | LF(0) | OK |
+| P3_설계/W1-P3-01_아키텍처설계서.md | e862894 | LF(0) | LF(0) | OK |
+| P3_설계/W1-P3-04_검증.md | e862894 | LF(0) | LF(0) | OK |
+| P3_설계/W1-P3-04_에이전트그래프설계서.md | e862894 | LF(0) | LF(0) | OK |
+| P3_설계/adr/ADR-004_게이트스트리밍.md | e862894 | CRLF(57) | CRLF(57) | OK |
+| P3_설계/agent/graph_spec.json | e862894 | LF(0) | LF(0) | OK |
+| P3_설계/agent/tools/error.schema.json | e862894 | LF(0) | LF(0) | OK |
+| P3_설계/agent/tools/get_categories.json | HEAD | LF(0) | LF(0) | OK |
+| P3_설계/agent/tools/get_products.json | e862894 | LF(0) | LF(0) | OK |
+| P3_설계/agent/tools/get_promotions.json | e862894 | LF(0) | LF(0) | OK |
+| P3_설계/agent/tools/search_graph.json | e862894 | LF(0) | LF(0) | OK |
+| P3_설계/agent/tools/search_hybrid.json | e862894 | LF(0) | LF(0) | OK |
+| P3_설계/api/retrieval.yaml | e862894 | CRLF(303) | CRLF(305) | OK |
+| P3_설계/api/chat.yaml | e862894 | CRLF(587) | CRLF(587) | OK |
+| P3_설계/api/agent.yaml | e862894 | CRLF(135) | CRLF(135) | OK |
+| app/tools/check_agent_graph.py | e862894 | LF(0) | LF(0) | OK |
+| app/tools/test_check_agent_graph.py | e862894 | LF(0) | LF(0) | OK |
+| app/tools/check_architecture.py | e862894 | LF(0) | LF(0) | OK |
+| app/tools/test_check_architecture.py | e862894 | LF(0) | LF(0) | OK |
+
+종합: PASS
+rc=0
+
+# e862894 대비 P3-01 diff 크기
+ .../1주차/P3_설계/W1-P3-01_아키텍처설계서.md       | 91 ++++++++++++++--------
+ 1 file changed, 59 insertions(+), 32 deletions(-)

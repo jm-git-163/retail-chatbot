@@ -1,0 +1,1614 @@
+{
+  "checks": [
+    [
+      "T1 툴 스키마(2020-12)·예시·워커 툴 = 계약·오류 코드 = HTTP 매핑",
+      true,
+      "5개 + 공통 오류(코드 4)"
+    ],
+    [
+      "T2 툴 ↔ OpenAPI(upstream·입력 매핑·출력 필드)",
+      true,
+      "5개 일치"
+    ],
+    [
+      "T3 input/output_schema 에 properties 있음",
+      true,
+      "모두 있음"
+    ],
+    [
+      "G1 StateGraph 컴파일·간선 = 명세(Command[Literal] 기반)",
+      true,
+      "일치"
+    ],
+    [
+      "G2 설계서 §1 Mermaid 간선 = draw_mermaid()",
+      true,
+      "일치"
+    ],
+    [
+      "N1 설계서 §3 노드 표 = graph_spec(출력·모델·툴·검색 단계·타임아웃)",
+      true,
+      "9개 노드 일치"
+    ],
+    [
+      "N2 설계서 §2 상태 표·코드 = graph_spec.state, writes ⊆ state",
+      true,
+      "19개 필드 일치"
+    ],
+    [
+      "L1 설계서 §5.3·§4 수치 = graph_spec.limits",
+      true,
+      "13개 일치"
+    ],
+    [
+      "L2 시간 값 = W1-P3-01 §4.2(①②③④⑤⑦·툴)·검색 단계 한도 규칙",
+      true,
+      "일치"
+    ],
+    [
+      "S0 필수 시나리오 ⊇ {S1,S2,S3,S4}·스텁 입력 있음",
+      true,
+      "14개"
+    ],
+    [
+      "S1 시나리오 경로 = 명세·END·루프 상한·expect",
+      true,
+      "14/14"
+    ],
+    [
+      "E1 이벤트 순서(§6.1)",
+      true,
+      "위반 0"
+    ],
+    [
+      "E2 이벤트 = chat.yaml StreamEvent·enum",
+      true,
+      "169개 이벤트 적합"
+    ],
+    [
+      "D1 설계서 §8 시나리오 경로 표 = graph_spec",
+      true,
+      "일치"
+    ]
+  ],
+  "results": {
+    "S1": {
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S1"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "검증된 문장 u0. "
+        },
+        {
+          "type": "token",
+          "seq": 1,
+          "text": "검증된 문장 u1. "
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "citation",
+          "id": "P-1023",
+          "kind": "product",
+          "title": "린넨 레귤러 셔츠"
+        },
+        {
+          "type": "citation",
+          "id": "P-1021",
+          "kind": "product",
+          "title": "린넨 레귤러 반팔 셔츠"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "S1",
+          "citations": [
+            "P-1023",
+            "P-1021"
+          ],
+          "needs_check": false,
+          "request_id": "sim-S1",
+          "usage": {
+            "model": "chat-large",
+            "prompt_tokens": 10,
+            "completion_tokens": 10
+          }
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {}
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "product_agent",
+          "tokens": 2,
+          "tool_calls": 3,
+          "pass": 0
+        },
+        {
+          "node": "critic"
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    },
+    "S1-partial": {
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S1"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "검증된 문장 u0. "
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "retry"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 1,
+          "text": "검증된 문장 u1. "
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "citation",
+          "id": "P-1023",
+          "kind": "product",
+          "title": "린넨 레귤러 셔츠"
+        },
+        {
+          "type": "citation",
+          "id": "P-1021",
+          "kind": "product",
+          "title": "린넨 레귤러 반팔 셔츠"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "S1",
+          "citations": [
+            "P-1023",
+            "P-1021"
+          ],
+          "needs_check": false,
+          "request_id": "sim-S1-partial",
+          "usage": {
+            "model": "chat-large",
+            "prompt_tokens": 20,
+            "completion_tokens": 15
+          }
+        }
+      ],
+      "final": {
+        "loop_count": 1,
+        "variant_retries": {}
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "product_agent",
+          "tokens": 1,
+          "tool_calls": 3,
+          "pass": 0
+        },
+        {
+          "node": "critic"
+        },
+        {
+          "node": "product_agent",
+          "tokens": 1,
+          "tool_calls": 0,
+          "pass": 1
+        },
+        {
+          "node": "critic"
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    },
+    "S1-retry": {
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S1"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "retry"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "검증된 문장 u0. "
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "citation",
+          "id": "P-1023",
+          "kind": "product",
+          "title": "린넨 레귤러 셔츠"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "S1",
+          "citations": [
+            "P-1023"
+          ],
+          "needs_check": false,
+          "request_id": "sim-S1-retry",
+          "usage": {
+            "model": "chat-large",
+            "prompt_tokens": 20,
+            "completion_tokens": 10
+          }
+        }
+      ],
+      "final": {
+        "loop_count": 1,
+        "variant_retries": {}
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "product_agent",
+          "tokens": 0,
+          "tool_calls": 3,
+          "pass": 0
+        },
+        {
+          "node": "critic"
+        },
+        {
+          "node": "product_agent",
+          "tokens": 1,
+          "tool_calls": 0,
+          "pass": 1
+        },
+        {
+          "node": "critic"
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    },
+    "S1-limit": {
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "product_agent",
+        "critic",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S1"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "검증된 문장 u0. "
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "retry"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "retry"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 1,
+          "text": "확인 필요 — 상담원 연결 안내"
+        },
+        {
+          "type": "citation",
+          "id": "P-1023",
+          "kind": "product",
+          "title": "린넨 레귤러 셔츠"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "S1",
+          "citations": [
+            "P-1023"
+          ],
+          "needs_check": true,
+          "request_id": "sim-S1-limit",
+          "usage": {
+            "model": "chat-large",
+            "prompt_tokens": 30,
+            "completion_tokens": 20
+          }
+        }
+      ],
+      "final": {
+        "loop_count": 2,
+        "variant_retries": {}
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "product_agent",
+          "tokens": 1,
+          "tool_calls": 3,
+          "pass": 0
+        },
+        {
+          "node": "critic"
+        },
+        {
+          "node": "product_agent",
+          "tokens": 0,
+          "tool_calls": 0,
+          "pass": 1
+        },
+        {
+          "node": "critic"
+        },
+        {
+          "node": "product_agent",
+          "tokens": 0,
+          "tool_calls": 0,
+          "pass": 2
+        },
+        {
+          "node": "critic",
+          "tokens": 1
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    },
+    "S1-empty": {
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S1"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "조건에 맞는 상품이 없어요. 가격 상한을 6만 원으로 올려 볼까요?"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "S1",
+          "citations": [],
+          "needs_check": false,
+          "request_id": "sim-S1-empty",
+          "usage": {
+            "model": "chat-large",
+            "prompt_tokens": 10,
+            "completion_tokens": 5
+          }
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {}
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "product_agent",
+          "tokens": 1,
+          "tool_calls": 3,
+          "pass": 0
+        },
+        {
+          "node": "critic"
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    },
+    "S1-searchfail": {
+      "path": [
+        "router",
+        "product_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S1"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "product_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "확인 필요 — 상담원 연결 안내"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "S1",
+          "citations": [],
+          "needs_check": true,
+          "request_id": "sim-S1-searchfail",
+          "usage": {
+            "model": "chat-large",
+            "prompt_tokens": 10,
+            "completion_tokens": 5
+          }
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {}
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "product_agent",
+          "tokens": 0,
+          "tool_calls": 0,
+          "pass": 0
+        },
+        {
+          "node": "critic",
+          "tokens": 1
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    },
+    "S2": {
+      "path": [
+        "router",
+        "promo_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S2"
+        },
+        {
+          "type": "agent",
+          "node": "promo_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "검증된 문장 u0. "
+        },
+        {
+          "type": "token",
+          "seq": 1,
+          "text": "검증된 문장 u1. "
+        },
+        {
+          "type": "agent",
+          "node": "promo_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "citation",
+          "id": "PR-2026-11D",
+          "kind": "promotion",
+          "title": "린넨 셔츠 앙코르"
+        },
+        {
+          "type": "citation",
+          "id": "G:P-1023>PR-2026-11D",
+          "kind": "graph",
+          "title": "직접 적용",
+          "path": [
+            "(Promotion PR-2026-11D)",
+            "-[:APPLIES_TO]->",
+            "(Product P-1023)"
+          ]
+        },
+        {
+          "type": "citation",
+          "id": "PR-2026-07",
+          "kind": "promotion",
+          "title": "여름 린넨 세일"
+        },
+        {
+          "type": "citation",
+          "id": "G:P-1023>PR-2026-07",
+          "kind": "graph",
+          "title": "카테고리 경유(종료)",
+          "path": [
+            "(Promotion PR-2026-07)",
+            "-[:APPLIES_TO]->",
+            "(Category 셔츠)",
+            "<-[:IN_CATEGORY]-",
+            "(Product P-1023)"
+          ]
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "S2",
+          "citations": [
+            "PR-2026-11D",
+            "G:P-1023>PR-2026-11D",
+            "PR-2026-07",
+            "G:P-1023>PR-2026-07"
+          ],
+          "needs_check": false,
+          "request_id": "sim-S2",
+          "usage": {
+            "model": "chat-large",
+            "prompt_tokens": 10,
+            "completion_tokens": 10
+          }
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {}
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "promo_agent",
+          "tokens": 2,
+          "tool_calls": 3,
+          "pass": 0
+        },
+        {
+          "node": "critic"
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    },
+    "S3": {
+      "path": [
+        "router",
+        "faq_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S3"
+        },
+        {
+          "type": "agent",
+          "node": "faq_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "검증된 문장 u0. "
+        },
+        {
+          "type": "agent",
+          "node": "faq_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "citation",
+          "id": "POL-OMNI#제1조",
+          "kind": "policy",
+          "title": "온라인 구매 상품의 매장 반품·교환"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "S3",
+          "citations": [
+            "POL-OMNI#제1조"
+          ],
+          "needs_check": false,
+          "request_id": "sim-S3",
+          "usage": {
+            "model": "chat-large",
+            "prompt_tokens": 10,
+            "completion_tokens": 5
+          }
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {}
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "faq_agent",
+          "tokens": 1,
+          "tool_calls": 1,
+          "pass": 0
+        },
+        {
+          "node": "critic"
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    },
+    "S3-noevidence": {
+      "path": [
+        "router",
+        "faq_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S3"
+        },
+        {
+          "type": "agent",
+          "node": "faq_agent",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "faq_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "확인할 수 없습니다. 상담원 연결: 1588-0000"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "S3",
+          "citations": [],
+          "needs_check": true,
+          "request_id": "sim-S3-noevidence",
+          "usage": {
+            "model": "chat-large",
+            "prompt_tokens": 10,
+            "completion_tokens": 5
+          }
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {}
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "faq_agent",
+          "tokens": 0,
+          "tool_calls": 1,
+          "pass": 0
+        },
+        {
+          "node": "critic",
+          "tokens": 1
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    },
+    "S4": {
+      "path": [
+        "router",
+        "copywriter_agent",
+        "critic",
+        "copywriter_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S4"
+        },
+        {
+          "type": "agent",
+          "node": "copywriter_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "안1 문구",
+          "variant": 1
+        },
+        {
+          "type": "agent",
+          "node": "copywriter_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "retry"
+        },
+        {
+          "type": "agent",
+          "node": "copywriter_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 1,
+          "text": "안2 문구",
+          "variant": 2
+        },
+        {
+          "type": "agent",
+          "node": "copywriter_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "citation",
+          "id": "P-1023",
+          "kind": "product",
+          "title": "린넨 레귤러 셔츠"
+        },
+        {
+          "type": "citation",
+          "id": "BG-MOA#제2조",
+          "kind": "brand_guide",
+          "title": "브랜드 톤·금지 표현"
+        },
+        {
+          "type": "citation",
+          "id": "PR-2026-11D",
+          "kind": "promotion",
+          "title": "린넨 셔츠 앙코르"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "S4",
+          "citations": [
+            "P-1023",
+            "BG-MOA#제2조",
+            "PR-2026-11D"
+          ],
+          "needs_check": false,
+          "request_id": "sim-S4",
+          "warnings": [
+            "안 3: 수치 불일치: 가격 45,000원 ≠ 근거 39,000원"
+          ],
+          "variants": [
+            {
+              "variant": 1,
+              "status": "ok"
+            },
+            {
+              "variant": 2,
+              "status": "regenerated"
+            },
+            {
+              "variant": 3,
+              "status": "excluded",
+              "reason": "수치 불일치: 가격 45,000원 ≠ 근거 39,000원"
+            }
+          ],
+          "usage": {
+            "model": "chat-large",
+            "prompt_tokens": 20,
+            "completion_tokens": 25
+          }
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {
+          "2": 1,
+          "3": 1
+        }
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "copywriter_agent",
+          "tokens": 1,
+          "tool_calls": 3,
+          "pass": 0
+        },
+        {
+          "node": "critic"
+        },
+        {
+          "node": "copywriter_agent",
+          "tokens": 1,
+          "tool_calls": 0,
+          "pass": 1
+        },
+        {
+          "node": "critic"
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    },
+    "S4-budget": {
+      "path": [
+        "router",
+        "copywriter_agent",
+        "critic",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S4"
+        },
+        {
+          "type": "agent",
+          "node": "copywriter_agent",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "안1 문구",
+          "variant": 1
+        },
+        {
+          "type": "token",
+          "seq": 1,
+          "text": "안2 문구",
+          "variant": 2
+        },
+        {
+          "type": "agent",
+          "node": "copywriter_agent",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "start"
+        },
+        {
+          "type": "citation",
+          "id": "P-1023",
+          "kind": "product",
+          "title": "린넨 레귤러 셔츠"
+        },
+        {
+          "type": "agent",
+          "node": "critic",
+          "status": "end"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "S4",
+          "citations": [
+            "P-1023"
+          ],
+          "needs_check": false,
+          "request_id": "sim-S4-budget",
+          "warnings": [
+            "안 3~3: 시간 예산 초과"
+          ],
+          "variants": [
+            {
+              "variant": 1,
+              "status": "ok"
+            },
+            {
+              "variant": 2,
+              "status": "ok"
+            },
+            {
+              "variant": 3,
+              "status": "excluded",
+              "reason": "시간 예산 초과"
+            }
+          ],
+          "usage": {
+            "model": "chat-large",
+            "prompt_tokens": 10,
+            "completion_tokens": 15
+          }
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {}
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "copywriter_agent",
+          "tokens": 2,
+          "tool_calls": 3,
+          "pass": 0
+        },
+        {
+          "node": "critic"
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    },
+    "S4-customer": {
+      "path": [
+        "router",
+        "out_of_scope",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "out_of_scope"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "그 요청은 처리할 수 없어요. 마이페이지·상담원을 이용해 주세요."
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "out_of_scope",
+          "citations": [],
+          "needs_check": false,
+          "request_id": "sim-S4-customer"
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {}
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "out_of_scope",
+          "tokens": 1
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    },
+    "OOS": {
+      "path": [
+        "router",
+        "out_of_scope",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "out_of_scope"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "그 요청은 처리할 수 없어요. 마이페이지·상담원을 이용해 주세요."
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "out_of_scope",
+          "citations": [],
+          "needs_check": false,
+          "request_id": "sim-OOS"
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {}
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "out_of_scope",
+          "tokens": 1
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    },
+    "CLARIFY": {
+      "path": [
+        "router",
+        "clarify",
+        "responder",
+        "__end__"
+      ],
+      "events": [
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "start"
+        },
+        {
+          "type": "agent",
+          "node": "router",
+          "status": "end",
+          "intent": "S2"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "start"
+        },
+        {
+          "type": "token",
+          "seq": 0,
+          "text": "어떤 상품을 말씀하시나요? 1) 린넨 레귤러 셔츠 2) 와이드 슬랙스"
+        },
+        {
+          "type": "agent",
+          "node": "responder",
+          "status": "end"
+        },
+        {
+          "type": "done",
+          "intent": "S2",
+          "citations": [],
+          "needs_check": false,
+          "request_id": "sim-CLARIFY"
+        }
+      ],
+      "final": {
+        "loop_count": 0,
+        "variant_retries": {}
+      },
+      "trace": [
+        {
+          "node": "router"
+        },
+        {
+          "node": "clarify",
+          "tokens": 1
+        },
+        {
+          "node": "responder"
+        }
+      ],
+      "error": ""
+    }
+  },
+  "pass": true
+}

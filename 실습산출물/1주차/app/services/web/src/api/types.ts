@@ -23,7 +23,7 @@ export interface ProductCard {
 
 export interface Citation {
   id: string
-  kind: 'product' | 'promotion' | 'policy' | 'brand_guide' | 'graph'
+  kind: 'product' | 'promotion' | 'policy' | 'faq' | 'brand_guide' | 'graph'
   title: string
   source?: string
   snippet?: string

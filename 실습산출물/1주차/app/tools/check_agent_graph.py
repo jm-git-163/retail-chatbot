@@ -17,7 +17,8 @@
   S0 필수 시나리오 ⊇ {S1,S2,S3,S4}, 명세 시나리오마다 스텁 입력 있음
   S1 시나리오: 실제 경로 = 명세 경로, END(스트림 정상 종료 + 마지막 updates = responder), 루프 상한, expect(needs_check·인용·variants·warnings·재호출)
   E1 이벤트 순서(W1-P3-01 §6.1): done 1회·마지막, citation 은 마지막 token 뒤, token seq 증가
-  E2 이벤트 = chat.yaml StreamEvent 스키마(enum·필수), event_node·event_intent_map 값 = 계약 enum
+  E2 이벤트 = chat.yaml StreamEvent 스키마(enum·필수), event_node·event_intent_map 값 = 계약 enum,
+     Citation.kind ⊇ retrieval DocType ∪ {promotion, graph}, 설계서 §2 Evidence kind = Citation.kind
   D1 설계서 §8 시나리오 경로 표 = graph_spec
 사용: uv run --with langgraph==1.2.19 --with jsonschema==4.26.0 --with pyyaml==6.0.3 app/tools/check_agent_graph.py [--root 루트] [--json 결과]
 """
@@ -899,6 +900,14 @@ def main(argv: list[str]) -> int:
     for k in spec["routes"]:
         if k not in spec["event_intent_map"]:
             e2.append(f"event_intent_map 에 {k} 없음")
+    kind_enum = set(ag["Citation"]["properties"]["kind"]["enum"])
+    doc_types = set(oas["retrieval"]["components"]["schemas"]["DocType"]["enum"])
+    if not doc_types | {"promotion", "graph"} <= kind_enum:
+        e2.append(f"Citation.kind 누락 {sorted((doc_types | {'promotion', 'graph'}) - kind_enum)}")
+    ev_m = re.search(r"^\| retrieved \|[^\n]*?kind\(([^)]*)\)", doc, re.M)
+    ev_kinds = set(ev_m.group(1).split("·")) if ev_m else set()
+    if ev_kinds != kind_enum:
+        e2.append(f"설계서 §2 Evidence kind {sorted(ev_kinds)} ≠ Citation.kind {sorted(kind_enum)}")
     for sc in spec["scenarios"]:
         if sc["id"] not in SCENARIO_INPUT:
             continue
