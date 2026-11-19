@@ -1,0 +1,7 @@
+# 빌드 컨텍스트(app/) 기준 경로. 필요한 것만 들인다.
+*
+!services/api-gateway/build.gradle
+!services/api-gateway/settings.gradle
+!services/api-gateway/gradlew
+!services/api-gateway/gradle/**
+!services/api-gateway/src/main/**

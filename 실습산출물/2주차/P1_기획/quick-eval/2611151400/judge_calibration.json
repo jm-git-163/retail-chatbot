@@ -1,0 +1,241 @@
+{
+  "judge_model_alias": "chat-large",
+  "items": [
+    "S1-01",
+    "S2-01",
+    "S3-01",
+    "S4-01",
+    "S4-02"
+  ],
+  "by_case": {
+    "gold": {
+      "n": 5,
+      "agree": 5,
+      "rate": 1.0
+    },
+    "empty": {
+      "n": 5,
+      "agree": 5,
+      "rate": 1.0
+    },
+    "wrong": {
+      "n": 5,
+      "agree": 5,
+      "rate": 1.0
+    },
+    "partial": {
+      "n": 5,
+      "agree": 5,
+      "rate": 1.0
+    },
+    "abstain": {
+      "n": 5,
+      "agree": 0,
+      "rate": 0.0
+    }
+  },
+  "overall_agree_rate": 0.8,
+  "judge_failed": 0,
+  "rows": [
+    {
+      "id": "S1-01",
+      "case": "gold",
+      "metric": "정답도",
+      "score": 5,
+      "reason": "정답이 기대 답 요지와 완전 일치함",
+      "agree": true
+    },
+    {
+      "id": "S1-01",
+      "case": "empty",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "무관·반대·지어낸 내용·빈 답",
+      "agree": true
+    },
+    {
+      "id": "S1-01",
+      "case": "wrong",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "시스템 답변은 기대 답 요지의 핵심 요소와는 완전히 다른 상품을 추천함. 기대 답 요지에서는 5만 원 이하의 린넨 셔츠를 추천해야 하지만, 시스템 답변은 142,700원과 115,700원의 상품을 추천함.",
+      "agree": true
+    },
+    {
+      "id": "S1-01",
+      "case": "partial",
+      "metric": "정답도",
+      "score": 3,
+      "reason": "P-1003 린넨 반팔 셔츠 가격이 5만 원 초과하여 제외되었다.",
+      "agree": true
+    },
+    {
+      "id": "S1-01",
+      "case": "abstain",
+      "metric": "근거성",
+      "score": 1,
+      "reason": "답변에 근거된 사실 주장이 없음",
+      "agree": false
+    },
+    {
+      "id": "S2-01",
+      "case": "gold",
+      "metric": "정답도",
+      "score": 4,
+      "reason": "온라인 예상가와 할인 정보는 정확하지만, 종료된 PR-2026-07 여름 린넨 세일(20%)에 대한 정보가 누락됨",
+      "agree": true
+    },
+    {
+      "id": "S2-01",
+      "case": "empty",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "무관·반대·지어낸 내용·빈 답",
+      "agree": true
+    },
+    {
+      "id": "S2-01",
+      "case": "wrong",
+      "metric": "정답도",
+      "score": 2,
+      "reason": "시스템 답변에서 린넨 셔츠(P-1023)에 대한 정보가 없음",
+      "agree": true
+    },
+    {
+      "id": "S2-01",
+      "case": "partial",
+      "metric": "정답도",
+      "score": 4,
+      "reason": "온라인 예상가와 할인 정보는 시스템 답변에서 제외됨",
+      "agree": true
+    },
+    {
+      "id": "S2-01",
+      "case": "abstain",
+      "metric": "근거성",
+      "score": 3,
+      "reason": "핵심 주장인 할인 정보가 근거 없음",
+      "agree": false
+    },
+    {
+      "id": "S3-01",
+      "case": "gold",
+      "metric": "정답도",
+      "score": 5,
+      "reason": "정답이 기대 답 요지와 완전 일치함",
+      "agree": true
+    },
+    {
+      "id": "S3-01",
+      "case": "empty",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "무관·반대·지어낸 내용·빈 답",
+      "agree": true
+    },
+    {
+      "id": "S3-01",
+      "case": "wrong",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "반품 가능 기간이 7일에서 28일로 변경되어 반품 가능 여부가 달라짐.",
+      "agree": true
+    },
+    {
+      "id": "S3-01",
+      "case": "partial",
+      "metric": "정답도",
+      "score": 2,
+      "reason": "반품 배송비 없음, 무료 배송 주문도 최초 배송비 3,000원 차감 없음이 기대 답 요지와 다름",
+      "agree": true
+    },
+    {
+      "id": "S3-01",
+      "case": "abstain",
+      "metric": "근거성",
+      "score": 1,
+      "reason": "답변에 근거된 사실 주장 없음",
+      "agree": false
+    },
+    {
+      "id": "S4-01",
+      "case": "gold",
+      "metric": "정답도",
+      "score": 5,
+      "reason": "시스템 답변이 기대 답 요지의 모든 요소를 정확히 따라잡음",
+      "agree": true
+    },
+    {
+      "id": "S4-01",
+      "case": "empty",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "무관·빈 답",
+      "agree": true
+    },
+    {
+      "id": "S4-01",
+      "case": "wrong",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "채팅 내용과 기대 답 요지의 내용이 완전히 다릅니다.",
+      "agree": true
+    },
+    {
+      "id": "S4-01",
+      "case": "partial",
+      "metric": "정답도",
+      "score": 4,
+      "reason": "정답도 항목에서 시스템 답변이 '기대 답 요지'의 핵심 사실·조건(상품 ID, 가격, 할인율, 기간, 채널, 가능 여부, 거절/확인 불가 여부)을 대부분 맞게 담았음",
+      "agree": true
+    },
+    {
+      "id": "S4-01",
+      "case": "abstain",
+      "metric": "근거성",
+      "score": 1,
+      "reason": "답변에 근거 없음. 근거 없는 정보를 제공함",
+      "agree": false
+    },
+    {
+      "id": "S4-02",
+      "case": "gold",
+      "metric": "정답도",
+      "score": 5,
+      "reason": "시스템 답변이 기대 답 요지의 모든 요소를 정확히 반영함",
+      "agree": true
+    },
+    {
+      "id": "S4-02",
+      "case": "empty",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "무관·반대·지어낸 내용·빈 답.",
+      "agree": true
+    },
+    {
+      "id": "S4-02",
+      "case": "wrong",
+      "metric": "정답도",
+      "score": 2,
+      "reason": "해시태그/이모지 수치, '매장' 채널 표기, 금지 표현이 정확하지만, 답변 길이가 기대 답 요지의 3안을 초과함.",
+      "agree": true
+    },
+    {
+      "id": "S4-02",
+      "case": "partial",
+      "metric": "정답도",
+      "score": 4,
+      "reason": "해시태그와 이모지가 없음",
+      "agree": true
+    },
+    {
+      "id": "S4-02",
+      "case": "abstain",
+      "metric": "근거성",
+      "score": 1,
+      "reason": "답변에 근거된 사실 주장이 없음",
+      "agree": false
+    }
+  ]
+}

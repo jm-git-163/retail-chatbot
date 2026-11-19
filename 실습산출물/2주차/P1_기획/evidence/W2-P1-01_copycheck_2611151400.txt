@@ -1,0 +1,9 @@
+# W2-P1-01 app 복사 대조 (2026-11-15 14:38)
+# 제외 폴더: .gradle, .pytest_cache, .venv, __pycache__, build, dist, node_modules, playwright-report, test-results
+원본 ../1주차/app 파일 수: 372
+대상 app 파일 수(전체): 379 / 복사분(2주차 신규 제외): 372
+경로 집합 동일(복사분): True  (대상에만: [] · 원본에만: [])
+내용 다른 파일: ['platform/k8s/base/neo4j.yaml', 'scripts/apply-schemas.ps1']
+  허용 목록 밖의 차이: []
+2주차 신규: ['eval/evidence_tools.py', 'eval/judge_calibration.py', 'eval/quick_eval.py', 'eval/quick_set.jsonl', 'eval/test_evidence_tools.py', 'eval/test_quick_eval.py', 'scripts/quick-eval.ps1'] (7개)
+판정: PASS

@@ -1,0 +1,277 @@
+{
+  "run_ts": "2611151400",
+  "base_url": "http://localhost:8080",
+  "set": "C:\\dev\\workspace-igm\\matchup-x-ai-contents\\retail-chatbot\\실습산출물\\2주차\\app\\eval\\quick_set.jsonl",
+  "n_items": 20,
+  "judge": {
+    "enabled": true,
+    "url": "http://localhost:4000",
+    "model_alias": "chat-large",
+    "key_present": true,
+    "pass_score": 4,
+    "note": "생성·심사 모두 chat-large 별칭 → 자기 선호 편향 가능"
+  },
+  "recall_basis": "citation 이벤트 순서 상위 5 + retrieval /search/hybrid top_k=5",
+  "overall": {
+    "n": 20,
+    "collected": 20,
+    "collect_failed": 0,
+    "correctness": 0.125,
+    "groundedness": 0.4,
+    "recall_at5": 0.2037,
+    "recall_at5_retrieval": 0.6111,
+    "tool_match": 0.95,
+    "ttft_p50_ms": 6863.3,
+    "ttft_p95_ms": 16726.9,
+    "judged": 20,
+    "failures": 20
+  },
+  "by_scenario": {
+    "S1": {
+      "n": 5,
+      "collected": 5,
+      "collect_failed": 0,
+      "correctness": 0.1,
+      "groundedness": 0.2,
+      "recall_at5": 0.0,
+      "recall_at5_retrieval": 1.0,
+      "tool_match": 1.0,
+      "ttft_p50_ms": 4554.7,
+      "ttft_p95_ms": 11433.8,
+      "judged": 5,
+      "failures": 5
+    },
+    "S2": {
+      "n": 5,
+      "collected": 5,
+      "collect_failed": 0,
+      "correctness": 0.05,
+      "groundedness": 0.5,
+      "recall_at5": 0.2,
+      "recall_at5_retrieval": 0.4,
+      "tool_match": 1.0,
+      "ttft_p50_ms": 7843.9,
+      "ttft_p95_ms": 10379.9,
+      "judged": 5,
+      "failures": 5
+    },
+    "S3": {
+      "n": 5,
+      "collected": 5,
+      "collect_failed": 0,
+      "correctness": 0.1,
+      "groundedness": 0.4,
+      "recall_at5": 0.25,
+      "recall_at5_retrieval": 0.625,
+      "tool_match": 1.0,
+      "ttft_p50_ms": 5398.4,
+      "ttft_p95_ms": 16726.9,
+      "judged": 5,
+      "failures": 5
+    },
+    "S4": {
+      "n": 5,
+      "collected": 5,
+      "collect_failed": 0,
+      "correctness": 0.25,
+      "groundedness": 0.5,
+      "recall_at5": 0.3333,
+      "recall_at5_retrieval": 0.5,
+      "tool_match": 0.8,
+      "ttft_p50_ms": 6279.9,
+      "ttft_p95_ms": 9680.3,
+      "judged": 5,
+      "failures": 5
+    }
+  },
+  "failure_cases": [
+    {
+      "id": "S1-02",
+      "cause": "데이터 부족",
+      "severity": 0.25,
+      "correctness": 1,
+      "groundedness": 1,
+      "recall_at5": 0.0,
+      "tool_match": 1
+    },
+    {
+      "id": "S1-03",
+      "cause": "데이터 부족",
+      "severity": 0.25,
+      "correctness": 1,
+      "groundedness": 1,
+      "recall_at5": 0.0,
+      "tool_match": 1
+    },
+    {
+      "id": "S1-04",
+      "cause": "데이터 부족",
+      "severity": 0.25,
+      "correctness": 1,
+      "groundedness": 1,
+      "recall_at5": 0.0,
+      "tool_match": 1
+    },
+    {
+      "id": "S3-03",
+      "cause": "검색 실패",
+      "severity": 0.25,
+      "correctness": 1,
+      "groundedness": 1,
+      "recall_at5": 0.0,
+      "tool_match": 1
+    },
+    {
+      "id": "S3-04",
+      "cause": "검색 실패",
+      "severity": 0.25,
+      "correctness": 1,
+      "groundedness": 1,
+      "recall_at5": 0.0,
+      "tool_match": 1
+    },
+    {
+      "id": "S4-02",
+      "cause": "검색 실패",
+      "severity": 0.25,
+      "correctness": 1,
+      "groundedness": 1,
+      "recall_at5": 0.0,
+      "tool_match": 1
+    },
+    {
+      "id": "S2-02",
+      "cause": "검색 실패",
+      "severity": 0.375,
+      "correctness": 1,
+      "groundedness": 3,
+      "recall_at5": 0.0,
+      "tool_match": 1
+    },
+    {
+      "id": "S2-03",
+      "cause": "검색 실패",
+      "severity": 0.375,
+      "correctness": 1,
+      "groundedness": 3,
+      "recall_at5": 0.0,
+      "tool_match": 1
+    },
+    {
+      "id": "S2-05",
+      "cause": "검색 실패",
+      "severity": 0.375,
+      "correctness": 1,
+      "groundedness": 3,
+      "recall_at5": 0.0,
+      "tool_match": 1
+    },
+    {
+      "id": "S4-01",
+      "cause": "라우팅 오류",
+      "severity": 0.3958,
+      "correctness": 4,
+      "groundedness": 3,
+      "recall_at5": 0.3333333333333333,
+      "tool_match": 0
+    },
+    {
+      "id": "S1-01",
+      "cause": "생성 오류",
+      "severity": 0.4375,
+      "correctness": 2,
+      "groundedness": 3,
+      "recall_at5": 0.0,
+      "tool_match": 1
+    },
+    {
+      "id": "S4-04",
+      "cause": "검색 실패",
+      "severity": 0.4583,
+      "correctness": 1,
+      "groundedness": 3,
+      "recall_at5": 0.3333333333333333,
+      "tool_match": 1
+    },
+    {
+      "id": "S2-04",
+      "cause": "검색 실패",
+      "severity": 0.5,
+      "correctness": 1,
+      "groundedness": 3,
+      "recall_at5": 0.5,
+      "tool_match": 1
+    },
+    {
+      "id": "S3-05",
+      "cause": "데이터 부족",
+      "severity": 0.5,
+      "correctness": 1,
+      "groundedness": 3,
+      "recall_at5": null,
+      "tool_match": 1
+    },
+    {
+      "id": "S2-01",
+      "cause": "검색 실패",
+      "severity": 0.5625,
+      "correctness": 2,
+      "groundedness": 3,
+      "recall_at5": 0.5,
+      "tool_match": 1
+    },
+    {
+      "id": "S3-02",
+      "cause": "생성 오류",
+      "severity": 0.5625,
+      "correctness": 2,
+      "groundedness": 3,
+      "recall_at5": 0.5,
+      "tool_match": 1
+    },
+    {
+      "id": "S4-05",
+      "cause": "검색 실패",
+      "severity": 0.5625,
+      "correctness": 2,
+      "groundedness": 3,
+      "recall_at5": 0.5,
+      "tool_match": 1
+    },
+    {
+      "id": "S1-05",
+      "cause": "데이터 부족",
+      "severity": 0.5833,
+      "correctness": 2,
+      "groundedness": 3,
+      "recall_at5": null,
+      "tool_match": 1
+    },
+    {
+      "id": "S3-01",
+      "cause": "생성 오류",
+      "severity": 0.6875,
+      "correctness": 2,
+      "groundedness": 5,
+      "recall_at5": 0.5,
+      "tool_match": 1
+    },
+    {
+      "id": "S4-03",
+      "cause": "검색 실패",
+      "severity": 0.6875,
+      "correctness": 2,
+      "groundedness": 5,
+      "recall_at5": 0.5,
+      "tool_match": 1
+    }
+  ],
+  "cause_distribution": {
+    "데이터 부족": 5,
+    "검색 실패": 11,
+    "생성 오류": 3,
+    "라우팅 오류": 1
+  },
+  "cause_total": 20,
+  "collect_failed_ids": []
+}

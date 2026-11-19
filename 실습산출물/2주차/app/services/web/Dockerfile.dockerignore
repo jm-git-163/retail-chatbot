@@ -1,0 +1,14 @@
+# BuildKit 의 Dockerfile 별 제외 목록(컨텍스트 = 실습산출물/1주차/app). 전부 제외하고 web 빌드에 필요한 것만 허용한다.
+*
+!services/web/package.json
+!services/web/package-lock.json
+!services/web/index.html
+!services/web/env.d.ts
+!services/web/tsconfig.json
+!services/web/vite.config.ts
+!services/web/nginx.conf
+!services/web/src/**
+# 허용 경로 아래에 있더라도 빌드 산출물·의존성·테스트 결과는 다시 제외
+services/web/**/node_modules
+services/web/dist
+services/web/test-results

@@ -1,0 +1,10 @@
+# W2-P1-01 질문 세트 구조 검사 (C:/dev/workspace-igm/matchup-x-ai-contents/retail-chatbot/실습산출물/2주차/app/eval/quick_set.jsonl)
+문항 수: 20
+시나리오별: {'S1': 5, 'S2': 5, 'S3': 5, 'S4': 5}
+ID 중복: 0
+필수 필드 누락: []
+기대 에이전트 불일치: []
+기대 근거가 시드에 없는 ID: []
+기대 근거 없음 문항 = answerable=False 문항: ['S1-05', 'S3-05'] = ['S1-05', 'S3-05'] → True
+S4 marketer+channel: True
+판정: PASS

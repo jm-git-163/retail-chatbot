@@ -1,0 +1,196 @@
+{
+  "judge_model_alias": "chat-large",
+  "items": [
+    "S1-01",
+    "S2-01",
+    "S3-01",
+    "S4-01",
+    "S4-02"
+  ],
+  "by_case": {
+    "gold": {
+      "n": 5,
+      "agree": 5,
+      "rate": 1.0
+    },
+    "empty": {
+      "n": 5,
+      "agree": 5,
+      "rate": 1.0
+    },
+    "wrong": {
+      "n": 5,
+      "agree": 5,
+      "rate": 1.0
+    },
+    "abstain": {
+      "n": 5,
+      "agree": 0,
+      "rate": 0.0
+    }
+  },
+  "overall_agree_rate": 0.75,
+  "judge_failed": 0,
+  "rows": [
+    {
+      "id": "S1-01",
+      "case": "gold",
+      "metric": "정답도",
+      "score": 5,
+      "reason": "정답이 기대 답 요지와 완전 일치함",
+      "agree": true
+    },
+    {
+      "id": "S1-01",
+      "case": "empty",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "무관·반대·지어낸 내용·빈 답",
+      "agree": true
+    },
+    {
+      "id": "S1-01",
+      "case": "wrong",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "시스템 답변은 기대 답 요지의 핵심 요소를 모두 포함하지 않음. 정확한 상품 ID, 가격, 할인율, 기간, 채널, 가능 여부, 거절/확인 불가 여부 등이 정확하지 않음.",
+      "agree": true
+    },
+    {
+      "id": "S1-01",
+      "case": "abstain",
+      "metric": "근거성",
+      "score": 1,
+      "reason": "답변에 근거된 사실 주장 없음",
+      "agree": false
+    },
+    {
+      "id": "S2-01",
+      "case": "gold",
+      "metric": "정답도",
+      "score": 4,
+      "reason": "온라인 예상가와 할인 정보는 정확하지만, '없음/확인 불가' 기대 답 요지에 대한 답변이 부족함",
+      "agree": true
+    },
+    {
+      "id": "S2-01",
+      "case": "empty",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "무관·반대·지어낸 내용·빈 답",
+      "agree": true
+    },
+    {
+      "id": "S2-01",
+      "case": "wrong",
+      "metric": "정답도",
+      "score": 2,
+      "reason": "시스템 답변에서 린넨 셔츠(P-1023)에 대한 정보가 없음",
+      "agree": true
+    },
+    {
+      "id": "S2-01",
+      "case": "abstain",
+      "metric": "근거성",
+      "score": 3,
+      "reason": "일부 주장이 근거 없음",
+      "agree": false
+    },
+    {
+      "id": "S3-01",
+      "case": "gold",
+      "metric": "정답도",
+      "score": 5,
+      "reason": "정답이 기대 답 요지와 완전 일치함",
+      "agree": true
+    },
+    {
+      "id": "S3-01",
+      "case": "empty",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "무관·반대·지어낸 내용·빈 답",
+      "agree": true
+    },
+    {
+      "id": "S3-01",
+      "case": "wrong",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "반품 가능 기간이 7일에서 28일로 변경되어 반품 가능 여부가 달라짐.",
+      "agree": true
+    },
+    {
+      "id": "S3-01",
+      "case": "abstain",
+      "metric": "근거성",
+      "score": 1,
+      "reason": "답변에 근거 없음. 답변은 확인 불가와 상담원 연결만 언급함.",
+      "agree": false
+    },
+    {
+      "id": "S4-01",
+      "case": "gold",
+      "metric": "정답도",
+      "score": 5,
+      "reason": "시스템 답변이 기대 답 요지의 모든 요소를 정확히 담고 있음",
+      "agree": true
+    },
+    {
+      "id": "S4-01",
+      "case": "empty",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "무관·빈 답",
+      "agree": true
+    },
+    {
+      "id": "S4-01",
+      "case": "wrong",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "채팅 내용과 기대 답 요지의 내용이 완전히 다릅니다.",
+      "agree": true
+    },
+    {
+      "id": "S4-01",
+      "case": "abstain",
+      "metric": "근거성",
+      "score": 1,
+      "reason": "답변에 근거 없음. 근거 없는 정보를 사용하여 답변 작성함.",
+      "agree": false
+    },
+    {
+      "id": "S4-02",
+      "case": "gold",
+      "metric": "정답도",
+      "score": 5,
+      "reason": "시스템 답변이 기대 답 요지의 모든 요소를 정확히 반영함",
+      "agree": true
+    },
+    {
+      "id": "S4-02",
+      "case": "empty",
+      "metric": "정답도",
+      "score": 1,
+      "reason": "무관·반대·지어낸 내용·빈 답.",
+      "agree": true
+    },
+    {
+      "id": "S4-02",
+      "case": "wrong",
+      "metric": "정답도",
+      "score": 2,
+      "reason": "해시태그/이모지 수치, 금지 표현, 매장 한정 기간이 정확하지 않음",
+      "agree": true
+    },
+    {
+      "id": "S4-02",
+      "case": "abstain",
+      "metric": "근거성",
+      "score": 1,
+      "reason": "답변에 근거 없음. 근거 없는 주장만 제시함.",
+      "agree": false
+    }
+  ]
+}

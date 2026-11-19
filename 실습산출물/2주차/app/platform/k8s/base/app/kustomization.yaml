@@ -1,0 +1,11 @@
+# W1-P7-01 앱 6종 + Ingress
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - api-gateway.yaml
+  - chat-service.yaml
+  - catalog-service.yaml
+  - agent-orchestrator.yaml
+  - retrieval-service.yaml
+  - web.yaml
+  - ingress.yaml

@@ -1,0 +1,58 @@
+# W1-P7-01 chat-service(Spring Boot + Spring AI, 8081) — SSE 중계·저장(chat 스키마)·제목 요약(chat-small).
+# AI_GATEWAY_URL 은 /v1 없는 주소(서비스가 spring.ai.openai.base-url 에 /v1 을 붙임, W1-P4-02).
+apiVersion: v1
+kind: Service
+metadata:
+  name: chat-service
+  namespace: app
+spec:
+  selector: { app: chat-service }
+  ports:
+    - name: http
+      port: 8081
+      targetPort: 8081
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chat-service
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: chat-service }
+  template:
+    metadata:
+      labels: { app: chat-service }
+    spec:
+      containers:
+        - name: chat-service
+          image: retail/chat-service:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8081
+          env:
+            - { name: SERVER_PORT, value: "8081" }
+            - { name: DB_URL, value: "jdbc:postgresql://postgres.data.svc.cluster.local:5432/retail" }
+            - name: DB_USER
+              valueFrom: { secretKeyRef: { name: retail-secrets, key: POSTGRES_USER } }
+            - name: DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: retail-secrets, key: POSTGRES_PASSWORD } }
+            - { name: AGENT_ORCHESTRATOR_URL, value: "http://agent-orchestrator.app.svc.cluster.local:8090" }
+            - { name: AI_GATEWAY_URL, value: "http://ai-gateway.ai.svc.cluster.local:4000" }
+            - name: LITELLM_MASTER_KEY
+              valueFrom: { secretKeyRef: { name: retail-secrets, key: LITELLM_MASTER_KEY } }
+            - { name: CHAT_STREAM_DEADLINE, value: "90s" }
+            - { name: JAVA_TOOL_OPTIONS, value: "-XX:MaxRAMPercentage=75" }
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8081 }
+            initialDelaySeconds: 20
+            periodSeconds: 5
+            failureThreshold: 24
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8081 }
+            initialDelaySeconds: 120
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 100m, memory: 384Mi }
+            limits: { memory: 768Mi }

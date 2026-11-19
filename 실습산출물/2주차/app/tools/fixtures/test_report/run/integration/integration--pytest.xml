@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 형태 2-b: pytest 구버전 — 루트 testsuite, time 속성 없음 → testcase time 합. 손계산: 총 2 · 통과 2 · 소요 3.500 -->
+<testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2">
+<testcase classname="test_orchestrator" name="test_ts_s1_02_orchestrator_s1" time="2.500"/>
+<testcase classname="test_db" name="test_db_ping" time="1.000"/>
+</testsuite>

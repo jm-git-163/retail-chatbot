@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 형태 3: Vitest — 루트 testsuites(time) > 파일별 testsuite. 손계산: 총 3 · 통과 2 · 실패 1 · 소요 0.900(루트 time) -->
+<testsuites name="vitest tests" tests="3" failures="1" errors="0" time="0.900">
+    <testsuite name="src/chat.spec.ts" timestamp="2026-11-15T00:00:02" hostname="pc" tests="2" failures="1" errors="0" skipped="0" time="0.5">
+        <testcase classname="src/chat.spec.ts" name="ChatView &gt; renders input" time="0.2">
+        </testcase>
+        <testcase classname="src/chat.spec.ts" name="ChatView &gt; TS-CM-01 masks phone" time="0.3">
+            <failure message="expected &apos;010-1234-5678&apos; to contain &apos;****&apos;" type="AssertionError">AssertionError: expected ...</failure>
+            <system-out>log</system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/history.spec.ts" timestamp="2026-11-15T00:00:02" hostname="pc" tests="1" failures="0" errors="0" skipped="0" time="0.4">
+        <testcase classname="src/history.spec.ts" name="History &gt; lists conversations" time="0.4">
+        </testcase>
+    </testsuite>
+</testsuites>

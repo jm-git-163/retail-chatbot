@@ -1,0 +1,70 @@
+# Neo4j 5.26.33 community — `CALL (p) {}` 서브쿼리 문법에 5.23 이상 필요(W1-P3-02 neo4j-queries.cypher).
+# 인증: NEO4J_AUTH=neo4j/<NEO4J_PASSWORD> — 비밀번호는 Secret retail-secrets 에서($(VAR) 치환, 값은 매니페스트에 없음).
+# 리소스: 라이트 프로필(힙 512MB, 페이지 캐시 256MB).
+apiVersion: v1
+kind: Service
+metadata:
+  name: neo4j
+  namespace: data
+spec:
+  selector: { app: neo4j }
+  ports:
+    - name: http
+      port: 7474
+      targetPort: 7474
+    - name: bolt
+      port: 7687
+      targetPort: 7687
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: neo4j
+  namespace: data
+spec:
+  serviceName: neo4j
+  replicas: 1
+  selector:
+    matchLabels: { app: neo4j }
+  template:
+    metadata:
+      labels: { app: neo4j }
+    spec:
+      # W2-P1-01: 같은 ns 의 Service 'neo4j' 가 NEO4J_PORT_7687_TCP_PORT 같은 환경 변수를 주입하면
+      # neo4j 엔트리포인트가 NEO4J_* 를 설정으로 바꿔 strict validation 으로 기동 실패한다 → 서비스 링크 끔
+      enableServiceLinks: false
+      containers:
+        - name: neo4j
+          image: neo4j:5.26.33-community
+          ports:
+            - containerPort: 7474
+            - containerPort: 7687
+          env:
+            # W2-P1-01: NEO4J_ 로 시작하는 환경 변수는 엔트리포인트가 전부 설정으로 바꾸므로(NEO4J_PASSWORD → 'PASSWORD' 설정 오류)
+            # 보조 변수 이름을 NEO4J_ 접두사 없이 둔다(앱 서비스의 Postgres DB_PASSWORD 와도 구분)
+            - name: GRAPH_DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: retail-secrets, key: NEO4J_PASSWORD } }
+            - name: NEO4J_AUTH
+              value: neo4j/$(GRAPH_DB_PASSWORD)
+            - { name: NEO4J_server_memory_heap_initial__size, value: 512m }
+            - { name: NEO4J_server_memory_heap_max__size, value: 512m }
+            - { name: NEO4J_server_memory_pagecache_size, value: 256m }
+          readinessProbe:
+            tcpSocket:
+              port: 7687
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          resources:
+            requests: { cpu: 200m, memory: 768Mi }
+            limits: { memory: 1280Mi }
+          volumeMounts:
+            - name: data
+              mountPath: /data
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi

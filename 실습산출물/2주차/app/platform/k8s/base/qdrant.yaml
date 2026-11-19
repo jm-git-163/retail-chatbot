@@ -1,0 +1,57 @@
+# Qdrant v1.12.4(W1-P3-02 데이터설계서에서 실측한 버전, retrieval-service qdrant-client 1.12.2와 맞춤) — 컬렉션 kb_v1(별칭 kb)은 app/scripts/apply-schemas.ps1 가 만든다.
+# readiness: GET /readyz (Qdrant 공식 Kubernetes 헬스 엔드포인트). 리소스: 라이트 프로필.
+apiVersion: v1
+kind: Service
+metadata:
+  name: qdrant
+  namespace: data
+spec:
+  selector: { app: qdrant }
+  ports:
+    - name: http
+      port: 6333
+      targetPort: 6333
+    - name: grpc
+      port: 6334
+      targetPort: 6334
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: qdrant
+  namespace: data
+spec:
+  serviceName: qdrant
+  replicas: 1
+  selector:
+    matchLabels: { app: qdrant }
+  template:
+    metadata:
+      labels: { app: qdrant }
+    spec:
+      containers:
+        - name: qdrant
+          image: qdrant/qdrant:v1.12.4
+          ports:
+            - containerPort: 6333
+            - containerPort: 6334
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 6333
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 768Mi }
+          volumeMounts:
+            - name: data
+              mountPath: /qdrant/storage
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi

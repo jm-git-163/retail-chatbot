@@ -1,0 +1,792 @@
+# W2-P1-01 Ollama server.log 발췌 — 슬롯 기록·n_ctx 줄만(원본 사본: 측정일 14:27 시점). evidence_tools.py ollamactx 입력으로 재사용 가능
+time=2026-11-15T13:05:04.298+09:00 level=INFO source=routes.go:2474 msg="server config" env="map[CUDA_VISIBLE_DEVICES: GGML_VK_VISIBLE_DEVICES: GPU_DEVICE_ORDINAL: HIP_VISIBLE_DEVICES: HSA_OVERRIDE_GFX_VERSION: HTTPS_PROXY: HTTP_PROXY: LLAMA_ARG_FIT: LLAMA_ARG_FIT_TARGET: NO_PROXY: OLLAMA_CONTEXT_LENGTH:0 OLLAMA_CREATE_REMOTE:false OLLAMA_DEBUG:INFO OLLAMA_DEBUG_LOG_REQUESTS:false OLLAMA_EDITOR: OLLAMA_FLASH_ATTENTION:false OLLAMA_GO_TEMPLATE:true OLLAMA_GPU_OVERHEAD:0 OLLAMA_HOST:http://127.0.0.1:11434 OLLAMA_IGPU_ENABLE: OLLAMA_KEEP_ALIVE:5m0s OLLAMA_KV_CACHE_TYPE: OLLAMA_LLM_LIBRARY: OLLAMA_LOAD_TIMEOUT:5m0s OLLAMA_MAX_LOADED_MODELS:0 OLLAMA_MAX_QUEUE:512 OLLAMA_MAX_TRANSFER_STREAMS:4 OLLAMA_MODELS:C:\\Users\\user\\.ollama\\models OLLAMA_NOHISTORY:false OLLAMA_NOPRUNE:false OLLAMA_NO_CLOUD:false OLLAMA_NUM_PARALLEL:1 OLLAMA_ORIGINS:[http://localhost https://localhost http://localhost:* https://localhost:* http://127.0.0.1 https://127.0.0.1 http://127.0.0.1:* https://127.0.0.1:* http://0.0.0.0 https://0.0.0.0 http://0.0.0.0:* https://0.0.0.0:* app://* file://* tauri://* vscode-webview://* vscode-file://*] OLLAMA_REMOTES:[ollama.com] OLLAMA_SCHED_SPREAD:false OLLAMA_VULKAN:true ROCR_VISIBLE_DEVICES:]"
+llama_context: n_ctx                 = 4096
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 40
+slot      release: id  0 | task 0 | stop processing: n_tokens = 40, truncated = 0
+slot   operator(): id  0 | task 2 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 31
+slot      release: id  0 | task 2 | stop processing: n_tokens = 31, truncated = 0
+slot   operator(): id  0 | task 4 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 34
+slot      release: id  0 | task 4 | stop processing: n_tokens = 34, truncated = 0
+slot   operator(): id  0 | task 6 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 74
+slot      release: id  0 | task 6 | stop processing: n_tokens = 74, truncated = 0
+slot   operator(): id  0 | task 8 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 34
+slot      release: id  0 | task 8 | stop processing: n_tokens = 34, truncated = 0
+slot   operator(): id  0 | task 10 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 35
+slot      release: id  0 | task 10 | stop processing: n_tokens = 35, truncated = 0
+slot   operator(): id  0 | task 12 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 24
+slot      release: id  0 | task 12 | stop processing: n_tokens = 24, truncated = 0
+slot   operator(): id  0 | task 14 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 32
+slot      release: id  0 | task 14 | stop processing: n_tokens = 32, truncated = 0
+slot   operator(): id  0 | task 16 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 33
+slot      release: id  0 | task 16 | stop processing: n_tokens = 33, truncated = 0
+slot   operator(): id  0 | task 18 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 39
+slot      release: id  0 | task 18 | stop processing: n_tokens = 39, truncated = 0
+slot   operator(): id  0 | task 20 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 46
+slot      release: id  0 | task 20 | stop processing: n_tokens = 46, truncated = 0
+slot   operator(): id  0 | task 22 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 43
+slot      release: id  0 | task 22 | stop processing: n_tokens = 43, truncated = 0
+slot   operator(): id  0 | task 24 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 50
+slot      release: id  0 | task 24 | stop processing: n_tokens = 50, truncated = 0
+slot   operator(): id  0 | task 26 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 41
+slot      release: id  0 | task 26 | stop processing: n_tokens = 41, truncated = 0
+slot   operator(): id  0 | task 28 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 31
+slot      release: id  0 | task 28 | stop processing: n_tokens = 31, truncated = 0
+slot   operator(): id  0 | task 30 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 69
+slot      release: id  0 | task 30 | stop processing: n_tokens = 69, truncated = 0
+slot   operator(): id  0 | task 32 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 42
+slot      release: id  0 | task 32 | stop processing: n_tokens = 42, truncated = 0
+slot   operator(): id  0 | task 34 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 60
+slot      release: id  0 | task 34 | stop processing: n_tokens = 60, truncated = 0
+slot   operator(): id  0 | task 36 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 71
+slot      release: id  0 | task 36 | stop processing: n_tokens = 71, truncated = 0
+slot   operator(): id  0 | task 38 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 52
+slot      release: id  0 | task 38 | stop processing: n_tokens = 52, truncated = 0
+slot   operator(): id  0 | task 40 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 64
+slot      release: id  0 | task 40 | stop processing: n_tokens = 64, truncated = 0
+slot   operator(): id  0 | task 42 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 48
+slot      release: id  0 | task 42 | stop processing: n_tokens = 48, truncated = 0
+slot   operator(): id  0 | task 44 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 41
+slot      release: id  0 | task 44 | stop processing: n_tokens = 41, truncated = 0
+slot   operator(): id  0 | task 46 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 31
+slot      release: id  0 | task 46 | stop processing: n_tokens = 31, truncated = 0
+slot   operator(): id  0 | task 48 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 27
+slot      release: id  0 | task 48 | stop processing: n_tokens = 27, truncated = 0
+slot   operator(): id  0 | task 50 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 48
+slot      release: id  0 | task 50 | stop processing: n_tokens = 48, truncated = 0
+slot   operator(): id  0 | task 52 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 46
+slot      release: id  0 | task 52 | stop processing: n_tokens = 46, truncated = 0
+slot   operator(): id  0 | task 54 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 50
+slot      release: id  0 | task 54 | stop processing: n_tokens = 50, truncated = 0
+slot   operator(): id  0 | task 56 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 30
+slot      release: id  0 | task 56 | stop processing: n_tokens = 30, truncated = 0
+slot   operator(): id  0 | task 58 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 44
+slot      release: id  0 | task 58 | stop processing: n_tokens = 44, truncated = 0
+slot   operator(): id  0 | task 60 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 34
+slot      release: id  0 | task 60 | stop processing: n_tokens = 34, truncated = 0
+slot   operator(): id  0 | task 62 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 51
+slot      release: id  0 | task 62 | stop processing: n_tokens = 51, truncated = 0
+slot   operator(): id  0 | task 64 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 51
+slot      release: id  0 | task 64 | stop processing: n_tokens = 51, truncated = 0
+slot   operator(): id  0 | task 66 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 48
+slot      release: id  0 | task 66 | stop processing: n_tokens = 48, truncated = 0
+slot   operator(): id  0 | task 68 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 46
+slot      release: id  0 | task 68 | stop processing: n_tokens = 46, truncated = 0
+slot   operator(): id  0 | task 70 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 53
+slot      release: id  0 | task 70 | stop processing: n_tokens = 53, truncated = 0
+slot   operator(): id  0 | task 72 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 65
+slot      release: id  0 | task 72 | stop processing: n_tokens = 65, truncated = 0
+slot   operator(): id  0 | task 74 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 35
+slot      release: id  0 | task 74 | stop processing: n_tokens = 35, truncated = 0
+slot   operator(): id  0 | task 76 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 45
+slot      release: id  0 | task 76 | stop processing: n_tokens = 45, truncated = 0
+slot   operator(): id  0 | task 78 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 50
+slot      release: id  0 | task 78 | stop processing: n_tokens = 50, truncated = 0
+slot   operator(): id  0 | task 80 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 47
+slot      release: id  0 | task 80 | stop processing: n_tokens = 47, truncated = 0
+slot   operator(): id  0 | task 82 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 43
+slot      release: id  0 | task 82 | stop processing: n_tokens = 43, truncated = 0
+slot   operator(): id  0 | task 84 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 49
+slot      release: id  0 | task 84 | stop processing: n_tokens = 49, truncated = 0
+slot   operator(): id  0 | task 86 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 54
+slot      release: id  0 | task 86 | stop processing: n_tokens = 54, truncated = 0
+slot   operator(): id  0 | task 88 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 35
+slot      release: id  0 | task 88 | stop processing: n_tokens = 35, truncated = 0
+slot   operator(): id  0 | task 90 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 143
+slot      release: id  0 | task 90 | stop processing: n_tokens = 143, truncated = 0
+slot   operator(): id  0 | task 92 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 40
+slot      release: id  0 | task 92 | stop processing: n_tokens = 40, truncated = 0
+slot   operator(): id  0 | task 94 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 49
+slot      release: id  0 | task 94 | stop processing: n_tokens = 49, truncated = 0
+slot   operator(): id  0 | task 96 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 42
+slot      release: id  0 | task 96 | stop processing: n_tokens = 42, truncated = 0
+slot   operator(): id  0 | task 98 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 33
+slot      release: id  0 | task 98 | stop processing: n_tokens = 33, truncated = 0
+slot   operator(): id  0 | task 100 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 49
+slot      release: id  0 | task 100 | stop processing: n_tokens = 49, truncated = 0
+slot   operator(): id  0 | task 102 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 48
+slot      release: id  0 | task 102 | stop processing: n_tokens = 48, truncated = 0
+slot   operator(): id  0 | task 104 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 46
+slot      release: id  0 | task 104 | stop processing: n_tokens = 46, truncated = 0
+slot   operator(): id  0 | task 106 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 46
+slot      release: id  0 | task 106 | stop processing: n_tokens = 46, truncated = 0
+slot   operator(): id  0 | task 108 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 46
+slot      release: id  0 | task 108 | stop processing: n_tokens = 46, truncated = 0
+slot   operator(): id  0 | task 110 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 51
+slot      release: id  0 | task 110 | stop processing: n_tokens = 51, truncated = 0
+slot   operator(): id  0 | task 112 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 55
+slot      release: id  0 | task 112 | stop processing: n_tokens = 55, truncated = 0
+slot   operator(): id  0 | task 114 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 52
+slot      release: id  0 | task 114 | stop processing: n_tokens = 52, truncated = 0
+slot   operator(): id  0 | task 116 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 47
+slot      release: id  0 | task 116 | stop processing: n_tokens = 47, truncated = 0
+slot   operator(): id  0 | task 118 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 44
+slot      release: id  0 | task 118 | stop processing: n_tokens = 44, truncated = 0
+slot   operator(): id  0 | task 120 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 45
+slot      release: id  0 | task 120 | stop processing: n_tokens = 45, truncated = 0
+slot   operator(): id  0 | task 122 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 42
+slot      release: id  0 | task 122 | stop processing: n_tokens = 42, truncated = 0
+slot   operator(): id  0 | task 124 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 44
+slot      release: id  0 | task 124 | stop processing: n_tokens = 44, truncated = 0
+slot   operator(): id  0 | task 126 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 50
+slot      release: id  0 | task 126 | stop processing: n_tokens = 50, truncated = 0
+slot   operator(): id  0 | task 128 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 52
+slot      release: id  0 | task 128 | stop processing: n_tokens = 52, truncated = 0
+slot   operator(): id  0 | task 130 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 59
+slot      release: id  0 | task 130 | stop processing: n_tokens = 59, truncated = 0
+slot   operator(): id  0 | task 132 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 57
+slot      release: id  0 | task 132 | stop processing: n_tokens = 57, truncated = 0
+slot   operator(): id  0 | task 134 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 32
+slot      release: id  0 | task 134 | stop processing: n_tokens = 32, truncated = 0
+slot   operator(): id  0 | task 136 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 49
+slot      release: id  0 | task 136 | stop processing: n_tokens = 49, truncated = 0
+slot   operator(): id  0 | task 138 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 41
+slot      release: id  0 | task 138 | stop processing: n_tokens = 41, truncated = 0
+slot   operator(): id  0 | task 140 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 41
+slot      release: id  0 | task 140 | stop processing: n_tokens = 41, truncated = 0
+slot   operator(): id  0 | task 142 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 60
+slot      release: id  0 | task 142 | stop processing: n_tokens = 60, truncated = 0
+slot   operator(): id  0 | task 144 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 50
+slot      release: id  0 | task 144 | stop processing: n_tokens = 50, truncated = 0
+slot   operator(): id  0 | task 146 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 48
+slot      release: id  0 | task 146 | stop processing: n_tokens = 48, truncated = 0
+slot   operator(): id  0 | task 148 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 58
+slot      release: id  0 | task 148 | stop processing: n_tokens = 58, truncated = 0
+slot   operator(): id  0 | task 150 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 46
+slot      release: id  0 | task 150 | stop processing: n_tokens = 46, truncated = 0
+slot   operator(): id  0 | task 152 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 56
+slot      release: id  0 | task 152 | stop processing: n_tokens = 56, truncated = 0
+llama_context: n_ctx                 = 4096
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 96
+slot      release: id  0 | task 0 | stop processing: n_tokens = 104, truncated = 0
+slot   operator(): id  0 | task 10 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 310
+slot      release: id  0 | task 10 | stop processing: n_tokens = 354, truncated = 0
+slot   operator(): id  0 | task 56 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 898
+slot      release: id  0 | task 56 | stop processing: n_tokens = 919, truncated = 0
+slot   operator(): id  0 | task 80 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1010
+slot      release: id  0 | task 80 | stop processing: n_tokens = 1031, truncated = 0
+slot   operator(): id  0 | task 103 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1122
+slot      release: id  0 | task 103 | stop processing: n_tokens = 1168, truncated = 0
+slot   operator(): id  0 | task 151 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 898
+slot      release: id  0 | task 151 | stop processing: n_tokens = 919, truncated = 0
+slot   operator(): id  0 | task 174 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1010
+slot      release: id  0 | task 174 | stop processing: n_tokens = 1031, truncated = 0
+slot   operator(): id  0 | task 197 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1122
+slot      release: id  0 | task 197 | stop processing: n_tokens = 1153, truncated = 0
+slot   operator(): id  0 | task 230 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 898
+slot      release: id  0 | task 230 | stop processing: n_tokens = 919, truncated = 0
+slot   operator(): id  0 | task 253 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1010
+slot      release: id  0 | task 253 | stop processing: n_tokens = 1031, truncated = 0
+slot   operator(): id  0 | task 276 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1122
+slot      release: id  0 | task 276 | stop processing: n_tokens = 1153, truncated = 0
+slot   operator(): id  0 | task 309 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 96
+slot      release: id  0 | task 309 | stop processing: n_tokens = 102, truncated = 0
+slot   operator(): id  0 | task 317 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 310
+slot      release: id  0 | task 317 | stop processing: n_tokens = 354, truncated = 0
+slot   operator(): id  0 | task 363 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 898
+slot      release: id  0 | task 363 | stop processing: n_tokens = 919, truncated = 0
+slot   operator(): id  0 | task 387 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1010
+slot      release: id  0 | task 387 | stop processing: n_tokens = 1057, truncated = 0
+slot   operator(): id  0 | task 436 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1209
+slot      release: id  0 | task 436 | stop processing: n_tokens = 1348, truncated = 0
+slot   operator(): id  0 | task 577 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1465
+slot      release: id  0 | task 577 | stop processing: n_tokens = 1563, truncated = 0
+slot   operator(): id  0 | task 677 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 567
+slot      release: id  0 | task 677 | stop processing: n_tokens = 760, truncated = 0
+slot   operator(): id  0 | task 873 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 882
+slot      release: id  0 | task 873 | stop processing: n_tokens = 963, truncated = 0
+slot   operator(): id  0 | task 956 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 898
+slot      release: id  0 | task 956 | stop processing: n_tokens = 919, truncated = 0
+slot   operator(): id  0 | task 979 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1010
+slot      release: id  0 | task 979 | stop processing: n_tokens = 1031, truncated = 0
+slot   operator(): id  0 | task 1002 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1122
+slot      release: id  0 | task 1002 | stop processing: n_tokens = 1153, truncated = 0
+slot   operator(): id  0 | task 1035 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 804
+slot      release: id  0 | task 1035 | stop processing: n_tokens = 914, truncated = 0
+slot   operator(): id  0 | task 154 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 21
+slot      release: id  0 | task 154 | stop processing: n_tokens = 21, truncated = 0
+slot   operator(): id  0 | task 1147 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 522
+slot      release: id  0 | task 1147 | stop processing: n_tokens = 554, truncated = 0
+slot   operator(): id  0 | task 1182 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 527
+slot      release: id  0 | task 1182 | stop processing: n_tokens = 547, truncated = 0
+slot   operator(): id  0 | task 1204 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 93
+slot      release: id  0 | task 1204 | stop processing: n_tokens = 97, truncated = 0
+slot   operator(): id  0 | task 1210 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 307
+slot      release: id  0 | task 1210 | stop processing: n_tokens = 365, truncated = 0
+slot   operator(): id  0 | task 1270 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 892
+slot      release: id  0 | task 1270 | stop processing: n_tokens = 913, truncated = 0
+slot   operator(): id  0 | task 1294 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1004
+slot      release: id  0 | task 1294 | stop processing: n_tokens = 1025, truncated = 0
+slot   operator(): id  0 | task 1317 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1116
+slot      release: id  0 | task 1317 | stop processing: n_tokens = 1147, truncated = 0
+slot   operator(): id  0 | task 1350 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 892
+slot      release: id  0 | task 1350 | stop processing: n_tokens = 913, truncated = 0
+slot   operator(): id  0 | task 1373 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1004
+slot      release: id  0 | task 1373 | stop processing: n_tokens = 1043, truncated = 0
+slot   operator(): id  0 | task 1414 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1066
+slot      release: id  0 | task 1414 | stop processing: n_tokens = 1117, truncated = 0
+slot   operator(): id  0 | task 156 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 19
+slot      release: id  0 | task 156 | stop processing: n_tokens = 19, truncated = 0
+slot   operator(): id  0 | task 1467 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1946
+slot      release: id  0 | task 1467 | stop processing: n_tokens = 1965, truncated = 0
+slot   operator(): id  0 | task 1489 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1034
+slot      release: id  0 | task 1489 | stop processing: n_tokens = 1269, truncated = 0
+slot   operator(): id  0 | task 1727 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1426
+slot      release: id  0 | task 1727 | stop processing: n_tokens = 1650, truncated = 0
+slot   operator(): id  0 | task 158 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 21
+slot      release: id  0 | task 158 | stop processing: n_tokens = 21, truncated = 0
+slot   operator(): id  0 | task 1954 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 391
+slot      release: id  0 | task 1954 | stop processing: n_tokens = 422, truncated = 0
+slot   operator(): id  0 | task 1987 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 329
+slot      release: id  0 | task 1987 | stop processing: n_tokens = 362, truncated = 0
+slot   operator(): id  0 | task 2022 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 92
+slot      release: id  0 | task 2022 | stop processing: n_tokens = 98, truncated = 0
+slot   operator(): id  0 | task 2030 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 305
+slot      release: id  0 | task 2030 | stop processing: n_tokens = 345, truncated = 0
+slot   operator(): id  0 | task 2072 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 889
+slot      release: id  0 | task 2072 | stop processing: n_tokens = 912, truncated = 0
+slot   operator(): id  0 | task 2098 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1003
+slot      release: id  0 | task 2098 | stop processing: n_tokens = 1026, truncated = 0
+slot   operator(): id  0 | task 2123 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1117
+slot      release: id  0 | task 2123 | stop processing: n_tokens = 1134, truncated = 0
+slot   operator(): id  0 | task 2142 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 889
+slot      release: id  0 | task 2142 | stop processing: n_tokens = 912, truncated = 0
+slot   operator(): id  0 | task 2167 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1003
+slot      release: id  0 | task 2167 | stop processing: n_tokens = 1026, truncated = 0
+slot   operator(): id  0 | task 2192 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1117
+slot      release: id  0 | task 2192 | stop processing: n_tokens = 1134, truncated = 0
+slot   operator(): id  0 | task 2211 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 889
+slot      release: id  0 | task 2211 | stop processing: n_tokens = 912, truncated = 0
+slot   operator(): id  0 | task 2236 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1003
+slot      release: id  0 | task 2236 | stop processing: n_tokens = 1026, truncated = 0
+slot   operator(): id  0 | task 2261 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1117
+slot      release: id  0 | task 2261 | stop processing: n_tokens = 1134, truncated = 0
+slot   operator(): id  0 | task 160 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot      release: id  0 | task 160 | stop processing: n_tokens = 17, truncated = 0
+slot   operator(): id  0 | task 2280 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 427
+slot      release: id  0 | task 2280 | stop processing: n_tokens = 452, truncated = 0
+slot   operator(): id  0 | task 2307 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 327
+slot      release: id  0 | task 2307 | stop processing: n_tokens = 350, truncated = 0
+slot   operator(): id  0 | task 2332 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 307
+slot      release: id  0 | task 2332 | stop processing: n_tokens = 345, truncated = 0
+slot   operator(): id  0 | task 2372 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 93
+slot      release: id  0 | task 2372 | stop processing: n_tokens = 98, truncated = 0
+slot   operator(): id  0 | task 2379 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 889
+slot      release: id  0 | task 2379 | stop processing: n_tokens = 911, truncated = 0
+slot   operator(): id  0 | task 2404 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1002
+slot      release: id  0 | task 2404 | stop processing: n_tokens = 1024, truncated = 0
+slot   operator(): id  0 | task 2428 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1115
+slot      release: id  0 | task 2428 | stop processing: n_tokens = 1144, truncated = 0
+slot   operator(): id  0 | task 2459 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 889
+slot      release: id  0 | task 2459 | stop processing: n_tokens = 911, truncated = 0
+slot   operator(): id  0 | task 2483 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1002
+slot      release: id  0 | task 2483 | stop processing: n_tokens = 1024, truncated = 0
+slot   operator(): id  0 | task 2507 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1115
+slot      release: id  0 | task 2507 | stop processing: n_tokens = 1142, truncated = 0
+slot   operator(): id  0 | task 2536 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 889
+slot      release: id  0 | task 2536 | stop processing: n_tokens = 911, truncated = 0
+slot   operator(): id  0 | task 2560 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1002
+slot      release: id  0 | task 2560 | stop processing: n_tokens = 1024, truncated = 0
+slot   operator(): id  0 | task 2584 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1115
+slot      release: id  0 | task 2584 | stop processing: n_tokens = 1142, truncated = 0
+slot   operator(): id  0 | task 162 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 20
+slot      release: id  0 | task 162 | stop processing: n_tokens = 20, truncated = 0
+slot   operator(): id  0 | task 2613 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 390
+slot      release: id  0 | task 2613 | stop processing: n_tokens = 415, truncated = 0
+slot   operator(): id  0 | task 2640 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 329
+slot      release: id  0 | task 2640 | stop processing: n_tokens = 351, truncated = 0
+slot   operator(): id  0 | task 2664 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 92
+slot      release: id  0 | task 2664 | stop processing: n_tokens = 97, truncated = 0
+slot   operator(): id  0 | task 2671 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 305
+slot      release: id  0 | task 2671 | stop processing: n_tokens = 353, truncated = 0
+slot   operator(): id  0 | task 2721 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 892
+slot      release: id  0 | task 2721 | stop processing: n_tokens = 914, truncated = 0
+slot   operator(): id  0 | task 2746 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1005
+slot      release: id  0 | task 2746 | stop processing: n_tokens = 1058, truncated = 0
+slot   operator(): id  0 | task 2801 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1079
+slot      release: id  0 | task 2801 | stop processing: n_tokens = 1122, truncated = 0
+slot   operator(): id  0 | task 164 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 7
+slot      release: id  0 | task 164 | stop processing: n_tokens = 7, truncated = 0
+slot   operator(): id  0 | task 2846 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1583
+slot      release: id  0 | task 2846 | stop processing: n_tokens = 1630, truncated = 0
+slot   operator(): id  0 | task 2895 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1658
+slot      release: id  0 | task 2895 | stop processing: n_tokens = 1693, truncated = 0
+slot   operator(): id  0 | task 2932 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 741
+slot      release: id  0 | task 2932 | stop processing: n_tokens = 816, truncated = 0
+slot   operator(): id  0 | task 3009 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 946
+slot      release: id  0 | task 3009 | stop processing: n_tokens = 1036, truncated = 0
+slot   operator(): id  0 | task 3102 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 949
+slot      release: id  0 | task 3102 | stop processing: n_tokens = 1030, truncated = 0
+slot   operator(): id  0 | task 166 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot      release: id  0 | task 166 | stop processing: n_tokens = 17, truncated = 0
+slot   operator(): id  0 | task 3185 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 431
+slot      release: id  0 | task 3185 | stop processing: n_tokens = 474, truncated = 0
+slot   operator(): id  0 | task 3230 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 454
+slot      release: id  0 | task 3230 | stop processing: n_tokens = 474, truncated = 0
+slot   operator(): id  0 | task 3252 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 93
+slot      release: id  0 | task 3252 | stop processing: n_tokens = 100, truncated = 0
+slot   operator(): id  0 | task 3261 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 306
+slot      release: id  0 | task 3261 | stop processing: n_tokens = 349, truncated = 0
+slot   operator(): id  0 | task 3306 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1038
+slot      release: id  0 | task 3306 | stop processing: n_tokens = 1097, truncated = 0
+slot   operator(): id  0 | task 3369 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1117
+slot      release: id  0 | task 3369 | stop processing: n_tokens = 1169, truncated = 0
+slot   operator(): id  0 | task 3423 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1260
+slot      release: id  0 | task 3423 | stop processing: n_tokens = 1282, truncated = 0
+slot   operator(): id  0 | task 3447 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1038
+slot      release: id  0 | task 3447 | stop processing: n_tokens = 1109, truncated = 0
+slot   operator(): id  0 | task 3520 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1279
+slot      release: id  0 | task 3520 | stop processing: n_tokens = 1335, truncated = 0
+slot   operator(): id  0 | task 3578 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1377
+slot      release: id  0 | task 3578 | stop processing: n_tokens = 1417, truncated = 0
+slot   operator(): id  0 | task 3620 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1454
+slot      release: id  0 | task 3620 | stop processing: n_tokens = 1487, truncated = 0
+slot   operator(): id  0 | task 3655 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 578
+slot      release: id  0 | task 3655 | stop processing: n_tokens = 630, truncated = 0
+slot   operator(): id  0 | task 3709 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1038
+slot      release: id  0 | task 3709 | stop processing: n_tokens = 1109, truncated = 0
+slot   operator(): id  0 | task 3782 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1279
+slot      release: id  0 | task 3782 | stop processing: n_tokens = 1335, truncated = 0
+slot   operator(): id  0 | task 3840 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1377
+slot      release: id  0 | task 3840 | stop processing: n_tokens = 1417, truncated = 0
+slot   operator(): id  0 | task 3882 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1454
+slot      release: id  0 | task 3882 | stop processing: n_tokens = 1487, truncated = 0
+slot   operator(): id  0 | task 3917 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 703
+slot      release: id  0 | task 3917 | stop processing: n_tokens = 765, truncated = 0
+slot   operator(): id  0 | task 168 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 19
+slot      release: id  0 | task 168 | stop processing: n_tokens = 19, truncated = 0
+slot   operator(): id  0 | task 3981 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 509
+slot      release: id  0 | task 3981 | stop processing: n_tokens = 542, truncated = 0
+slot   operator(): id  0 | task 4016 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 529
+slot      release: id  0 | task 4016 | stop processing: n_tokens = 549, truncated = 0
+slot   operator(): id  0 | task 4038 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 93
+slot      release: id  0 | task 4038 | stop processing: n_tokens = 101, truncated = 0
+slot   operator(): id  0 | task 4048 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 307
+slot      release: id  0 | task 4048 | stop processing: n_tokens = 350, truncated = 0
+slot   operator(): id  0 | task 4093 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1041
+slot      release: id  0 | task 4093 | stop processing: n_tokens = 1115, truncated = 0
+slot   operator(): id  0 | task 4171 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1219
+slot      release: id  0 | task 4171 | stop processing: n_tokens = 1296, truncated = 0
+slot   operator(): id  0 | task 4250 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1411
+slot      release: id  0 | task 4250 | stop processing: n_tokens = 1459, truncated = 0
+slot   operator(): id  0 | task 4300 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1041
+slot      release: id  0 | task 4300 | stop processing: n_tokens = 1115, truncated = 0
+slot   operator(): id  0 | task 4376 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1219
+slot      release: id  0 | task 4376 | stop processing: n_tokens = 1296, truncated = 0
+slot   operator(): id  0 | task 4455 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1411
+slot      release: id  0 | task 4455 | stop processing: n_tokens = 1459, truncated = 0
+slot   operator(): id  0 | task 4505 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1041
+slot      release: id  0 | task 4505 | stop processing: n_tokens = 1115, truncated = 0
+slot   operator(): id  0 | task 4581 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1219
+slot      release: id  0 | task 4581 | stop processing: n_tokens = 1296, truncated = 0
+slot   operator(): id  0 | task 4660 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1411
+slot      release: id  0 | task 4660 | stop processing: n_tokens = 1459, truncated = 0
+slot   operator(): id  0 | task 170 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 20
+slot      release: id  0 | task 170 | stop processing: n_tokens = 20, truncated = 0
+slot   operator(): id  0 | task 4710 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 424
+slot      release: id  0 | task 4710 | stop processing: n_tokens = 449, truncated = 0
+slot   operator(): id  0 | task 4737 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 329
+slot      release: id  0 | task 4737 | stop processing: n_tokens = 373, truncated = 0
+slot   operator(): id  0 | task 4783 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 85
+slot      release: id  0 | task 4783 | stop processing: n_tokens = 95, truncated = 0
+slot   operator(): id  0 | task 4795 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 300
+slot      release: id  0 | task 4795 | stop processing: n_tokens = 326, truncated = 0
+slot   operator(): id  0 | task 4823 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1018
+slot      release: id  0 | task 4823 | stop processing: n_tokens = 1075, truncated = 0
+slot   operator(): id  0 | task 4883 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1130
+slot      release: id  0 | task 4883 | stop processing: n_tokens = 1196, truncated = 0
+slot   operator(): id  0 | task 4951 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1214
+slot      release: id  0 | task 4951 | stop processing: n_tokens = 1216, truncated = 0
+slot   operator(): id  0 | task 4955 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1018
+slot      release: id  0 | task 4955 | stop processing: n_tokens = 1075, truncated = 0
+slot   operator(): id  0 | task 5014 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1130
+slot      release: id  0 | task 5014 | stop processing: n_tokens = 1196, truncated = 0
+slot   operator(): id  0 | task 5082 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1214
+slot      release: id  0 | task 5082 | stop processing: n_tokens = 1216, truncated = 0
+slot   operator(): id  0 | task 5086 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1018
+slot      release: id  0 | task 5086 | stop processing: n_tokens = 1075, truncated = 0
+slot   operator(): id  0 | task 5145 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1130
+slot      release: id  0 | task 5145 | stop processing: n_tokens = 1196, truncated = 0
+slot   operator(): id  0 | task 5213 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1214
+slot      release: id  0 | task 5213 | stop processing: n_tokens = 1216, truncated = 0
+slot   operator(): id  0 | task 172 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 14
+slot      release: id  0 | task 172 | stop processing: n_tokens = 14, truncated = 0
+slot   operator(): id  0 | task 5217 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 385
+slot      release: id  0 | task 5217 | stop processing: n_tokens = 410, truncated = 0
+slot   operator(): id  0 | task 5244 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 322
+slot      release: id  0 | task 5244 | stop processing: n_tokens = 342, truncated = 0
+slot   operator(): id  0 | task 5266 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 96
+slot      release: id  0 | task 5266 | stop processing: n_tokens = 105, truncated = 0
+slot   operator(): id  0 | task 5277 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 311
+slot      release: id  0 | task 5277 | stop processing: n_tokens = 359, truncated = 0
+slot   operator(): id  0 | task 5327 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1046
+slot      release: id  0 | task 5327 | stop processing: n_tokens = 1112, truncated = 0
+slot   operator(): id  0 | task 5397 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1130
+slot      release: id  0 | task 5397 | stop processing: n_tokens = 1130, truncated = 0
+slot   operator(): id  0 | task 5399 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1046
+slot      release: id  0 | task 5399 | stop processing: n_tokens = 1072, truncated = 0
+slot   operator(): id  0 | task 5427 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1222
+slot      release: id  0 | task 5427 | stop processing: n_tokens = 1338, truncated = 0
+slot   operator(): id  0 | task 5545 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 621
+slot      release: id  0 | task 5545 | stop processing: n_tokens = 747, truncated = 0
+slot   operator(): id  0 | task 5673 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 820
+slot      release: id  0 | task 5673 | stop processing: n_tokens = 945, truncated = 0
+slot   operator(): id  0 | task 174 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 22
+slot      release: id  0 | task 174 | stop processing: n_tokens = 22, truncated = 0
+slot   operator(): id  0 | task 5800 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 419
+slot      release: id  0 | task 5800 | stop processing: n_tokens = 444, truncated = 0
+slot   operator(): id  0 | task 5827 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 394
+slot      release: id  0 | task 5827 | stop processing: n_tokens = 414, truncated = 0
+slot   operator(): id  0 | task 5849 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 80
+slot      release: id  0 | task 5849 | stop processing: n_tokens = 85, truncated = 0
+slot   operator(): id  0 | task 5856 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 293
+slot      release: id  0 | task 5856 | stop processing: n_tokens = 317, truncated = 0
+slot   operator(): id  0 | task 5882 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1011
+slot      release: id  0 | task 5882 | stop processing: n_tokens = 1069, truncated = 0
+slot   operator(): id  0 | task 5943 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1121
+slot      release: id  0 | task 5943 | stop processing: n_tokens = 1191, truncated = 0
+slot   operator(): id  0 | task 6015 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1282
+slot      release: id  0 | task 6015 | stop processing: n_tokens = 1339, truncated = 0
+slot   operator(): id  0 | task 6074 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1362
+slot      release: id  0 | task 6074 | stop processing: n_tokens = 1388, truncated = 0
+slot   operator(): id  0 | task 6102 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1011
+slot      release: id  0 | task 6102 | stop processing: n_tokens = 1069, truncated = 0
+slot   operator(): id  0 | task 6162 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1121
+slot      release: id  0 | task 6162 | stop processing: n_tokens = 1191, truncated = 0
+slot   operator(): id  0 | task 6234 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1282
+slot      release: id  0 | task 6234 | stop processing: n_tokens = 1339, truncated = 0
+slot   operator(): id  0 | task 6293 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1362
+slot      release: id  0 | task 6293 | stop processing: n_tokens = 1392, truncated = 0
+slot   operator(): id  0 | task 6325 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1011
+slot      release: id  0 | task 6325 | stop processing: n_tokens = 1069, truncated = 0
+slot   operator(): id  0 | task 6385 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1121
+slot      release: id  0 | task 6385 | stop processing: n_tokens = 1191, truncated = 0
+slot   operator(): id  0 | task 6457 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1282
+slot      release: id  0 | task 6457 | stop processing: n_tokens = 1339, truncated = 0
+slot   operator(): id  0 | task 6516 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1362
+slot      release: id  0 | task 6516 | stop processing: n_tokens = 1392, truncated = 0
+slot   operator(): id  0 | task 176 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 11
+slot      release: id  0 | task 176 | stop processing: n_tokens = 11, truncated = 0
+slot   operator(): id  0 | task 6548 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 378
+slot      release: id  0 | task 6548 | stop processing: n_tokens = 427, truncated = 0
+slot   operator(): id  0 | task 6599 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 315
+slot      release: id  0 | task 6599 | stop processing: n_tokens = 335, truncated = 0
+slot   operator(): id  0 | task 6621 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 86
+slot      release: id  0 | task 6621 | stop processing: n_tokens = 90, truncated = 0
+slot   operator(): id  0 | task 6627 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 300
+slot      release: id  0 | task 6627 | stop processing: n_tokens = 352, truncated = 0
+slot   operator(): id  0 | task 6681 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 485
+slot      release: id  0 | task 6681 | stop processing: n_tokens = 530, truncated = 0
+slot   operator(): id  0 | task 178 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 14
+slot      release: id  0 | task 178 | stop processing: n_tokens = 14, truncated = 0
+slot   operator(): id  0 | task 6728 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1385
+slot      release: id  0 | task 6728 | stop processing: n_tokens = 1591, truncated = 0
+slot   operator(): id  0 | task 6937 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1039
+slot      release: id  0 | task 6937 | stop processing: n_tokens = 1209, truncated = 0
+slot   operator(): id  0 | task 180 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 14
+slot      release: id  0 | task 180 | stop processing: n_tokens = 14, truncated = 0
+slot   operator(): id  0 | task 7110 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 515
+slot      release: id  0 | task 7110 | stop processing: n_tokens = 593, truncated = 0
+slot   operator(): id  0 | task 7190 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 960
+slot      release: id  0 | task 7190 | stop processing: n_tokens = 985, truncated = 0
+slot   operator(): id  0 | task 7218 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 85
+slot      release: id  0 | task 7218 | stop processing: n_tokens = 90, truncated = 0
+slot   operator(): id  0 | task 7225 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 298
+slot      release: id  0 | task 7225 | stop processing: n_tokens = 350, truncated = 0
+slot   operator(): id  0 | task 7279 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 484
+slot      release: id  0 | task 7279 | stop processing: n_tokens = 528, truncated = 0
+slot   operator(): id  0 | task 182 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 13
+slot      release: id  0 | task 182 | stop processing: n_tokens = 13, truncated = 0
+slot   operator(): id  0 | task 7325 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1370
+slot      release: id  0 | task 7325 | stop processing: n_tokens = 1433, truncated = 0
+slot   operator(): id  0 | task 7391 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1027
+slot      release: id  0 | task 7391 | stop processing: n_tokens = 1094, truncated = 0
+slot   operator(): id  0 | task 7461 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1176
+slot      release: id  0 | task 7461 | stop processing: n_tokens = 1272, truncated = 0
+slot   operator(): id  0 | task 7560 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 484
+slot      release: id  0 | task 7560 | stop processing: n_tokens = 528, truncated = 0
+slot   operator(): id  0 | task 184 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 13
+slot      release: id  0 | task 184 | stop processing: n_tokens = 13, truncated = 0
+slot   operator(): id  0 | task 7606 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1370
+slot      release: id  0 | task 7606 | stop processing: n_tokens = 1470, truncated = 0
+slot   operator(): id  0 | task 7709 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1237
+slot      release: id  0 | task 7709 | stop processing: n_tokens = 1323, truncated = 0
+slot   operator(): id  0 | task 186 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 13
+slot      release: id  0 | task 186 | stop processing: n_tokens = 13, truncated = 0
+slot   operator(): id  0 | task 7798 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 386
+slot      release: id  0 | task 7798 | stop processing: n_tokens = 468, truncated = 0
+slot   operator(): id  0 | task 7882 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 434
+slot      release: id  0 | task 7882 | stop processing: n_tokens = 454, truncated = 0
+slot   operator(): id  0 | task 7904 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 90
+slot      release: id  0 | task 7904 | stop processing: n_tokens = 94, truncated = 0
+slot   operator(): id  0 | task 7910 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 303
+slot      release: id  0 | task 7910 | stop processing: n_tokens = 329, truncated = 0
+slot   operator(): id  0 | task 7938 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 489
+slot      release: id  0 | task 7938 | stop processing: n_tokens = 538, truncated = 0
+slot   operator(): id  0 | task 188 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 18
+slot      release: id  0 | task 188 | stop processing: n_tokens = 18, truncated = 0
+slot   operator(): id  0 | task 7989 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1325
+slot      release: id  0 | task 7989 | stop processing: n_tokens = 1531, truncated = 0
+slot   operator(): id  0 | task 190 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 18
+slot      release: id  0 | task 190 | stop processing: n_tokens = 18, truncated = 0
+slot   operator(): id  0 | task 8198 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 382
+slot      release: id  0 | task 8198 | stop processing: n_tokens = 408, truncated = 0
+slot   operator(): id  0 | task 8226 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 325
+slot      release: id  0 | task 8226 | stop processing: n_tokens = 347, truncated = 0
+slot   operator(): id  0 | task 8250 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 97
+slot      release: id  0 | task 8250 | stop processing: n_tokens = 109, truncated = 0
+slot   operator(): id  0 | task 8264 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 311
+slot      release: id  0 | task 8264 | stop processing: n_tokens = 337, truncated = 0
+slot   operator(): id  0 | task 8292 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 498
+slot      release: id  0 | task 8292 | stop processing: n_tokens = 538, truncated = 0
+slot   operator(): id  0 | task 192 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 11
+slot      release: id  0 | task 192 | stop processing: n_tokens = 11, truncated = 0
+slot   operator(): id  0 | task 8334 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1329
+slot      release: id  0 | task 8334 | stop processing: n_tokens = 1463, truncated = 0
+slot   operator(): id  0 | task 8471 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 988
+slot      release: id  0 | task 8471 | stop processing: n_tokens = 1246, truncated = 0
+slot   operator(): id  0 | task 8732 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 498
+slot      release: id  0 | task 8732 | stop processing: n_tokens = 538, truncated = 0
+slot   operator(): id  0 | task 194 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 11
+slot      release: id  0 | task 194 | stop processing: n_tokens = 11, truncated = 0
+slot   operator(): id  0 | task 8774 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1329
+slot      release: id  0 | task 8774 | stop processing: n_tokens = 1468, truncated = 0
+slot   operator(): id  0 | task 8916 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1346
+slot      release: id  0 | task 8916 | stop processing: n_tokens = 1525, truncated = 0
+slot   operator(): id  0 | task 9098 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 498
+slot      release: id  0 | task 9098 | stop processing: n_tokens = 538, truncated = 0
+slot   operator(): id  0 | task 196 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 11
+slot      release: id  0 | task 196 | stop processing: n_tokens = 11, truncated = 0
+slot   operator(): id  0 | task 9140 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1329
+slot      release: id  0 | task 9140 | stop processing: n_tokens = 1468, truncated = 0
+slot   operator(): id  0 | task 9282 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1293
+slot      release: id  0 | task 9282 | stop processing: n_tokens = 1359, truncated = 0
+slot   operator(): id  0 | task 198 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 22
+slot      release: id  0 | task 198 | stop processing: n_tokens = 22, truncated = 0
+slot   operator(): id  0 | task 9351 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 404
+slot      release: id  0 | task 9351 | stop processing: n_tokens = 440, truncated = 0
+slot   operator(): id  0 | task 9389 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 333
+slot      release: id  0 | task 9389 | stop processing: n_tokens = 375, truncated = 0
+slot   operator(): id  0 | task 9433 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 86
+slot      release: id  0 | task 9433 | stop processing: n_tokens = 93, truncated = 0
+slot   operator(): id  0 | task 9442 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 299
+slot      release: id  0 | task 9442 | stop processing: n_tokens = 324, truncated = 0
+slot   operator(): id  0 | task 9469 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 485
+slot      release: id  0 | task 9469 | stop processing: n_tokens = 530, truncated = 0
+slot   operator(): id  0 | task 200 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 15
+slot      release: id  0 | task 200 | stop processing: n_tokens = 15, truncated = 0
+slot   operator(): id  0 | task 9516 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1391
+slot      release: id  0 | task 9516 | stop processing: n_tokens = 1633, truncated = 0
+slot   operator(): id  0 | task 9761 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1047
+slot      release: id  0 | task 9761 | stop processing: n_tokens = 1139, truncated = 0
+slot   operator(): id  0 | task 202 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 15
+slot      release: id  0 | task 202 | stop processing: n_tokens = 15, truncated = 0
+slot   operator(): id  0 | task 9856 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 427
+slot      release: id  0 | task 9856 | stop processing: n_tokens = 455, truncated = 0
+slot   operator(): id  0 | task 9886 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 687
+slot      release: id  0 | task 9886 | stop processing: n_tokens = 720, truncated = 0
+slot   operator(): id  0 | task 9921 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 114
+slot      release: id  0 | task 9921 | stop processing: n_tokens = 119, truncated = 0
+slot   operator(): id  0 | task 9928 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 328
+slot      release: id  0 | task 9928 | stop processing: n_tokens = 378, truncated = 0
+slot   operator(): id  0 | task 9980 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1065
+slot      release: id  0 | task 9980 | stop processing: n_tokens = 1192, truncated = 0
+slot   operator(): id  0 | task 10111 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1464
+slot      release: id  0 | task 10111 | stop processing: n_tokens = 1679, truncated = 0
+slot   operator(): id  0 | task 10328 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 600
+slot      release: id  0 | task 10328 | stop processing: n_tokens = 743, truncated = 0
+slot   operator(): id  0 | task 10473 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1065
+slot      release: id  0 | task 10473 | stop processing: n_tokens = 1192, truncated = 0
+slot   operator(): id  0 | task 10602 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1464
+slot      release: id  0 | task 10602 | stop processing: n_tokens = 1675, truncated = 0
+slot   operator(): id  0 | task 10815 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 811
+slot      release: id  0 | task 10815 | stop processing: n_tokens = 873, truncated = 0
+slot   operator(): id  0 | task 204 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 28
+slot      release: id  0 | task 204 | stop processing: n_tokens = 28, truncated = 0
+slot   operator(): id  0 | task 10879 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 600
+slot      release: id  0 | task 10879 | stop processing: n_tokens = 629, truncated = 0
+slot   operator(): id  0 | task 10910 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 613
+slot      release: id  0 | task 10910 | stop processing: n_tokens = 647, truncated = 0
+slot   operator(): id  0 | task 10946 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 97
+slot      release: id  0 | task 10946 | stop processing: n_tokens = 105, truncated = 0
+slot   operator(): id  0 | task 10956 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 311
+slot      release: id  0 | task 10956 | stop processing: n_tokens = 335, truncated = 0
+slot   operator(): id  0 | task 10982 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 962
+slot      release: id  0 | task 10982 | stop processing: n_tokens = 983, truncated = 0
+slot   operator(): id  0 | task 206 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 20
+slot      release: id  0 | task 206 | stop processing: n_tokens = 20, truncated = 0
+slot   operator(): id  0 | task 11006 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 361
+slot      release: id  0 | task 11006 | stop processing: n_tokens = 386, truncated = 0
+slot   operator(): id  0 | task 11033 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 307
+slot      release: id  0 | task 11033 | stop processing: n_tokens = 324, truncated = 0
+slot   operator(): id  0 | task 11052 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 95
+slot      release: id  0 | task 11052 | stop processing: n_tokens = 99, truncated = 0
+slot   operator(): id  0 | task 11058 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 310
+slot      release: id  0 | task 11058 | stop processing: n_tokens = 334, truncated = 0
+slot   operator(): id  0 | task 11084 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 960
+slot      release: id  0 | task 11084 | stop processing: n_tokens = 1007, truncated = 0
+slot   operator(): id  0 | task 208 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 17
+slot      release: id  0 | task 208 | stop processing: n_tokens = 17, truncated = 0
+slot   operator(): id  0 | task 11134 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1742
+slot      release: id  0 | task 11134 | stop processing: n_tokens = 2100, truncated = 0
+slot   operator(): id  0 | task 11495 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1094
+slot      release: id  0 | task 11495 | stop processing: n_tokens = 1168, truncated = 0
+slot   operator(): id  0 | task 11572 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1101
+slot      release: id  0 | task 11572 | stop processing: n_tokens = 1119, truncated = 0
+slot   operator(): id  0 | task 11593 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1092
+slot      release: id  0 | task 11593 | stop processing: n_tokens = 1173, truncated = 0
+slot   operator(): id  0 | task 11677 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1133
+slot      release: id  0 | task 11677 | stop processing: n_tokens = 1166, truncated = 0
+slot   operator(): id  0 | task 11713 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1131
+slot      release: id  0 | task 11713 | stop processing: n_tokens = 1152, truncated = 0
+slot   operator(): id  0 | task 210 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 25
+slot      release: id  0 | task 210 | stop processing: n_tokens = 25, truncated = 0
+slot   operator(): id  0 | task 11737 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 410
+slot      release: id  0 | task 11737 | stop processing: n_tokens = 448, truncated = 0
+slot   operator(): id  0 | task 11777 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 590
+slot      release: id  0 | task 11777 | stop processing: n_tokens = 620, truncated = 0
+slot   operator(): id  0 | task 11809 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 103
+slot      release: id  0 | task 11809 | stop processing: n_tokens = 109, truncated = 0
+slot   operator(): id  0 | task 11817 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 317
+slot      release: id  0 | task 11817 | stop processing: n_tokens = 341, truncated = 0
+slot   operator(): id  0 | task 11843 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 968
+slot      release: id  0 | task 11843 | stop processing: n_tokens = 1031, truncated = 0
+slot   operator(): id  0 | task 212 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 26
+slot      release: id  0 | task 212 | stop processing: n_tokens = 26, truncated = 0
+slot   operator(): id  0 | task 11909 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1866
+slot      release: id  0 | task 11909 | stop processing: n_tokens = 1918, truncated = 0
+slot   operator(): id  0 | task 11964 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1139
+slot      release: id  0 | task 11964 | stop processing: n_tokens = 1206, truncated = 0
+slot   operator(): id  0 | task 12034 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1146
+slot      release: id  0 | task 12034 | stop processing: n_tokens = 1173, truncated = 0
+slot   operator(): id  0 | task 12064 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1137
+slot      release: id  0 | task 12064 | stop processing: n_tokens = 1190, truncated = 0
+slot   operator(): id  0 | task 12120 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1179
+slot      release: id  0 | task 12120 | stop processing: n_tokens = 1274, truncated = 0
+slot   operator(): id  0 | task 214 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 26
+slot      release: id  0 | task 214 | stop processing: n_tokens = 26, truncated = 0
+slot   operator(): id  0 | task 12218 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 480
+slot      release: id  0 | task 12218 | stop processing: n_tokens = 543, truncated = 0
+slot   operator(): id  0 | task 12283 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 484
+slot      release: id  0 | task 12283 | stop processing: n_tokens = 557, truncated = 0
+slot   operator(): id  0 | task 12358 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 484
+slot      release: id  0 | task 12358 | stop processing: n_tokens = 536, truncated = 0
+slot   operator(): id  0 | task 12412 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 118
+slot      release: id  0 | task 12412 | stop processing: n_tokens = 128, truncated = 0
+slot   operator(): id  0 | task 12424 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 332
+slot      release: id  0 | task 12424 | stop processing: n_tokens = 376, truncated = 0
+slot   operator(): id  0 | task 12470 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 998
+slot      release: id  0 | task 12470 | stop processing: n_tokens = 1145, truncated = 0
+slot   operator(): id  0 | task 216 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 15
+slot      release: id  0 | task 216 | stop processing: n_tokens = 15, truncated = 0
+slot   operator(): id  0 | task 12620 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 2269
+slot      release: id  0 | task 12620 | stop processing: n_tokens = 2644, truncated = 0
+slot   operator(): id  0 | task 12999 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1320
+slot      release: id  0 | task 12999 | stop processing: n_tokens = 1348, truncated = 0
+slot   operator(): id  0 | task 13030 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1327
+slot      release: id  0 | task 13030 | stop processing: n_tokens = 1360, truncated = 0
+slot   operator(): id  0 | task 13066 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 1318
+slot      release: id  0 | task 13066 | stop processing: n_tokens = 1364, truncated = 0
+slot   operator(): id  0 | task 218 | new prompt, n_ctx_slot = 4096, n_keep = 0, task.n_tokens = 34
+slot      release: id  0 | task 218 | stop processing: n_tokens = 34, truncated = 0
+slot   operator(): id  0 | task 13115 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 521
+slot      release: id  0 | task 13115 | stop processing: n_tokens = 600, truncated = 0
+slot   operator(): id  0 | task 13196 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 605
+slot      release: id  0 | task 13196 | stop processing: n_tokens = 650, truncated = 0
+slot   operator(): id  0 | task 13243 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 523
+slot      release: id  0 | task 13243 | stop processing: n_tokens = 549, truncated = 0
+slot   operator(): id  0 | task 13271 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 410
+slot      release: id  0 | task 13271 | stop processing: n_tokens = 434, truncated = 0
+slot   operator(): id  0 | task 13297 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 522
+slot      release: id  0 | task 13297 | stop processing: n_tokens = 597, truncated = 0
+slot   operator(): id  0 | task 13374 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 332
+slot      release: id  0 | task 13374 | stop processing: n_tokens = 354, truncated = 0
+slot   operator(): id  0 | task 13398 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 500
+slot      release: id  0 | task 13398 | stop processing: n_tokens = 548, truncated = 0
+slot   operator(): id  0 | task 13448 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 395
+slot      release: id  0 | task 13448 | stop processing: n_tokens = 419, truncated = 0
+slot   operator(): id  0 | task 13474 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 502
+slot      release: id  0 | task 13474 | stop processing: n_tokens = 537, truncated = 0
+slot   operator(): id  0 | task 13511 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 328
+slot      release: id  0 | task 13511 | stop processing: n_tokens = 348, truncated = 0
+slot   operator(): id  0 | task 13533 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 438
+slot      release: id  0 | task 13533 | stop processing: n_tokens = 464, truncated = 0
+slot   operator(): id  0 | task 13561 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 361
+slot      release: id  0 | task 13561 | stop processing: n_tokens = 385, truncated = 0
+slot   operator(): id  0 | task 13587 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 440
+slot      release: id  0 | task 13587 | stop processing: n_tokens = 479, truncated = 0
+slot   operator(): id  0 | task 13628 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 322
+slot      release: id  0 | task 13628 | stop processing: n_tokens = 357, truncated = 0
+slot   operator(): id  0 | task 13665 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 534
+slot      release: id  0 | task 13665 | stop processing: n_tokens = 566, truncated = 0
+slot   operator(): id  0 | task 13699 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 424
+slot      release: id  0 | task 13699 | stop processing: n_tokens = 440, truncated = 0
+slot   operator(): id  0 | task 13717 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 538
+slot      release: id  0 | task 13717 | stop processing: n_tokens = 569, truncated = 0
+slot   operator(): id  0 | task 13750 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 350
+slot      release: id  0 | task 13750 | stop processing: n_tokens = 382, truncated = 0
+slot   operator(): id  0 | task 13784 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 425
+slot      release: id  0 | task 13784 | stop processing: n_tokens = 455, truncated = 0
+slot   operator(): id  0 | task 13816 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 361
+slot      release: id  0 | task 13816 | stop processing: n_tokens = 386, truncated = 0
+slot   operator(): id  0 | task 13843 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 427
+slot      release: id  0 | task 13843 | stop processing: n_tokens = 466, truncated = 0
+slot   operator(): id  0 | task 13884 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 333
+slot      release: id  0 | task 13884 | stop processing: n_tokens = 363, truncated = 0
+llama_context: n_ctx                 = 4096
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 4096
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 523
+slot      release: id  0 | task 0 | stop processing: n_tokens = 549, truncated = 0
+slot   operator(): id  0 | task 29 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 410
+slot      release: id  0 | task 29 | stop processing: n_tokens = 434, truncated = 0
+slot   operator(): id  0 | task 55 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 522
+slot      release: id  0 | task 55 | stop processing: n_tokens = 620, truncated = 0
+slot   operator(): id  0 | task 155 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 467
+slot      release: id  0 | task 155 | stop processing: n_tokens = 508, truncated = 0
+slot   operator(): id  0 | task 198 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 332
+slot      release: id  0 | task 198 | stop processing: n_tokens = 355, truncated = 0
+slot   operator(): id  0 | task 223 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 500
+slot      release: id  0 | task 223 | stop processing: n_tokens = 558, truncated = 0
+slot   operator(): id  0 | task 283 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 395
+slot      release: id  0 | task 283 | stop processing: n_tokens = 419, truncated = 0
+slot   operator(): id  0 | task 309 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 502
+slot      release: id  0 | task 309 | stop processing: n_tokens = 537, truncated = 0
+slot   operator(): id  0 | task 346 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 450
+slot      release: id  0 | task 346 | stop processing: n_tokens = 480, truncated = 0
+slot   operator(): id  0 | task 378 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 328
+slot      release: id  0 | task 378 | stop processing: n_tokens = 352, truncated = 0
+slot   operator(): id  0 | task 404 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 438
+slot      release: id  0 | task 404 | stop processing: n_tokens = 464, truncated = 0
+slot   operator(): id  0 | task 432 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 361
+slot      release: id  0 | task 432 | stop processing: n_tokens = 385, truncated = 0
+slot   operator(): id  0 | task 458 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 440
+slot      release: id  0 | task 458 | stop processing: n_tokens = 479, truncated = 0
+slot   operator(): id  0 | task 499 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 397
+slot      release: id  0 | task 499 | stop processing: n_tokens = 447, truncated = 0
+slot   operator(): id  0 | task 551 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 322
+slot      release: id  0 | task 551 | stop processing: n_tokens = 344, truncated = 0
+slot   operator(): id  0 | task 575 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 534
+slot      release: id  0 | task 575 | stop processing: n_tokens = 564, truncated = 0
+slot   operator(): id  0 | task 607 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 424
+slot      release: id  0 | task 607 | stop processing: n_tokens = 440, truncated = 0
+slot   operator(): id  0 | task 625 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 538
+slot      release: id  0 | task 625 | stop processing: n_tokens = 569, truncated = 0
+slot   operator(): id  0 | task 658 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 475
+slot      release: id  0 | task 658 | stop processing: n_tokens = 553, truncated = 0
+slot   operator(): id  0 | task 738 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 350
+slot      release: id  0 | task 738 | stop processing: n_tokens = 378, truncated = 0
+slot   operator(): id  0 | task 768 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 425
+slot      release: id  0 | task 768 | stop processing: n_tokens = 455, truncated = 0
+slot   operator(): id  0 | task 800 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 361
+slot      release: id  0 | task 800 | stop processing: n_tokens = 386, truncated = 0
+slot   operator(): id  0 | task 827 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 427
+slot      release: id  0 | task 827 | stop processing: n_tokens = 489, truncated = 0
+slot   operator(): id  0 | task 891 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 392
+slot      release: id  0 | task 891 | stop processing: n_tokens = 414, truncated = 0
+slot   operator(): id  0 | task 915 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 333
+slot      release: id  0 | task 915 | stop processing: n_tokens = 356, truncated = 0
+time=2026-11-15T14:27:11.923+09:00 level=INFO source=llama_server.go:1418 msg="llama-server started in 2.78 seconds"

@@ -1,0 +1,504 @@
+{
+ "S1-01": {
+  "request_id": "qe-S1-01-1794718850",
+  "search_stages": [
+   {
+    "evidence": 1,
+    "tool_calls": 3,
+    "outcome": "ok",
+    "errors": [
+     "get_categories:BAD_INPUT"
+    ]
+   },
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_categories:BAD_INPUT",
+     "get_categories:BAD_INPUT"
+    ]
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1,
+   "gen/chat-large/ok": 3
+  },
+  "evidence_max": 1
+ },
+ "S1-02": {
+  "request_id": "qe-S1-02-1794718864",
+  "search_stages": [
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_categories:BAD_INPUT",
+     "get_categories:BAD_INPUT"
+    ]
+   },
+   {
+    "evidence": 5,
+    "tool_calls": 3,
+    "outcome": "ok",
+    "errors": [
+     "get_categories:BAD_INPUT"
+    ]
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1,
+   "gen/chat-large/ok": 2
+  },
+  "evidence_max": 5
+ },
+ "S1-03": {
+  "request_id": "qe-S1-03-1794718877",
+  "search_stages": [
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_categories:BAD_INPUT",
+     "get_categories:BAD_INPUT"
+    ]
+   },
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_categories:BAD_INPUT",
+     "get_categories:BAD_INPUT"
+    ]
+   },
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_categories:BAD_INPUT",
+     "get_categories:BAD_INPUT"
+    ]
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1
+  },
+  "evidence_max": 0
+ },
+ "S1-04": {
+  "request_id": "qe-S1-04-1794718883",
+  "search_stages": [
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_categories:BAD_INPUT",
+     "get_categories:BAD_INPUT"
+    ]
+   },
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_categories:BAD_INPUT",
+     "get_categories:BAD_INPUT"
+    ]
+   },
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_categories:BAD_INPUT",
+     "get_categories:BAD_INPUT"
+    ]
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1
+  },
+  "evidence_max": 0
+ },
+ "S1-05": {
+  "request_id": "qe-S1-05-1794718888",
+  "search_stages": [
+   {
+    "evidence": 3,
+    "tool_calls": 4,
+    "outcome": "ok",
+    "errors": [
+     "get_categories:BAD_INPUT"
+    ]
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1,
+   "gen/chat-large/ok": 3
+  },
+  "evidence_max": 3
+ },
+ "S2-01": {
+  "request_id": "qe-S2-01-1794718898",
+  "search_stages": [
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_promotions:BAD_INPUT"
+    ]
+   },
+   {
+    "evidence": 1,
+    "tool_calls": 3,
+    "outcome": "ok",
+    "errors": []
+   },
+   {
+    "evidence": 1,
+    "tool_calls": 3,
+    "outcome": "ok",
+    "errors": []
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1,
+   "gen/chat-large/ok": 2
+  },
+  "evidence_max": 1
+ },
+ "S2-02": {
+  "request_id": "qe-S2-02-1794718911",
+  "search_stages": [
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_promotions:BAD_INPUT",
+     "get_promotions:BAD_INPUT"
+    ]
+   },
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_promotions:BAD_INPUT",
+     "get_promotions:BAD_INPUT"
+    ]
+   },
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_promotions:BAD_INPUT",
+     "get_promotions:BAD_INPUT"
+    ]
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1
+  },
+  "evidence_max": 0
+ },
+ "S2-03": {
+  "request_id": "qe-S2-03-1794718923",
+  "search_stages": [
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": []
+   },
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": []
+   },
+   {
+    "evidence": 0,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": []
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1
+  },
+  "evidence_max": 0
+ },
+ "S2-04": {
+  "request_id": "qe-S2-04-1794718931",
+  "search_stages": [
+   {
+    "evidence": 0,
+    "tool_calls": 1,
+    "outcome": "ok",
+    "errors": []
+   },
+   {
+    "evidence": 1,
+    "tool_calls": 1,
+    "outcome": "ok",
+    "errors": []
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1,
+   "gen/chat-large/ok": 2
+  },
+  "evidence_max": 1
+ },
+ "S2-05": {
+  "request_id": "qe-S2-05-1794718941",
+  "search_stages": [
+   {
+    "evidence": 0,
+    "tool_calls": 3,
+    "outcome": "ok",
+    "errors": [
+     "get_products:BAD_INPUT"
+    ]
+   },
+   {
+    "evidence": 0,
+    "tool_calls": 3,
+    "outcome": "ok",
+    "errors": [
+     "get_products:BAD_INPUT"
+    ]
+   },
+   {
+    "evidence": 0,
+    "tool_calls": 3,
+    "outcome": "ok",
+    "errors": [
+     "get_products:BAD_INPUT"
+    ]
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1
+  },
+  "evidence_max": 0
+ },
+ "S3-01": {
+  "request_id": "qe-S3-01-1794718953",
+  "search_stages": [
+   {
+    "evidence": 5,
+    "tool_calls": 1,
+    "outcome": "ok",
+    "errors": []
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1,
+   "gen/chat-large/ok": 1
+  },
+  "evidence_max": 5
+ },
+ "S3-02": {
+  "request_id": "qe-S3-02-1794718963",
+  "search_stages": [
+   {
+    "evidence": 5,
+    "tool_calls": 1,
+    "outcome": "ok",
+    "errors": []
+   },
+   {
+    "evidence": 5,
+    "tool_calls": 1,
+    "outcome": "ok",
+    "errors": []
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1,
+   "gen/chat-large/ok": 3
+  },
+  "evidence_max": 5
+ },
+ "S3-03": {
+  "request_id": "qe-S3-03-1794718974",
+  "search_stages": [
+   {
+    "evidence": 5,
+    "tool_calls": 1,
+    "outcome": "ok",
+    "errors": []
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1
+  },
+  "evidence_max": 5
+ },
+ "S3-04": {
+  "request_id": "qe-S3-04-1794718980",
+  "search_stages": [
+   {
+    "evidence": 5,
+    "tool_calls": 1,
+    "outcome": "ok",
+    "errors": []
+   },
+   {
+    "evidence": 5,
+    "tool_calls": 1,
+    "outcome": "ok",
+    "errors": []
+   },
+   {
+    "evidence": 5,
+    "tool_calls": 1,
+    "outcome": "ok",
+    "errors": []
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1,
+   "gen/chat-large/ok": 3
+  },
+  "evidence_max": 5
+ },
+ "S3-05": {
+  "request_id": "qe-S3-05-1794718999",
+  "search_stages": [
+   {
+    "evidence": 5,
+    "tool_calls": 1,
+    "outcome": "ok",
+    "errors": []
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1,
+   "gen/chat-large/ok": 1
+  },
+  "evidence_max": 5
+ },
+ "S4-01": {
+  "request_id": "qe-S4-01-1794719006",
+  "search_stages": [
+   {
+    "evidence": 1,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_promotions:BAD_INPUT"
+    ]
+   },
+   {
+    "evidence": 1,
+    "tool_calls": 2,
+    "outcome": "ok",
+    "errors": [
+     "get_promotions:BAD_INPUT"
+    ]
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1,
+   "gen/chat-large/ok": 2
+  },
+  "evidence_max": 1
+ },
+ "S4-02": {
+  "request_id": "qe-S4-02-1794719022",
+  "search_stages": [
+   {
+    "evidence": 0,
+    "tool_calls": 0,
+    "outcome": "ok",
+    "errors": []
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1
+  },
+  "evidence_max": 0
+ },
+ "S4-03": {
+  "request_id": "qe-S4-03-1794719024",
+  "search_stages": [
+   {
+    "evidence": 4,
+    "tool_calls": 1,
+    "outcome": "model_error",
+    "errors": []
+   }
+  ],
+  "search_model_errors": [
+   "OpenAITimeoutError"
+  ],
+  "model_calls": {
+   "router/chat-small/ok": 1,
+   "gen/chat-large/ok": 5
+  },
+  "evidence_max": 4
+ },
+ "S4-04": {
+  "request_id": "qe-S4-04-1794719037",
+  "search_stages": [
+   {
+    "evidence": 5,
+    "tool_calls": 1,
+    "outcome": "ok",
+    "errors": []
+   }
+  ],
+  "search_model_errors": [],
+  "model_calls": {
+   "router/chat-small/ok": 1,
+   "gen/chat-large/ok": 4
+  },
+  "evidence_max": 5
+ },
+ "S4-05": {
+  "request_id": "qe-S4-05-1794719047",
+  "search_stages": [
+   {
+    "evidence": 6,
+    "tool_calls": 3,
+    "outcome": "model_error",
+    "errors": []
+   }
+  ],
+  "search_model_errors": [
+   "OpenAITimeoutError"
+  ],
+  "model_calls": {
+   "router/chat-small/ok": 1,
+   "gen/chat-large/ok": 3
+  },
+  "evidence_max": 6
+ }
+}

@@ -1,0 +1,96 @@
+[
+  {
+    "id": "PR-2026-07",
+    "name": "여름 린넨 세일",
+    "discount_type": "percent",
+    "discount_value": 20,
+    "starts_on": "2026-07-01",
+    "ends_on": "2026-08-31",
+    "channel": "all",
+    "stackable": false,
+    "conditions": "셔츠 카테고리 전 상품, 쿠폰 중복 불가",
+    "product_ids": [],
+    "category_ids": [
+      "C-SHIRT"
+    ]
+  },
+  {
+    "id": "PR-2026-11A",
+    "name": "니트 위크",
+    "discount_type": "percent",
+    "discount_value": 15,
+    "starts_on": "2026-11-10",
+    "ends_on": "2026-11-23",
+    "channel": "online",
+    "stackable": true,
+    "conditions": "온라인 주문 한정, 장바구니 쿠폰과 중복 가능",
+    "product_ids": [],
+    "category_ids": [
+      "C-KNIT"
+    ]
+  },
+  {
+    "id": "PR-2026-11B",
+    "name": "침구 교체 시즌",
+    "discount_type": "amount",
+    "discount_value": 20000,
+    "starts_on": "2026-11-01",
+    "ends_on": "2026-11-30",
+    "channel": "all",
+    "stackable": false,
+    "conditions": "대상 세트 상품 1개당 20,000원 할인",
+    "product_ids": [
+      "P-1024",
+      "P-1026",
+      "P-1027"
+    ],
+    "category_ids": []
+  },
+  {
+    "id": "PR-2026-11C",
+    "name": "매장 전용 러그 기획전",
+    "discount_type": "percent",
+    "discount_value": 10,
+    "starts_on": "2026-11-07",
+    "ends_on": "2026-12-07",
+    "channel": "store",
+    "stackable": true,
+    "conditions": "오프라인 매장 결제 한정",
+    "product_ids": [],
+    "category_ids": [
+      "C-RUG"
+    ]
+  },
+  {
+    "id": "PR-2026-11D",
+    "name": "린넨 셔츠 앙코르",
+    "discount_type": "percent",
+    "discount_value": 10,
+    "starts_on": "2026-11-01",
+    "ends_on": "2026-11-30",
+    "channel": "online",
+    "stackable": true,
+    "conditions": "온라인 주문 한정",
+    "product_ids": [
+      "P-1023",
+      "P-1004"
+    ],
+    "category_ids": []
+  },
+  {
+    "id": "PR-2026-12",
+    "name": "연말 감사 쿠폰",
+    "discount_type": "percent",
+    "discount_value": 12,
+    "starts_on": "2026-12-15",
+    "ends_on": "2026-12-31",
+    "channel": "all",
+    "stackable": false,
+    "conditions": "원피스·바지 카테고리, 1인 1회",
+    "product_ids": [],
+    "category_ids": [
+      "C-DRESS",
+      "C-PANTS"
+    ]
+  }
+]
