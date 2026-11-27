@@ -1,0 +1,1 @@
+﻿{"healthz": {"status": "ok", "elasticsearch": "ok", "qdrant": "ok", "neo4j": "ok"}, "hybrid_hits": 3, "graph_facts": 2, "top_hit": "FAQ-01", "pass": true}

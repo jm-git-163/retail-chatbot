@@ -1,0 +1,24 @@
+﻿{"type": "agent", "node": "router", "status": "start"}
+{"type": "agent", "node": "router", "status": "end", "intent": "S1"}
+{"type": "agent", "node": "product_agent", "status": "start"}
+{"type": "token", "seq": 0, "text": "\uc5ec\ub984 \ucd9c\uadfc\uc6a9\uc73c\ub85c\ub294 \ub9b0\ub128 \ub808\uade4\ub7ec \uc154\uce20\uac00 \uc88b\uc2b5\ub2c8\ub2e4."}
+{"type": "token", "seq": 1, "text": "\ub610\ud55c \ub9b0\ub128 \ubc18\ud314 \uc154\uce20\ub3c4 \ucd94\ucc9c\ub4dc\ub824\uc694."}
+{"type": "token", "seq": 2, "text": "\ub9b0\ub128 \ub808\uade4\ub7ec \ubc18\ud314 \uc154\uce20\ub3c4 \uc788\uc2b5\ub2c8\ub2e4."}
+{"type": "agent", "node": "product_agent", "status": "end"}
+{"type": "agent", "node": "critic", "status": "start"}
+{"type": "agent", "node": "critic", "status": "retry"}
+{"type": "agent", "node": "product_agent", "status": "start"}
+{"type": "agent", "node": "product_agent", "status": "end"}
+{"type": "agent", "node": "critic", "status": "start"}
+{"type": "agent", "node": "critic", "status": "retry"}
+{"type": "agent", "node": "product_agent", "status": "start"}
+{"type": "agent", "node": "product_agent", "status": "end"}
+{"type": "agent", "node": "critic", "status": "start"}
+{"type": "token", "seq": 3, "text": "\uc77c\ubd80 \ub0b4\uc6a9\uc740 \ud655\uc778\uc774 \ud544\uc694\ud574 \uc548\ub0b4\ud558\uc9c0 \ubabb\ud588\uc5b4\uc694. \uc0c1\ub2f4\uc6d0 \uc5f0\uacb0: \uace0\uac1d\uc13c\ud130 \ucc44\ud305 \uc0c1\ub2f4 \ub610\ub294 \ub9c8\uc774\ud398\uc774\uc9c0 > 1:1 \ubb38\uc758"}
+{"type": "citation", "id": "P-1023", "kind": "product", "title": "\ub9b0\ub128 \ub808\uade4\ub7ec \uc154\uce20", "source": "catalog-service \uc0c1\ud488", "snippet": "\ucd9c\uadfc\uc5d0\ub3c4 \uc785\uae30 \uc88b\uc740 \uae34\ud314 \ub808\uade4\ub7ec \ud54f \ub9b0\ub128 \uc154\uce20.", "card": {"name": "\ub9b0\ub128 \ub808\uade4\ub7ec \uc154\uce20", "price": 45000, "material": "\ub9b0\ub128 100%", "image_url": "/images/products/P-1023.jpg"}}
+{"type": "citation", "id": "P-1003", "kind": "product", "title": "\ub9b0\ub128 \ubc18\ud314 \uc154\uce20", "source": "catalog-service \uc0c1\ud488", "snippet": "\ud1b5\uae30\uc131\uc774 \uc88b\uc740 \ubc18\ud314 \ub9b0\ub128 \uc154\uce20.", "card": {"name": "\ub9b0\ub128 \ubc18\ud314 \uc154\uce20", "price": 36000, "material": "\ub9b0\ub128 100%", "image_url": "/images/products/P-1003.jpg"}}
+{"type": "citation", "id": "P-1021", "kind": "product", "title": "\ub9b0\ub128 \ub808\uade4\ub7ec \ubc18\ud314 \uc154\uce20", "source": "catalog-service \uc0c1\ud488", "snippet": "\ub808\uade4\ub7ec \ud54f \ubc18\ud314 \ub9b0\ub128 \uc154\uce20.", "card": {"name": "\ub9b0\ub128 \ub808\uade4\ub7ec \ubc18\ud314 \uc154\uce20", "price": 32000, "material": "\ub9b0\ub128 100%", "image_url": "/images/products/P-1021.jpg"}}
+{"type": "agent", "node": "critic", "status": "end"}
+{"type": "agent", "node": "responder", "status": "start"}
+{"type": "agent", "node": "responder", "status": "end"}
+{"type": "done", "intent": "S1", "citations": ["P-1023", "P-1003", "P-1021"], "needs_check": true, "request_id": "probe-s1", "usage": {"model": "chat-large", "prompt_tokens": 2959, "completion_tokens": 368}}

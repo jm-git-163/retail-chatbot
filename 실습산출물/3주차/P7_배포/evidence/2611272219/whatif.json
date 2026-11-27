@@ -1,0 +1,1121 @@
+{
+  "changes": [
+    {
+      "after": {
+        "apiVersion": "2024-10-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.CognitiveServices/accounts/aoai-retail-6l4yijcohyu24",
+        "kind": "OpenAI",
+        "location": "koreacentral",
+        "name": "aoai-retail-6l4yijcohyu24",
+        "properties": {
+          "customSubDomainName": "aoai-retail-6l4yijcohyu24",
+          "disableLocalAuth": true,
+          "publicNetworkAccess": "Enabled"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "sku": {
+          "name": "S0"
+        },
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.CognitiveServices/accounts"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.CognitiveServices/accounts/aoai-retail-6l4yijcohyu24",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2024-10-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.CognitiveServices/accounts/aoai-retail-6l4yijcohyu24/deployments/chat",
+        "name": "chat",
+        "properties": {
+          "model": {
+            "format": "OpenAI",
+            "name": "gpt-4.1-mini",
+            "version": "2025-04-14"
+          }
+        },
+        "resourceGroup": "rg-retail-w3",
+        "sku": {
+          "capacity": 30,
+          "name": "GlobalStandard"
+        },
+        "type": "Microsoft.CognitiveServices/accounts/deployments"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.CognitiveServices/accounts/aoai-retail-6l4yijcohyu24/deployments/chat",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2024-10-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.CognitiveServices/accounts/aoai-retail-6l4yijcohyu24/deployments/embed",
+        "name": "embed",
+        "properties": {
+          "model": {
+            "format": "OpenAI",
+            "name": "text-embedding-3-large",
+            "version": "1"
+          }
+        },
+        "resourceGroup": "rg-retail-w3",
+        "sku": {
+          "capacity": 30,
+          "name": "Standard"
+        },
+        "type": "Microsoft.CognitiveServices/accounts/deployments"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.CognitiveServices/accounts/aoai-retail-6l4yijcohyu24/deployments/embed",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2022-04-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.CognitiveServices/accounts/aoai-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/80a4176b-a169-5e12-ac67-965e8839b9db",
+        "name": "80a4176b-a169-5e12-ac67-965e8839b9db",
+        "properties": {
+          "principalId": "[reference('/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-gateway', '2023-01-31').principalId]",
+          "roleDefinitionId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/providers/Microsoft.Authorization/roleDefinitions/5e0bd9bd-7b93-4f28-af87-19fc36ad61bd"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.Authorization/roleAssignments"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.CognitiveServices/accounts/aoai-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/80a4176b-a169-5e12-ac67-965e8839b9db",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-11-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Consumption/budgets/budget-retail",
+        "name": "budget-retail",
+        "properties": {
+          "amount": 30,
+          "category": "Cost",
+          "notifications": {
+            "actual100": {
+              "contactEmails": [
+                "<배포자 계정>"
+              ],
+              "enabled": true,
+              "operator": "GreaterThanOrEqualTo",
+              "threshold": 100,
+              "thresholdType": "Actual"
+            },
+            "actual50": {
+              "contactEmails": [
+                "<배포자 계정>"
+              ],
+              "enabled": true,
+              "operator": "GreaterThanOrEqualTo",
+              "threshold": 50,
+              "thresholdType": "Actual"
+            },
+            "actual80": {
+              "contactEmails": [
+                "<배포자 계정>"
+              ],
+              "enabled": true,
+              "operator": "GreaterThanOrEqualTo",
+              "threshold": 80,
+              "thresholdType": "Actual"
+            },
+            "forecast100": {
+              "contactEmails": [
+                "<배포자 계정>"
+              ],
+              "enabled": true,
+              "operator": "GreaterThanOrEqualTo",
+              "threshold": 100,
+              "thresholdType": "Forecasted"
+            }
+          },
+          "timeGrain": "Monthly",
+          "timePeriod": {
+            "startDate": "[utcNow('yyyy-MM-01')]"
+          }
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.Consumption/budgets"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Consumption/budgets/budget-retail",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-07-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerRegistry/registries/acrretail6l4yijcohyu24",
+        "location": "koreacentral",
+        "name": "acrretail6l4yijcohyu24",
+        "properties": {
+          "adminUserEnabled": false
+        },
+        "resourceGroup": "rg-retail-w3",
+        "sku": {
+          "name": "Basic"
+        },
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.ContainerRegistry/registries"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerRegistry/registries/acrretail6l4yijcohyu24",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2022-04-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerRegistry/registries/acrretail6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/09424f87-d9a5-5636-8f2a-6a29d61a70f2",
+        "name": "09424f87-d9a5-5636-8f2a-6a29d61a70f2",
+        "properties": {
+          "principalId": "[reference('/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerService/managedClusters/aks-retail', '2024-09-01').identityProfile.kubeletidentity.objectId]",
+          "roleDefinitionId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/providers/Microsoft.Authorization/roleDefinitions/7f951dda-4ed3-4680-a7ca-43fe172d538d"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.Authorization/roleAssignments"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerRegistry/registries/acrretail6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/09424f87-d9a5-5636-8f2a-6a29d61a70f2",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2024-09-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerService/managedClusters/aks-retail",
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-aks-cp": {}
+          }
+        },
+        "location": "koreacentral",
+        "name": "aks-retail",
+        "properties": {
+          "aadProfile": {
+            "enableAzureRBAC": true,
+            "managed": true
+          },
+          "addonProfiles": {
+            "azureKeyvaultSecretsProvider": {
+              "config": {
+                "enableSecretRotation": "true",
+                "rotationPollInterval": "2m"
+              },
+              "enabled": true
+            },
+            "omsagent": {
+              "config": {
+                "logAnalyticsWorkspaceResourceID": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.OperationalInsights/workspaces/log-retail-6l4yijcohyu24"
+              },
+              "enabled": true
+            }
+          },
+          "agentPoolProfiles": [
+            {
+              "count": 2,
+              "mode": "System",
+              "name": "system",
+              "osSKU": "AzureLinux",
+              "osType": "Linux",
+              "vmSize": "Standard_D2as_v5",
+              "vnetSubnetID": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Network/virtualNetworks/vnet-retail/subnets/snet-aks"
+            }
+          ],
+          "autoUpgradeProfile": {
+            "nodeOSUpgradeChannel": "NodeImage",
+            "upgradeChannel": "patch"
+          },
+          "disableLocalAccounts": true,
+          "dnsPrefix": "retail-6l4yijcohyu24",
+          "ingressProfile": {
+            "webAppRouting": {
+              "enabled": true
+            }
+          },
+          "kubernetesVersion": "1.36",
+          "networkProfile": {
+            "dnsServiceIP": "10.41.0.10",
+            "networkPlugin": "azure",
+            "networkPluginMode": "overlay",
+            "podCidr": "192.168.0.0/16",
+            "serviceCidr": "10.41.0.0/16"
+          },
+          "oidcIssuerProfile": {
+            "enabled": true
+          },
+          "securityProfile": {
+            "workloadIdentity": {
+              "enabled": true
+            }
+          }
+        },
+        "resourceGroup": "rg-retail-w3",
+        "sku": {
+          "name": "Base",
+          "tier": "Free"
+        },
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.ContainerService/managedClusters"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerService/managedClusters/aks-retail",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2022-04-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerService/managedClusters/aks-retail/providers/Microsoft.Authorization/roleAssignments/00a45aa3-e1d9-50a5-ba83-54f8c7b10be3",
+        "name": "00a45aa3-e1d9-50a5-ba83-54f8c7b10be3",
+        "properties": {
+          "principalId": "5579fa0b-1671-4be3-853b-65ec088414a8",
+          "roleDefinitionId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/providers/Microsoft.Authorization/roleDefinitions/b1ff04bb-8a4e-4dc4-8eb5-8693973ce19b"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.Authorization/roleAssignments"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerService/managedClusters/aks-retail/providers/Microsoft.Authorization/roleAssignments/00a45aa3-e1d9-50a5-ba83-54f8c7b10be3",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2024-08-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.DBforPostgreSQL/flexibleServers/psql-retail-6l4yijcohyu24",
+        "location": "koreacentral",
+        "name": "psql-retail-6l4yijcohyu24",
+        "properties": {
+          "authConfig": {
+            "activeDirectoryAuth": "Enabled",
+            "passwordAuth": "Disabled",
+            "tenantId": "6da49562-fd42-4ba8-a34e-76a62764dc54"
+          },
+          "backup": {
+            "backupRetentionDays": 7,
+            "geoRedundantBackup": "Disabled"
+          },
+          "highAvailability": {
+            "mode": "Disabled"
+          },
+          "network": {
+            "delegatedSubnetResourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Network/virtualNetworks/vnet-retail/subnets/snet-pg",
+            "privateDnsZoneArmResourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Network/privateDnsZones/psql-retail-6l4yijcohyu24.private.postgres.database.azure.com",
+            "publicNetworkAccess": "Disabled"
+          },
+          "storage": {
+            "autoGrow": "Enabled",
+            "storageSizeGB": 32
+          },
+          "version": "17"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "sku": {
+          "name": "Standard_B1ms",
+          "tier": "Burstable"
+        },
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.DBforPostgreSQL/flexibleServers"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.DBforPostgreSQL/flexibleServers/psql-retail-6l4yijcohyu24",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2024-08-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.DBforPostgreSQL/flexibleServers/psql-retail-6l4yijcohyu24/administrators/5579fa0b-1671-4be3-853b-65ec088414a8",
+        "name": "5579fa0b-1671-4be3-853b-65ec088414a8",
+        "properties": {
+          "principalName": "<배포자 계정>",
+          "principalType": "User",
+          "tenantId": "6da49562-fd42-4ba8-a34e-76a62764dc54"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.DBforPostgreSQL/flexibleServers/administrators"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.DBforPostgreSQL/flexibleServers/psql-retail-6l4yijcohyu24/administrators/5579fa0b-1671-4be3-853b-65ec088414a8",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2024-08-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.DBforPostgreSQL/flexibleServers/psql-retail-6l4yijcohyu24/configurations/azure.extensions",
+        "name": "azure.extensions",
+        "properties": {
+          "source": "user-override",
+          "value": "AGE"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.DBforPostgreSQL/flexibleServers/configurations"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.DBforPostgreSQL/flexibleServers/psql-retail-6l4yijcohyu24/configurations/azure.extensions",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-07-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.KeyVault/vaults/kv-retail-6l4yijcohyu24",
+        "location": "koreacentral",
+        "name": "kv-retail-6l4yijcohyu24",
+        "properties": {
+          "enableRbacAuthorization": true,
+          "enableSoftDelete": true,
+          "publicNetworkAccess": "Enabled",
+          "sku": {
+            "family": "A",
+            "name": "standard"
+          },
+          "softDeleteRetentionInDays": 7,
+          "tenantId": "6da49562-fd42-4ba8-a34e-76a62764dc54"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.KeyVault/vaults"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.KeyVault/vaults/kv-retail-6l4yijcohyu24",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2022-04-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.KeyVault/vaults/kv-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/20e0fad3-e97a-5caa-97a4-a164e341e246",
+        "name": "20e0fad3-e97a-5caa-97a4-a164e341e246",
+        "properties": {
+          "principalId": "[reference('/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-retrieval', '2023-01-31').principalId]",
+          "roleDefinitionId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/providers/Microsoft.Authorization/roleDefinitions/4633458b-17de-408a-b874-0445c86b69e6"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.Authorization/roleAssignments"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.KeyVault/vaults/kv-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/20e0fad3-e97a-5caa-97a4-a164e341e246",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2022-04-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.KeyVault/vaults/kv-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/75144af2-296c-5602-87c4-094fc66b5586",
+        "name": "75144af2-296c-5602-87c4-094fc66b5586",
+        "properties": {
+          "principalId": "5579fa0b-1671-4be3-853b-65ec088414a8",
+          "roleDefinitionId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/providers/Microsoft.Authorization/roleDefinitions/b86a8fe4-44ce-4948-aee5-eccb2c155cd7"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.Authorization/roleAssignments"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.KeyVault/vaults/kv-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/75144af2-296c-5602-87c4-094fc66b5586",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2022-04-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.KeyVault/vaults/kv-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/7e631e58-f1e6-502e-93b9-a707ecd89fe8",
+        "name": "7e631e58-f1e6-502e-93b9-a707ecd89fe8",
+        "properties": {
+          "principalId": "[reference('/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-gateway', '2023-01-31').principalId]",
+          "roleDefinitionId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/providers/Microsoft.Authorization/roleDefinitions/4633458b-17de-408a-b874-0445c86b69e6"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.Authorization/roleAssignments"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.KeyVault/vaults/kv-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/7e631e58-f1e6-502e-93b9-a707ecd89fe8",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-07-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.KeyVault/vaults/kv-retail-6l4yijcohyu24/secrets/LITELLM-MASTER-KEY",
+        "name": "LITELLM-MASTER-KEY",
+        "properties": {
+          "value": "*******"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.KeyVault/vaults/secrets"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.KeyVault/vaults/kv-retail-6l4yijcohyu24/secrets/LITELLM-MASTER-KEY",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-01-31",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-aks-cp",
+        "location": "koreacentral",
+        "name": "id-retail-aks-cp",
+        "resourceGroup": "rg-retail-w3",
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-aks-cp",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-01-31",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-catalog",
+        "location": "koreacentral",
+        "name": "id-retail-catalog",
+        "resourceGroup": "rg-retail-w3",
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-catalog",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-01-31",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-catalog/federatedIdentityCredentials/aks-catalog-service",
+        "name": "aks-catalog-service",
+        "properties": {
+          "audiences": [
+            "api://AzureADTokenExchange"
+          ],
+          "issuer": "[reference('/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerService/managedClusters/aks-retail', '2024-09-01').oidcIssuerProfile.issuerURL]",
+          "subject": "system:serviceaccount:app:catalog-service"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-catalog/federatedIdentityCredentials/aks-catalog-service",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-01-31",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-chat",
+        "location": "koreacentral",
+        "name": "id-retail-chat",
+        "resourceGroup": "rg-retail-w3",
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-chat",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-01-31",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-chat/federatedIdentityCredentials/aks-chat-service",
+        "name": "aks-chat-service",
+        "properties": {
+          "audiences": [
+            "api://AzureADTokenExchange"
+          ],
+          "issuer": "[reference('/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerService/managedClusters/aks-retail', '2024-09-01').oidcIssuerProfile.issuerURL]",
+          "subject": "system:serviceaccount:app:chat-service"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-chat/federatedIdentityCredentials/aks-chat-service",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-01-31",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-gateway",
+        "location": "koreacentral",
+        "name": "id-retail-gateway",
+        "resourceGroup": "rg-retail-w3",
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-gateway",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-01-31",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-gateway/federatedIdentityCredentials/aks-ai-gateway",
+        "name": "aks-ai-gateway",
+        "properties": {
+          "audiences": [
+            "api://AzureADTokenExchange"
+          ],
+          "issuer": "[reference('/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerService/managedClusters/aks-retail', '2024-09-01').oidcIssuerProfile.issuerURL]",
+          "subject": "system:serviceaccount:ai:ai-gateway"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-gateway/federatedIdentityCredentials/aks-ai-gateway",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-01-31",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-ingest",
+        "location": "koreacentral",
+        "name": "id-retail-ingest",
+        "resourceGroup": "rg-retail-w3",
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-ingest",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-01-31",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-ingest/federatedIdentityCredentials/aks-retrieval-ingest",
+        "name": "aks-retrieval-ingest",
+        "properties": {
+          "audiences": [
+            "api://AzureADTokenExchange"
+          ],
+          "issuer": "[reference('/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerService/managedClusters/aks-retail', '2024-09-01').oidcIssuerProfile.issuerURL]",
+          "subject": "system:serviceaccount:app:retrieval-ingest"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-ingest/federatedIdentityCredentials/aks-retrieval-ingest",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-01-31",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-retrieval",
+        "location": "koreacentral",
+        "name": "id-retail-retrieval",
+        "resourceGroup": "rg-retail-w3",
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-retrieval",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-01-31",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-retrieval/federatedIdentityCredentials/aks-retrieval-service",
+        "name": "aks-retrieval-service",
+        "properties": {
+          "audiences": [
+            "api://AzureADTokenExchange"
+          ],
+          "issuer": "[reference('/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ContainerService/managedClusters/aks-retail', '2024-09-01').oidcIssuerProfile.issuerURL]",
+          "subject": "system:serviceaccount:app:retrieval-service"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-retrieval/federatedIdentityCredentials/aks-retrieval-service",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2024-06-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Network/privateDnsZones/psql-retail-6l4yijcohyu24.private.postgres.database.azure.com",
+        "location": "global",
+        "name": "psql-retail-6l4yijcohyu24.private.postgres.database.azure.com",
+        "resourceGroup": "rg-retail-w3",
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.Network/privateDnsZones"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Network/privateDnsZones/psql-retail-6l4yijcohyu24.private.postgres.database.azure.com",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2024-06-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Network/privateDnsZones/psql-retail-6l4yijcohyu24.private.postgres.database.azure.com/virtualNetworkLinks/link-vnet-retail",
+        "location": "global",
+        "name": "link-vnet-retail",
+        "properties": {
+          "registrationEnabled": false,
+          "virtualNetwork": {
+            "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Network/virtualNetworks/vnet-retail",
+            "resourceGroup": "rg-retail-w3"
+          }
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Network/privateDnsZones/psql-retail-6l4yijcohyu24.private.postgres.database.azure.com/virtualNetworkLinks/link-vnet-retail",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2024-05-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Network/virtualNetworks/vnet-retail",
+        "location": "koreacentral",
+        "name": "vnet-retail",
+        "properties": {
+          "addressSpace": {
+            "addressPrefixes": [
+              "10.40.0.0/16"
+            ]
+          },
+          "subnets": [
+            {
+              "name": "snet-aks",
+              "properties": {
+                "addressPrefix": "10.40.0.0/20"
+              }
+            },
+            {
+              "name": "snet-pg",
+              "properties": {
+                "addressPrefix": "10.40.16.0/24",
+                "delegations": [
+                  {
+                    "name": "pg",
+                    "properties": {
+                      "serviceName": "Microsoft.DBforPostgreSQL/flexibleServers"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "resourceGroup": "rg-retail-w3",
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.Network/virtualNetworks"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Network/virtualNetworks/vnet-retail",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2022-04-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Network/virtualNetworks/vnet-retail/subnets/snet-aks/providers/Microsoft.Authorization/roleAssignments/10226520-1e80-5f34-8261-2599e781be16",
+        "name": "10226520-1e80-5f34-8261-2599e781be16",
+        "properties": {
+          "principalId": "[reference('/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-aks-cp', '2023-01-31').principalId]",
+          "roleDefinitionId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/providers/Microsoft.Authorization/roleDefinitions/4d97b98b-1d4f-4787-a291-c67834d212e7"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.Authorization/roleAssignments"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Network/virtualNetworks/vnet-retail/subnets/snet-aks/providers/Microsoft.Authorization/roleAssignments/10226520-1e80-5f34-8261-2599e781be16",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2023-09-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.OperationalInsights/workspaces/log-retail-6l4yijcohyu24",
+        "location": "koreacentral",
+        "name": "log-retail-6l4yijcohyu24",
+        "properties": {
+          "retentionInDays": 30,
+          "sku": {
+            "name": "PerGB2018"
+          }
+        },
+        "resourceGroup": "rg-retail-w3",
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.OperationalInsights/workspaces"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.OperationalInsights/workspaces/log-retail-6l4yijcohyu24",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2024-06-01-preview",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Search/searchServices/srch-retail-6l4yijcohyu24",
+        "identity": {
+          "type": "SystemAssigned"
+        },
+        "location": "koreacentral",
+        "name": "srch-retail-6l4yijcohyu24",
+        "properties": {
+          "disableLocalAuth": true,
+          "hostingMode": "default",
+          "partitionCount": 1,
+          "publicNetworkAccess": "enabled",
+          "replicaCount": 1,
+          "semanticSearch": "disabled"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "sku": {
+          "name": "basic"
+        },
+        "tags": {
+          "owner": "<배포자 계정>",
+          "project": "retail-chatbot",
+          "week": "w3"
+        },
+        "type": "Microsoft.Search/searchServices"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Search/searchServices/srch-retail-6l4yijcohyu24",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2022-04-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Search/searchServices/srch-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/0d5c0454-e6ce-559a-95a3-0f929cc28776",
+        "name": "0d5c0454-e6ce-559a-95a3-0f929cc28776",
+        "properties": {
+          "principalId": "5579fa0b-1671-4be3-853b-65ec088414a8",
+          "roleDefinitionId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/providers/Microsoft.Authorization/roleDefinitions/7ca78c08-252a-4471-8644-bb5ff32d4ba0"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.Authorization/roleAssignments"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Search/searchServices/srch-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/0d5c0454-e6ce-559a-95a3-0f929cc28776",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2022-04-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Search/searchServices/srch-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/504d62f9-2d4b-545e-ae27-eea3ce0208b3",
+        "name": "504d62f9-2d4b-545e-ae27-eea3ce0208b3",
+        "properties": {
+          "principalId": "5579fa0b-1671-4be3-853b-65ec088414a8",
+          "roleDefinitionId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/providers/Microsoft.Authorization/roleDefinitions/8ebe5a00-799e-43f5-93ac-243d3dce84a7"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.Authorization/roleAssignments"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Search/searchServices/srch-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/504d62f9-2d4b-545e-ae27-eea3ce0208b3",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2022-04-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Search/searchServices/srch-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/ec6da86f-0157-5f7d-83f8-1c46b232ea86",
+        "name": "ec6da86f-0157-5f7d-83f8-1c46b232ea86",
+        "properties": {
+          "principalId": "[reference('/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-retrieval', '2023-01-31').principalId]",
+          "roleDefinitionId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/providers/Microsoft.Authorization/roleDefinitions/1407120a-92aa-4202-b7e9-c0e197c71c8f"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.Authorization/roleAssignments"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Search/searchServices/srch-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/ec6da86f-0157-5f7d-83f8-1c46b232ea86",
+      "symbolicName": null,
+      "unsupportedReason": null
+    },
+    {
+      "after": {
+        "apiVersion": "2022-04-01",
+        "id": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Search/searchServices/srch-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/f99525a7-d766-59da-824f-f08ffb8d2b49",
+        "name": "f99525a7-d766-59da-824f-f08ffb8d2b49",
+        "properties": {
+          "principalId": "[reference('/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-retail-ingest', '2023-01-31').principalId]",
+          "roleDefinitionId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/providers/Microsoft.Authorization/roleDefinitions/8ebe5a00-799e-43f5-93ac-243d3dce84a7"
+        },
+        "resourceGroup": "rg-retail-w3",
+        "type": "Microsoft.Authorization/roleAssignments"
+      },
+      "before": null,
+      "changeType": "Create",
+      "delta": null,
+      "deploymentId": null,
+      "extension": null,
+      "identifiers": null,
+      "resourceId": "/subscriptions/fa757405-6378-4ab9-953c-8970c9272ef7/resourceGroups/rg-retail-w3/providers/Microsoft.Search/searchServices/srch-retail-6l4yijcohyu24/providers/Microsoft.Authorization/roleAssignments/f99525a7-d766-59da-824f-f08ffb8d2b49",
+      "symbolicName": null,
+      "unsupportedReason": null
+    }
+  ],
+  "diagnostics": null,
+  "error": null,
+  "potentialChanges": null,
+  "status": "Succeeded"
+}

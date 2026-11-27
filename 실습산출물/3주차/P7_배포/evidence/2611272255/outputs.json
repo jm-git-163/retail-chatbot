@@ -1,0 +1,68 @@
+﻿{
+  "acrLoginServer": {
+    "type": "String",
+    "value": "acrretail6l4yijcohyu24.azurecr.io"
+  },
+  "aksName": {
+    "type": "String",
+    "value": "aks-retail"
+  },
+  "aoaiEndpoint": {
+    "type": "String",
+    "value": "https://aoai-retail-6l4yijcohyu24.openai.azure.com/"
+  },
+  "identities": {
+    "type": "Object",
+    "value": {
+      "catalog": {
+        "clientId": "b93c94b7-164f-4fc9-9c12-9000ae03dcaf",
+        "name": "id-retail-catalog",
+        "principalId": "562a4505-d9d2-4926-ba5e-ad55b4ea4ced"
+      },
+      "chat": {
+        "clientId": "c93a29ef-c730-4efb-91dd-369de8b0a22a",
+        "name": "id-retail-chat",
+        "principalId": "96742cc6-28e2-4ca2-9979-1fc8e9dc7bee"
+      },
+      "gateway": {
+        "clientId": "f6faf1b9-e8eb-457f-bf1d-d3a310a8610c",
+        "name": "id-retail-gateway",
+        "principalId": "470990d3-34cf-48a0-a5b5-bc672ed29d7d"
+      },
+      "ingest": {
+        "clientId": "172eeeaf-6574-4783-bd8b-d719086935e2",
+        "name": "id-retail-ingest",
+        "principalId": "5fe6c6f3-26ee-476f-b77f-1d4ab1e57099"
+      },
+      "retrieval": {
+        "clientId": "80c79c75-6438-4775-8267-5d1a500128fb",
+        "name": "id-retail-retrieval",
+        "principalId": "6e8efd6e-bba5-47ca-886d-7f1820d5413b"
+      }
+    }
+  },
+  "keyVaultName": {
+    "type": "String",
+    "value": "kv-retail-6l4yijcohyu24"
+  },
+  "oidcIssuer": {
+    "type": "String",
+    "value": "https://koreacentral.oic.prod-aks.azure.com/6da49562-fd42-4ba8-a34e-76a62764dc54/7a6b9c79-2dff-4dfe-b3a1-4dc8e3305de9/"
+  },
+  "pgHost": {
+    "type": "String",
+    "value": "psql-retail-6l4yijcohyu24.postgres.database.azure.com"
+  },
+  "pgName": {
+    "type": "String",
+    "value": "psql-retail-6l4yijcohyu24"
+  },
+  "searchEndpoint": {
+    "type": "String",
+    "value": "https://srch-retail-6l4yijcohyu24.search.windows.net"
+  },
+  "tenantId": {
+    "type": "String",
+    "value": "6da49562-fd42-4ba8-a34e-76a62764dc54"
+  }
+}

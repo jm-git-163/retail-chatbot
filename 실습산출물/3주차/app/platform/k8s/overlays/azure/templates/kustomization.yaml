@@ -26,6 +26,7 @@ patches:
       kind: Deployment
       metadata: { name: agent-orchestrator, namespace: app }
       spec:
+        strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 0, maxUnavailable: 1 } }   # 여유 CPU 가 없어 새 파드를 먼저 못 띄움 → 옛것 먼저 내림
         template:
           spec:
             containers:
@@ -36,6 +37,7 @@ patches:
       kind: Deployment
       metadata: { name: api-gateway, namespace: app }
       spec:
+        strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 0, maxUnavailable: 1 } }   # 여유 CPU 가 없어 새 파드를 먼저 못 띄움 → 옛것 먼저 내림
         template:
           spec:
             containers:
@@ -46,6 +48,7 @@ patches:
       kind: Deployment
       metadata: { name: catalog-service, namespace: app }
       spec:
+        strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 0, maxUnavailable: 1 } }   # 여유 CPU 가 없어 새 파드를 먼저 못 띄움 → 옛것 먼저 내림
         template:
           spec:
             containers:
@@ -56,6 +59,7 @@ patches:
       kind: Deployment
       metadata: { name: chat-service, namespace: app }
       spec:
+        strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 0, maxUnavailable: 1 } }   # 여유 CPU 가 없어 새 파드를 먼저 못 띄움 → 옛것 먼저 내림
         template:
           spec:
             containers:
