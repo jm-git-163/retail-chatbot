@@ -1,0 +1,6 @@
+﻿# 미커밋 검사 실측 — 2026-11-27T18:36:55, PowerShell 5.1.26100.9818
+검사 줄: if (git -C $Root status --porcelain -- app) { throw "app/ 에 커밋 안 된 변경이 있습니다 — 이미지 태그($Tag)가 실제 빌드 소스를 가리키도록 먼저 커밋하세요" }
+1) 깨끗한 클론: dirty=False  (기대 False)
+2) -WhatIf 증적(P7_배포/evidence) + 렌더 결과(generated, git 제외) 생성 후: dirty=False  (기대 False → M1 다음 M2 진행 가능)
+3) app/ 에 커밋 안 된 파일 추가: dirty=True  (기대 True → 배포 중단)
+4) app/ 의 추적 파일 수정: dirty=True  (기대 True → 배포 중단)

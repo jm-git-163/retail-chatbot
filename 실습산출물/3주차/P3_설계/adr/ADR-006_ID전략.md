@@ -16,7 +16,8 @@
 |---|---|
 | 파드 → Azure 데이터 서비스(AI Search·PostgreSQL·Azure OpenAI·Key Vault) | **워크로드 ID** — 서비스 계정 1개 ↔ 사용자 할당 ID 1개 + 페더레이션 자격(subject `system:serviceaccount:<ns>:<sa>`) |
 | 노드 → ACR | **kubelet 관리 ID**(AcrPull) |
-| AKS·AI Search 자체 | 시스템 할당 관리 ID |
+| AKS 컨트롤 플레인 | **사용자 할당** 관리 ID(`id-retail-aks-cp`) — 사용자 지정 서브넷의 Network Contributor 를 클러스터 생성 전에 주려고(설계서 §6.1) |
+| AI Search 자체 | 시스템 할당 관리 ID |
 | CI → Azure | 워크로드 ID 페더레이션(GitHub OIDC) |
 | 사람 → Azure | Entra + Azure RBAC(AKS 로컬 계정 끔, PostgreSQL Entra 관리자) |
 - 키·비밀번호 인증은 모두 끈다: AI Search·Azure OpenAI `disableLocalAuth`, PostgreSQL `passwordAuth: Disabled`, ACR 관리자 계정 끔.

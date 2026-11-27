@@ -31,5 +31,5 @@
 
 ## 결과
 - 감수: AGE 는 Cypher 부분집합이라 새 템플릿을 쓸 때 제약(서브쿼리·시간 함수 없음, RETURN 별칭 필수)을 지켜야 한다 — `test_age.py` 가 검사.
-- 실측(로컬, RUN_TS 2611271820): AGE 시험 16/16(단위 10 + 실DB 5 + 비superuser 1), 템플릿 p95: product_promotions 1.36ms · category_promotions 2.10ms · product_co_purchase 7.51ms · brand_stores 1.39ms(최대 307ms = 첫 호출 계획 수립). 실측에서 찾은 결함 1건(`create_vlabel` 인자형 cstring) 수정.
+- 실측(로컬, RUN_TS 2611271837): AGE 시험 16/16(단위 10 + 실DB 5 + 비superuser 1), 템플릿 p95: product_promotions 1.40ms · category_promotions 2.18ms · product_co_purchase 8.26ms · brand_stores 1.30ms(최대 331ms = 첫 호출 계획 수립). 실측에서 찾은 결함 1건(`create_vlabel` 인자형 cstring) 수정.
 - 미확정: 비관리자 계정의 `create_graph` 권한(Azure), Azure 환경 지연.

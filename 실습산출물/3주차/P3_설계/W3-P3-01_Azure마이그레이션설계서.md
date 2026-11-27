@@ -163,9 +163,9 @@ ES·Qdrant 데이터는 덤프하지 않는다. ① 원본은 시드(`data/seed`
 
 | # | 기준 | 통과선 | 결과 |
 |---|---|---|---|
-| G1 | 기능 동등: 조회 템플릿 4종이 같은 시드에서 같은 사실(주어·관계·목적어·상태·범위)을 돌려줌 | 시드에서 직접 계산한 정답과 100% 일치(3개 기준일) | **PASS** — 3개 기준일 × 4템플릿 × 모든 대상 ID 일치, 모든 직접 대상 쌍에서 직접 경로가 `paths[0]`(AGE 1.7.0, W3-P8-01 V4, RUN_TS 2611271820) |
+| G1 | 기능 동등: 조회 템플릿 4종이 같은 시드에서 같은 사실(주어·관계·목적어·상태·범위)을 돌려줌 | 시드에서 직접 계산한 정답과 100% 일치(3개 기준일) | **PASS** — 3개 기준일 × 4템플릿 × 모든 대상 ID 일치, 모든 직접 대상 쌍에서 직접 경로가 `paths[0]`(AGE 1.7.0, W3-P8-01 V4, RUN_TS 2611271837) |
 | G2 | 적재 멱등: MERGE 2회 후 노드·관계 수 동일 | 일치 | **PASS** — 노드 5종·관계 5종 수 = 시드, 2회 후 동일. 비superuser 권한 구조에서도 적재·읽기 PASS(V4b) |
-| G3 | 지연: 템플릿 1회 p95 | < `GRAPH_TIMEOUT_S` 4초(시간 예산), 목표 < 100ms | **PASS(로컬)** — p95: product_promotions 1.36ms · category_promotions 2.10ms · product_co_purchase 7.51ms · brand_stores 1.39ms(최대 307ms = 첫 호출 계획 수립). 잠금 대기·연결 포함 시간 상한 시험 PASS. Azure B1ms·네트워크 왕복은 V8 에서 다시 잰다 |
+| G3 | 지연: 템플릿 1회 p95 | < `GRAPH_TIMEOUT_S` 4초(시간 예산), 목표 < 100ms | **PASS(로컬)** — p95: product_promotions 1.40ms · category_promotions 2.18ms · product_co_purchase 8.26ms · brand_stores 1.30ms(최대 331ms = 첫 호출 계획 수립). 잠금 대기·연결 포함 시간 상한 시험 PASS. Azure B1ms·네트워크 왕복은 V8 에서 다시 잰다 |
 | G4 | 결과 직렬화: 응답이 계약 `Fact` 스키마 | JSON 기본형 | 단위 시험 PASS(agtype 해석) |
 | G5 | 운영: 관리형(백업·패치·HA 선택), Entra 인증 | 예 | **설계상 예(실측 전)** — Flexible Server 의 백업·패치·Entra 는 문서 기능, 이 프로젝트에서 동작은 V8(배포 후) 에서 확인 |
 | G6 | 비용: 추가 서버 | 0 | 0 — catalog·chat 과 **같은 서버**의 같은 DB |
@@ -317,10 +317,10 @@ GitHub Actions 로 자동화할 경우: Entra 앱(또는 사용자 할당 ID)에
 
 | # | 검증 | 방법 | 상태 |
 |---|---|---|---|
-| V1 | 기존 동작 회귀 없음 | retrieval-service 기존 시험 79건 | PASS — retrieval-service 전체 112/112(RUN_TS 2611271820) |
+| V1 | 기존 동작 회귀 없음 | retrieval-service 기존 시험 79건 | PASS — retrieval-service 전체 112/112(RUN_TS 2611271837) |
 | V2 | AI Search 어댑터: 요청 모양·필터·키·원자적 색인·split/native·degraded·503·토큰(운영 배선)·스키마 비관리·이스케이프·시간 예산 | `test_azure_search.py` 17건(가짜 REST 서버) | PASS 17/17 |
 | V3 | AGE 실행기: 열 별칭·SQL 모양·agtype·KST 날짜·DDL·식별자/역할 이름 검사·소유자 GRANT·시간 상한 | `test_age.py` 단위 10건 | PASS 10/10 |
-| V4 | AGE 실제 DB 동등성(G1·G2)·권한 구조·지연(G3) | `test_age.py` 실DB 5건 + 비superuser 1건 + `scripts/age_bench.py`(apache/age:release_PG17_1.7.0) | **PASS** 6/6, p95 ≤ 7.51ms |
+| V4 | AGE 실제 DB 동등성(G1·G2)·권한 구조·지연(G3) | `test_age.py` 실DB 5건 + 비superuser 1건 + `scripts/age_bench.py`(apache/age:release_PG17_1.7.0) | **PASS** 6/6, p95 ≤ 8.26ms |
 | V5 | 인프라 정적 규칙(키·비밀번호 인증 끔, ID↔서비스 계정, 최소 권한, 서브넷 권한, 예산, AGE 설정을 덮어쓰지 않음) | `test_azure_platform.py` 14건(`kubectl kustomize` 실제 렌더 포함) | PASS 14/14 |
 | V6 | Spring 의존성·전체 시험 | `gradlew test`(Testcontainers) | PASS catalog 68/68 · chat 61/61 |
 | V7a | Bicep 컴파일 | `az bicep build`(Bicep 0.49.2) | **PASS**(경고 1 → 수정, 재빌드 경고 0) |
