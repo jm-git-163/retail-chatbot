@@ -19,6 +19,48 @@ configMapGenerator:
 generatorOptions:
   disableNameSuffixHash: true
 patches:
+  # ⑥ CPU 예약 줄이기(2026-11-27 배포 3회차): D2as_v5 2대의 할당 가능 CPU 는 AKS 관리 애드온(앱 라우팅 NGINX 500m×2, 모니터링 등)이
+  #    대부분 예약해 retrieval-service 가 Insufficient cpu 로 Pending → 실제 사용량이 적은 앱 4개의 요청을 100m → 50m(한도는 그대로)
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: agent-orchestrator, namespace: app }
+      spec:
+        template:
+          spec:
+            containers:
+              - name: agent-orchestrator
+                resources: { requests: { cpu: 50m } }
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: api-gateway, namespace: app }
+      spec:
+        template:
+          spec:
+            containers:
+              - name: api-gateway
+                resources: { requests: { cpu: 50m } }
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: catalog-service, namespace: app }
+      spec:
+        template:
+          spec:
+            containers:
+              - name: catalog-service
+                resources: { requests: { cpu: 50m } }
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: chat-service, namespace: app }
+      spec:
+        template:
+          spec:
+            containers:
+              - name: chat-service
+                resources: { requests: { cpu: 50m } }
   # ① 데이터 계층 4종(관리형으로 이전) + ③ 로컬 시드 Job 삭제 — 한 파일에 여러 문서로 두면 kustomize 가 멈춰서(v5.x 패닉) 하나씩 둔다
   - patch: |-
       $patch: delete
