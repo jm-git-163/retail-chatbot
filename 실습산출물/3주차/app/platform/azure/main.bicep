@@ -21,6 +21,10 @@ param adminPrincipalType string = 'User'
 param aksNodeVmSize string = 'Standard_D2as_v5'
 @minValue(1)
 param aksNodeCount int = 2
+@description('PostgreSQL 크기. Azure in Open 구독은 koreacentral 에서 Burstable(B1ms)이 막혀 있음(2026-11-27 배포 1회차 SkuNotAvailable) → 일반 등급 D2ds_v4')
+param pgSkuName string = 'Standard_D2ds_v4'
+@allowed(['Burstable', 'GeneralPurpose', 'MemoryOptimized'])
+param pgTier string = 'GeneralPurpose'
 param kubernetesVersion string = '1.33'
 param chatModelName string = 'gpt-4.1-mini'     // 확인 필요: 지역별 모델·버전 제공 여부(배포 전 az cognitiveservices model list)
 param chatModelVersion string = '2025-04-14'
@@ -260,7 +264,7 @@ resource pg 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = {
   name: names.pg
   location: location
   tags: tags
-  sku: { name: 'Standard_B1ms', tier: 'Burstable' }
+  sku: { name: pgSkuName, tier: pgTier }
   properties: {
     version: '17'
     storage: { storageSizeGB: 32, autoGrow: 'Enabled' }
