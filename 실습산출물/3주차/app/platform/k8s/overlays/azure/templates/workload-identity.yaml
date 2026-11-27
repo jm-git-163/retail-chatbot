@@ -14,7 +14,7 @@ spec:
           env:
             - { name: NEO4J_PASSWORD, $patch: delete }
             - { name: SEARCH_BACKEND, value: azure }
-            - { name: HYBRID_MODE, value: native }
+            - { name: HYBRID_MODE, value: split }   # native 는 검색기별 순위가 null → agent 의 FAQ 관련도 검사(tbd06)가 늘 실패(배포 3회차 실측). split = 로컬과 같은 순위 보존
             - { name: AZURE_SEARCH_ENDPOINT, value: "${SEARCH_ENDPOINT}" }
             - { name: AZURE_SEARCH_INDEX, value: kb-v1 }
             - { name: GRAPH_BACKEND, value: age }

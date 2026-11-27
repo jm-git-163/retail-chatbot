@@ -101,7 +101,7 @@ def test_retrieval_and_ingest_env(rendered):
     for e in (r, j):
         assert e["SEARCH_BACKEND"] == "azure" and e["GRAPH_BACKEND"] == "age" and e["PG_AUTH"] == "entra"
         assert e["PGSSLMODE"] == "require" and e["AZURE_SEARCH_ENDPOINT"].startswith("https://")
-    assert r["INGEST_ENABLED"] == "false" and r["HYBRID_MODE"] == "native"
+    assert r["INGEST_ENABLED"] == "false" and r["HYBRID_MODE"] == "split"  # native 는 rank null → agent tbd06 실패(배포 3회차)
     assert r["AZURE_SEARCH_MANAGE_SCHEMA"] == j["AZURE_SEARCH_MANAGE_SCHEMA"] == "false"
     assert j["AGE_READER_ROLE"] == "id-retail-retrieval" and "AGE_READER_ROLE" not in r
     assert r["PGUSER"] == "id-retail-retrieval" and j["PGUSER"] == "id-retail-ingest"
