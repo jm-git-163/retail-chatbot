@@ -10,7 +10,9 @@ C-1~C-4 보류는 툴을 다시 부르지 않는다(state.retrieved 재사용). 
 from __future__ import annotations
 
 import asyncio
+import difflib
 import logging
+import re
 import time
 from typing import Any, Literal
 
@@ -31,6 +33,31 @@ LEAK = prompt_fragments(GENERATION_RULES)
 from .search import run_search_stage
 
 logger = logging.getLogger("agent.worker")
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[\s.,!?·'\"()\[\]{}~…:;-]+", "", s)
+
+
+def is_near_duplicate(text: str, sent: set[str] | list[str], ratio: float = 0.85) -> bool:
+    """이미 보낸 문장과 같은 말인가 — 공백·문장부호를 빼고, 한쪽이 다른 쪽에 통째로 들어 있거나(10자 이상)
+    글자 유사도가 ratio 이상이면 같은 말로 본다. 재생성(critic 되돌림) 때 모델이 표현만 바꿔 같은 문장을
+    다시 쓰는 문제(배포 실측: '반품 시 …지참해야 합니다' 3회 반복) 대응."""
+    a = _norm(text)
+    if not a:
+        return True
+    for s in sent:
+        b = _norm(s)
+        if not b:
+            continue
+        if a == b:
+            return True
+        short, long_ = (a, b) if len(a) <= len(b) else (b, a)
+        if len(short) >= 10 and short in long_:
+            return True
+        if difflib.SequenceMatcher(None, a, b).ratio() >= ratio:
+            return True
+    return False
 
 
 def emit(ev: dict) -> None:
@@ -148,8 +175,8 @@ def sentence_worker(name: str):
             def handle(sentence: str) -> None:
                 nonlocal idx
                 v = check_unit(sentence, gc)
-                if not v.text or v.text in gc.sent_texts:
-                    return                              # 이어 쓰기에서 이미 보낸 문장을 반복하면 버린다
+                if not v.text or is_near_duplicate(v.text, gc.sent_texts):
+                    return                              # 이어 쓰기에서 이미 보낸 문장(표현만 바꾼 것 포함)을 반복하면 버린다
                 uid = f"{name}-p{loop}-u{idx}"
                 idx += 1
                 if v.ok:
