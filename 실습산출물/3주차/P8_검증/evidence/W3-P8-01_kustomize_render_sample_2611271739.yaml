@@ -1,0 +1,717 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: app
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  annotations:
+    azure.workload.identity/client-id: 11111111-0000-0000-0000-000000000005
+  name: ai-gateway
+  namespace: ai
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  annotations:
+    azure.workload.identity/client-id: 11111111-0000-0000-0000-000000000004
+  name: catalog-service
+  namespace: app
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  annotations:
+    azure.workload.identity/client-id: 11111111-0000-0000-0000-000000000003
+  name: chat-service
+  namespace: app
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  annotations:
+    azure.workload.identity/client-id: 11111111-0000-0000-0000-000000000002
+  name: retrieval-ingest
+  namespace: app
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  annotations:
+    azure.workload.identity/client-id: 11111111-0000-0000-0000-000000000001
+  name: retrieval-service
+  namespace: app
+---
+apiVersion: v1
+data:
+  config.yaml: "# W3-P4-04 ai-gateway(LiteLLM) Azure 설정 — 별칭(chat-small·chat-large·embed)은
+    로컬과 같다 → 앱 코드·설정 변경 없음.\r\n# 인증: Entra 토큰(키 없음). enable_azure_ad_token_refresh
+    가 서비스 주체 환경 변수 → DefaultAzureCredential 순으로 토큰을 받는다\r\n#   (docs.litellm.ai/docs/providers/azure,
+    2026-11-27 확인). 확인 필요: 문서가 '워크로드 ID'를 직접 언급하지는 않음 —\r\n#   웹훅이 넣는 AZURE_CLIENT_ID·AZURE_FEDERATED_TOKEN_FILE
+    을 DefaultAzureCredential 이 읽는 것은 azure-identity 동작(배포 후 live_check 로 확인).\r\n#
+    임베딩: text-embedding-3-large 를 dimensions=1024 로 — AI Search 벡터 필드·기존 계약(EMBED_DIM
+    1024)과 같게.\r\nmodel_list:\r\n  - model_name: chat-small\r\n    litellm_params:\r\n
+    \     model: azure/chat\r\n      api_base: os.environ/AZURE_API_BASE\r\n      api_version:
+    \"2024-10-21\"\r\n      timeout: 20\r\n  - model_name: chat-large\r\n    litellm_params:\r\n
+    \     model: azure/chat\r\n      api_base: os.environ/AZURE_API_BASE\r\n      api_version:
+    \"2024-10-21\"\r\n      timeout: 40\r\n  - model_name: embed\r\n    litellm_params:\r\n
+    \     model: azure/embed\r\n      api_base: os.environ/AZURE_API_BASE\r\n      api_version:
+    \"2024-10-21\"\r\n      dimensions: 1024\r\n      timeout: 4\r\n    model_info:\r\n
+    \     mode: embedding\r\n\r\nrouter_settings:\r\n  fallbacks: [{\"chat-large\":
+    [\"chat-small\"]}]\r\n  timeout: 60\r\n\r\nlitellm_settings:\r\n  num_retries:
+    0\r\n  json_logs: true\r\n  enable_azure_ad_token_refresh: true\r\n\r\ngeneral_settings:\r\n
+    \ master_key: os.environ/LITELLM_MASTER_KEY\r\n"
+kind: ConfigMap
+metadata:
+  name: litellm-config
+  namespace: ai
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-gateway
+  namespace: ai
+spec:
+  ports:
+  - name: http
+    port: 4000
+    targetPort: 4000
+  selector:
+    app: ai-gateway
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-orchestrator
+  namespace: app
+spec:
+  ports:
+  - name: http
+    port: 8090
+    targetPort: 8090
+  selector:
+    app: agent-orchestrator
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-gateway
+  namespace: app
+spec:
+  ports:
+  - name: http
+    port: 8080
+    targetPort: 8080
+  selector:
+    app: api-gateway
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog-service
+  namespace: app
+spec:
+  ports:
+  - name: http
+    port: 8082
+    targetPort: 8082
+  selector:
+    app: catalog-service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chat-service
+  namespace: app
+spec:
+  ports:
+  - name: http
+    port: 8081
+    targetPort: 8081
+  selector:
+    app: chat-service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: retrieval-service
+  namespace: app
+spec:
+  ports:
+  - name: http
+    port: 8091
+    targetPort: 8091
+  selector:
+    app: retrieval-service
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: app
+spec:
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+  selector:
+    app: web
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-gateway
+  namespace: ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-gateway
+  template:
+    metadata:
+      labels:
+        app: ai-gateway
+        azure.workload.identity/use: "true"
+    spec:
+      containers:
+      - args:
+        - --config
+        - /app/config/config.yaml
+        - --port
+        - "4000"
+        env:
+        - name: AZURE_API_BASE
+          value: https://aoai-retail-sample.openai.azure.com
+        - name: LITELLM_MASTER_KEY
+          valueFrom:
+            secretKeyRef:
+              key: LITELLM_MASTER_KEY
+              name: retail-secrets
+        image: ghcr.io/berriai/litellm:v1.108.8
+        livenessProbe:
+          httpGet:
+            path: /health/liveliness
+            port: 4000
+          initialDelaySeconds: 60
+          periodSeconds: 20
+          timeoutSeconds: 5
+        name: litellm
+        ports:
+        - containerPort: 4000
+        readinessProbe:
+          httpGet:
+            path: /health/readiness
+            port: 4000
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          timeoutSeconds: 5
+        resources:
+          limits:
+            memory: 1Gi
+          requests:
+            cpu: 200m
+            memory: 512Mi
+        volumeMounts:
+        - mountPath: /mnt/kv
+          name: kv
+          readOnly: true
+        - mountPath: /app/config
+          name: config
+      serviceAccountName: ai-gateway
+      volumes:
+      - csi:
+          driver: secrets-store.csi.k8s.io
+          readOnly: true
+          volumeAttributes:
+            secretProviderClass: retail-kv
+        name: kv
+      - configMap:
+          name: litellm-config
+        name: config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-orchestrator
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-orchestrator
+  template:
+    metadata:
+      labels:
+        app: agent-orchestrator
+    spec:
+      containers:
+      - env:
+        - name: AI_GATEWAY_URL
+          value: http://ai-gateway.ai.svc.cluster.local:4000
+        - name: LITELLM_MASTER_KEY
+          valueFrom:
+            secretKeyRef:
+              key: LITELLM_MASTER_KEY
+              name: retail-secrets
+        - name: RETRIEVAL_URL
+          value: http://retrieval-service.app.svc.cluster.local:8091
+        - name: CATALOG_URL
+          value: http://catalog-service.app.svc.cluster.local:8082
+        image: acrretailsample.azurecr.io/retail/agent-orchestrator:abc1234
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          initialDelaySeconds: 30
+          periodSeconds: 20
+          tcpSocket:
+            port: 8090
+        name: agent-orchestrator
+        ports:
+        - containerPort: 8090
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8090
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+        resources:
+          limits:
+            memory: 768Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-gateway
+  template:
+    metadata:
+      labels:
+        app: api-gateway
+    spec:
+      containers:
+      - env:
+        - name: SERVER_PORT
+          value: "8080"
+        - name: CHAT_SERVICE_URL
+          value: http://chat-service.app.svc.cluster.local:8081
+        - name: CATALOG_SERVICE_URL
+          value: http://catalog-service.app.svc.cluster.local:8082
+        - name: JAVA_TOOL_OPTIONS
+          value: -XX:MaxRAMPercentage=75
+        image: acrretailsample.azurecr.io/retail/api-gateway:abc1234
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8080
+          initialDelaySeconds: 60
+          periodSeconds: 20
+        name: api-gateway
+        ports:
+        - containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 5
+        resources:
+          limits:
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-service
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog-service
+  template:
+    metadata:
+      labels:
+        app: catalog-service
+        azure.workload.identity/use: "true"
+    spec:
+      containers:
+      - env:
+        - name: DB_URL
+          value: jdbc:postgresql://psql-retail-sample.postgres.database.azure.com:5432/retail?sslmode=require&authenticationPluginClassName=com.azure.identity.extensions.jdbc.postgresql.AzurePostgresqlAuthenticationPlugin
+        - name: DB_USER
+          value: id-retail-catalog
+        - name: SERVER_PORT
+          value: "8082"
+        - name: SEED_ON_START
+          value: "true"
+        - name: JAVA_TOOL_OPTIONS
+          value: -XX:MaxRAMPercentage=75
+        image: acrretailsample.azurecr.io/retail/catalog-service:abc1234
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8082
+          initialDelaySeconds: 120
+          periodSeconds: 20
+        name: catalog-service
+        ports:
+        - containerPort: 8082
+        readinessProbe:
+          failureThreshold: 24
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8082
+          initialDelaySeconds: 20
+          periodSeconds: 5
+        resources:
+          limits:
+            memory: 640Mi
+          requests:
+            cpu: 100m
+            memory: 320Mi
+      serviceAccountName: catalog-service
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chat-service
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chat-service
+  template:
+    metadata:
+      labels:
+        app: chat-service
+        azure.workload.identity/use: "true"
+    spec:
+      containers:
+      - env:
+        - name: DB_URL
+          value: jdbc:postgresql://psql-retail-sample.postgres.database.azure.com:5432/retail?sslmode=require&authenticationPluginClassName=com.azure.identity.extensions.jdbc.postgresql.AzurePostgresqlAuthenticationPlugin
+        - name: DB_USER
+          value: id-retail-chat
+        - name: SERVER_PORT
+          value: "8081"
+        - name: AGENT_ORCHESTRATOR_URL
+          value: http://agent-orchestrator.app.svc.cluster.local:8090
+        - name: AI_GATEWAY_URL
+          value: http://ai-gateway.ai.svc.cluster.local:4000
+        - name: LITELLM_MASTER_KEY
+          valueFrom:
+            secretKeyRef:
+              key: LITELLM_MASTER_KEY
+              name: retail-secrets
+        - name: CHAT_STREAM_DEADLINE
+          value: 90s
+        - name: JAVA_TOOL_OPTIONS
+          value: -XX:MaxRAMPercentage=75
+        image: acrretailsample.azurecr.io/retail/chat-service:abc1234
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8081
+          initialDelaySeconds: 120
+          periodSeconds: 20
+        name: chat-service
+        ports:
+        - containerPort: 8081
+        readinessProbe:
+          failureThreshold: 24
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8081
+          initialDelaySeconds: 20
+          periodSeconds: 5
+        resources:
+          limits:
+            memory: 768Mi
+          requests:
+            cpu: 100m
+            memory: 384Mi
+      serviceAccountName: chat-service
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: retrieval-service
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: retrieval-service
+  template:
+    metadata:
+      labels:
+        app: retrieval-service
+        azure.workload.identity/use: "true"
+    spec:
+      containers:
+      - env:
+        - name: SEARCH_BACKEND
+          value: azure
+        - name: HYBRID_MODE
+          value: native
+        - name: AZURE_SEARCH_ENDPOINT
+          value: https://srch-retail-sample.search.windows.net
+        - name: AZURE_SEARCH_INDEX
+          value: kb-v1
+        - name: GRAPH_BACKEND
+          value: age
+        - name: PGHOST
+          value: psql-retail-sample.postgres.database.azure.com
+        - name: PGDATABASE
+          value: retail
+        - name: PGUSER
+          value: id-retail-retrieval
+        - name: PG_AUTH
+          value: entra
+        - name: PGSSLMODE
+          value: require
+        - name: INGEST_ENABLED
+          value: "false"
+        - name: AZURE_SEARCH_MANAGE_SCHEMA
+          value: "false"
+        - name: AI_GATEWAY_URL
+          value: http://ai-gateway.ai.svc.cluster.local:4000
+        - name: LITELLM_MASTER_KEY
+          valueFrom:
+            secretKeyRef:
+              key: LITELLM_MASTER_KEY
+              name: retail-secrets
+        - name: ES_URL
+          value: http://elasticsearch.data.svc.cluster.local:9200
+        - name: QDRANT_URL
+          value: http://qdrant.data.svc.cluster.local:6333
+        - name: NEO4J_URI
+          value: bolt://neo4j.data.svc.cluster.local:7687
+        - name: NEO4J_USER
+          value: neo4j
+        image: acrretailsample.azurecr.io/retail/retrieval-service:abc1234
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          initialDelaySeconds: 30
+          periodSeconds: 20
+          tcpSocket:
+            port: 8091
+        name: retrieval-service
+        ports:
+        - containerPort: 8091
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8091
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          limits:
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 192Mi
+        volumeMounts:
+        - mountPath: /mnt/kv
+          name: kv
+          readOnly: true
+      serviceAccountName: retrieval-service
+      volumes:
+      - csi:
+          driver: secrets-store.csi.k8s.io
+          readOnly: true
+          volumeAttributes:
+            secretProviderClass: retail-kv
+        name: kv
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - image: acrretailsample.azurecr.io/retail/web:abc1234
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 20
+        name: web
+        ports:
+        - containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 2
+          periodSeconds: 5
+        resources:
+          limits:
+            memory: 64Mi
+          requests:
+            cpu: 20m
+            memory: 32Mi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: retrieval-ingest
+  namespace: app
+spec:
+  backoffLimit: 6
+  template:
+    metadata:
+      labels:
+        azure.workload.identity/use: "true"
+    spec:
+      containers:
+      - command:
+        - python
+        - -m
+        - retrieval_service.ingest_cli
+        env:
+        - name: AI_GATEWAY_URL
+          value: http://ai-gateway.ai.svc.cluster.local:4000
+        - name: LITELLM_MASTER_KEY
+          valueFrom:
+            secretKeyRef:
+              key: LITELLM_MASTER_KEY
+              name: retail-secrets
+        - name: SEARCH_BACKEND
+          value: azure
+        - name: AZURE_SEARCH_ENDPOINT
+          value: https://srch-retail-sample.search.windows.net
+        - name: AZURE_SEARCH_INDEX
+          value: kb-v1
+        - name: GRAPH_BACKEND
+          value: age
+        - name: PGHOST
+          value: psql-retail-sample.postgres.database.azure.com
+        - name: PGDATABASE
+          value: retail
+        - name: PGUSER
+          value: id-retail-ingest
+        - name: PG_AUTH
+          value: entra
+        - name: PGSSLMODE
+          value: require
+        - name: INGEST_EMBED_TIMEOUT_S
+          value: "120"
+        - name: AZURE_SEARCH_MANAGE_SCHEMA
+          value: "false"
+        - name: AGE_READER_ROLE
+          value: id-retail-retrieval
+        image: acrretailsample.azurecr.io/retail/retrieval-service:abc1234
+        name: ingest
+        resources:
+          limits:
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+      restartPolicy: OnFailure
+      serviceAccountName: retrieval-ingest
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: retail
+  namespace: app
+spec:
+  ingressClassName: webapprouting.kubernetes.azure.com
+  rules:
+  - http:
+      paths:
+      - backend:
+          service:
+            name: api-gateway
+            port:
+              number: 8080
+        path: /api
+        pathType: Prefix
+      - backend:
+          service:
+            name: web
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+---
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: retail-kv
+  namespace: ai
+spec:
+  parameters:
+    clientID: 11111111-0000-0000-0000-000000000005
+    keyvaultName: kv-retail-sample
+    objects: |
+      array:
+        - |
+          objectName: LITELLM-MASTER-KEY
+          objectType: secret
+    tenantId: 00000000-0000-0000-0000-000000000000
+  provider: azure
+  secretObjects:
+  - data:
+    - key: LITELLM_MASTER_KEY
+      objectName: LITELLM-MASTER-KEY
+    secretName: retail-secrets
+    type: Opaque
+---
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: retail-kv
+  namespace: app
+spec:
+  parameters:
+    clientID: 11111111-0000-0000-0000-000000000001
+    keyvaultName: kv-retail-sample
+    objects: |
+      array:
+        - |
+          objectName: LITELLM-MASTER-KEY
+          objectType: secret
+    tenantId: 00000000-0000-0000-0000-000000000000
+  provider: azure
+  secretObjects:
+  - data:
+    - key: LITELLM_MASTER_KEY
+      objectName: LITELLM-MASTER-KEY
+    secretName: retail-secrets
+    type: Opaque

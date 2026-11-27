@@ -1,0 +1,8 @@
+﻿context=k3d-retail  powershell=5.1.26100.9818  kubectl=v1.32.2
+PASS | 6단계: Secret·ConfigMap 생성 + Job --dry-run=server | 결과=dry-run
+PASS | 6단계: 토큰 임시 파일이 남지 않음 | 
+PASS | 6단계: 끝난 뒤 토큰 Secret 이 클러스터에 남지 않음 | ops secrets: 
+PASS | 6단계: ConfigMap 내용 = postgres-bootstrap.sql | 2457 chars
+PASS | 6단계: Job 인자 = psql -v 8개 + -f | 
+PASS | 10단계: 프로브 표준 입력 실행 + pass 판정 | hits=1 facts=1
+PASS | 10단계: 한글 질의 왕복(서버가 받은 값 = 원문) | top_hit=온라인에서 산 걸 매장에서 반품

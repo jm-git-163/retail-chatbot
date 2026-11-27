@@ -1,0 +1,17 @@
+{
+  "name": "retail-chatbot-e2e",
+  "private": true,
+  "version": "0.1.0",
+  "description": "W1-P8-01 E2E — 배포된 서비스(Ingress)를 브라우저로 시나리오대로 조작하고 단계마다 캡처한다",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "list": "playwright test --list"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "@types/node": "22.10.5",
+    "typescript": "5.7.3"
+  }
+}

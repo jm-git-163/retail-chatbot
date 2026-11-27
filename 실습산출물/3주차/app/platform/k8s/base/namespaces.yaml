@@ -1,0 +1,15 @@
+# W1-P4-01 네임스페이스: app(서비스) · data(저장소) · ai(ai-gateway)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: app
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: data
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai

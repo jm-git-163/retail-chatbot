@@ -1,0 +1,31 @@
+[project]
+name = "retail-integration-tests"
+version = "0.1.0"
+description = "W1-P5-02 통합 테스트 — W1-P5-01 통합 층 시나리오 25건(서비스 ↔ PostgreSQL·ES·Qdrant·Neo4j·AI Gateway)"
+requires-python = "==3.12.*"
+dependencies = [
+    "elasticsearch==8.15.1",
+    "httpx==0.28.1",
+    "jsonschema==4.26.0",
+    "neo4j==5.28.8",
+    "psycopg[binary]==3.3.9",
+    "pytest==9.1.1",
+    "pyyaml==6.0.3",
+    "qdrant-client==1.12.2",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# 기본 실행 = 비파괴 통합(W1-P5-02). 장애 주입(disruptive)·W1-P7-01 측정(p7)은 -m 으로 따로 고른다(-m 은 뒤에 준 값이 이긴다).
+addopts = "-ra -m \"not disruptive and not p7\""
+junit_family = "xunit1"
+markers = [
+    "offline: 클러스터 없이 도는 검사(시나리오 ID 대조). 환경 변수 불필요",
+    "disruptive: 장애 주입(kubectl scale·rollout·set env). finally 에서 원복. 기본 실행 제외 — test-all.ps1 2단계에서 -m disruptive 로 실행",
+    "p7: 실행 단계 W1-P7-01(성능·복구 측정, TS-CM-25·26). 기본 실행 제외",
+    "needs_kubectl: kubectl 로 로그·상태를 읽는다",
+]

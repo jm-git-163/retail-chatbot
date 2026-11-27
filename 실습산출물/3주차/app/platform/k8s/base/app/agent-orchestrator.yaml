@@ -1,0 +1,51 @@
+# W1-P7-01 agent-orchestrator(FastAPI + LangGraph, 8090) — 내부 전용. ai-gateway·retrieval·catalog 호출.
+# readiness = /healthz(하위 연결 확인, 의존 서비스가 준비돼야 Ready), liveness = TCP(하위 장애로 재시작하지 않음).
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-orchestrator
+  namespace: app
+spec:
+  selector: { app: agent-orchestrator }
+  ports:
+    - name: http
+      port: 8090
+      targetPort: 8090
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-orchestrator
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: agent-orchestrator }
+  template:
+    metadata:
+      labels: { app: agent-orchestrator }
+    spec:
+      containers:
+        - name: agent-orchestrator
+          image: retail/agent-orchestrator:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8090
+          env:
+            - { name: AI_GATEWAY_URL, value: "http://ai-gateway.ai.svc.cluster.local:4000" }
+            - name: LITELLM_MASTER_KEY
+              valueFrom: { secretKeyRef: { name: retail-secrets, key: LITELLM_MASTER_KEY } }
+            - { name: RETRIEVAL_URL, value: "http://retrieval-service.app.svc.cluster.local:8091" }
+            - { name: CATALOG_URL, value: "http://catalog-service.app.svc.cluster.local:8082" }
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8090 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            tcpSocket: { port: 8090 }
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 768Mi }

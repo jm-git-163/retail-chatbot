@@ -1,0 +1,32 @@
+{
+  "collection_name": "kb_v1",
+  "collection": {
+    "vectors": {
+      "size": 1024,
+      "distance": "Cosine"
+    }
+  },
+  "payload_indexes": [
+    { "field_name": "doc_id",     "field_schema": "keyword" },
+    { "field_name": "doc_type",   "field_schema": "keyword" },
+    { "field_name": "tags",       "field_schema": "keyword" },
+    { "field_name": "product_id", "field_schema": "keyword" },
+    { "field_name": "valid_from", "field_schema": "datetime" }
+  ],
+  "alias": {
+    "actions": [
+      { "create_alias": { "collection_name": "kb_v1", "alias_name": "kb" } }
+    ]
+  },
+  "point_payload_example": {
+    "doc_id": "POL-OMNI",
+    "chunk_id": "POL-OMNI#제1조",
+    "title": "온라인 구매 상품의 매장 반품·교환",
+    "body": "온라인에서 산 상품은 받은 날부터 7일 이내에 전국 모아리빙 매장에서 반품할 수 있다. …",
+    "doc_type": "policy",
+    "source": "모아리빙 고객센터 정책(합성)",
+    "clause_no": "제1조",
+    "valid_from": "2026-03-01T00:00:00+09:00",
+    "tags": ["반품", "교환", "매장", "온라인"]
+  }
+}

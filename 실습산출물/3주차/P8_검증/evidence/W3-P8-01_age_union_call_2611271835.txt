@@ -1,0 +1,48 @@
+# W3-P8-01 UNION·CALL 실측 — apache/age:release_PG17_1.7.0, 2026-11-27T18:35:16+09:00
+## version
+PostgreSQL 17.11 (Debian 17.11-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+## extversion
+1.7.0
+## setup
+LOAD
+NOTICE:  graph "union_probe" has been created
+SET
+ create_graph 
+--------------
+ 
+(1 row)
+
+## UNION (기대: 1, 2 두 행)
+LOAD
+SET
+ a 
+---
+ 1
+ 2
+(2 rows)
+
+## CALL {} (기대: 구문 오류)
+LOAD
+SET
+ERROR:  syntax error at or near "{"
+LINE 1: ...blic; SELECT * FROM cypher('union_probe', $$ CALL { RETURN 1...
+                                                             ^
+## date() (기대: 함수 없음 오류)
+LOAD
+SET
+ERROR:  function date does not exist
+LINE 1: ...er", public; SELECT * FROM cypher('union_probe', $$ RETURN d...
+                                                             ^
+HINT:  If the function is from an external extension, make sure the extension is installed and the function is in the search path.
+## cleanup
+LOAD
+NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to table union_probe._ag_label_vertex
+drop cascades to table union_probe._ag_label_edge
+NOTICE:  graph "union_probe" has been dropped
+SET
+ drop_graph 
+------------
+ 
+(1 row)
+

@@ -1,0 +1,65 @@
+# ai-gateway(LiteLLM proxy v1.108.8) — 별칭 chat-small·chat-large·embed → 호스트 Ollama.
+# ConfigMap litellm-config 는 cluster-up.ps1 가 app/platform/litellm/config.yaml 에서 만든다
+# (kustomize 는 기본 설정에서 kustomization 폴더 밖 파일을 읽지 못하므로).
+# 비밀(LITELLM_MASTER_KEY)과 OLLAMA_BASE_URL 은 Secret retail-secrets(.env)에서 주입.
+# readiness: GET /health/readiness, liveness: GET /health/liveliness (공식 문서 /docs/proxy/health).
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-gateway
+  namespace: ai
+spec:
+  selector: { app: ai-gateway }
+  ports:
+    - name: http
+      port: 4000
+      targetPort: 4000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-gateway
+  namespace: ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: ai-gateway }
+  template:
+    metadata:
+      labels: { app: ai-gateway }
+    spec:
+      containers:
+        - name: litellm
+          image: ghcr.io/berriai/litellm:v1.108.8
+          args: ["--config", "/app/config/config.yaml", "--port", "4000"]
+          ports:
+            - containerPort: 4000
+          env:
+            - name: LITELLM_MASTER_KEY
+              valueFrom: { secretKeyRef: { name: retail-secrets, key: LITELLM_MASTER_KEY } }
+            - name: OLLAMA_BASE_URL
+              valueFrom: { secretKeyRef: { name: retail-secrets, key: OLLAMA_BASE_URL } }
+          readinessProbe:
+            httpGet:
+              path: /health/readiness
+              port: 4000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health/liveliness
+              port: 4000
+            initialDelaySeconds: 60
+            periodSeconds: 20
+            timeoutSeconds: 5
+          resources:
+            requests: { cpu: 200m, memory: 512Mi }
+            limits: { memory: 1Gi }
+          volumeMounts:
+            - name: config
+              mountPath: /app/config
+      volumes:
+        - name: config
+          configMap:
+            name: litellm-config

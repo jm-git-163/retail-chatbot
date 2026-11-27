@@ -1,0 +1,17 @@
+{
+  "aksName": {"type": "String", "value": "aks-retail"},
+  "acrLoginServer": {"type": "String", "value": "acrretailsample.azurecr.io"},
+  "searchEndpoint": {"type": "String", "value": "https://srch-retail-sample.search.windows.net"},
+  "pgHost": {"type": "String", "value": "psql-retail-sample.postgres.database.azure.com"},
+  "pgName": {"type": "String", "value": "psql-retail-sample"},
+  "aoaiEndpoint": {"type": "String", "value": "https://aoai-retail-sample.openai.azure.com/"},
+  "keyVaultName": {"type": "String", "value": "kv-retail-sample"},
+  "tenantId": {"type": "String", "value": "00000000-0000-0000-0000-000000000000"},
+  "oidcIssuer": {"type": "String", "value": "https://koreacentral.oic.prod-aks.azure.com/sample/"},
+  "identities": {"type": "Object", "value": {
+    "retrieval": {"clientId": "11111111-0000-0000-0000-000000000001", "principalId": "p1", "name": "id-retail-retrieval"},
+    "ingest": {"clientId": "11111111-0000-0000-0000-000000000002", "principalId": "p2", "name": "id-retail-ingest"},
+    "chat": {"clientId": "11111111-0000-0000-0000-000000000003", "principalId": "p3", "name": "id-retail-chat"},
+    "catalog": {"clientId": "11111111-0000-0000-0000-000000000004", "principalId": "p4", "name": "id-retail-catalog"},
+    "gateway": {"clientId": "11111111-0000-0000-0000-000000000005", "principalId": "p5", "name": "id-retail-gateway"}}}
+}

@@ -1,0 +1,65 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.1.2'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.moa.retail'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-flyway'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.flywaydb:flyway-database-postgresql'
+	// springdoc 3.2.0 은 spring-boot 4.1.2 를 parent 로 빌드됨(maven central pom 확인). UI 없이 /v3/api-docs 만 노출
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-api:3.2.0'
+	runtimeOnly 'org.postgresql:postgresql'
+	// W3-P4-03 Azure: Entra 토큰을 비밀번호 대신 쓰는 JDBC 인증 플러그인(코드 변경 없음, DB_URL 에 authenticationPluginClassName 만 붙인다).
+	// 워크로드 ID 환경 변수(AZURE_CLIENT_ID·AZURE_FEDERATED_TOKEN_FILE)를 DefaultAzureCredential 이 읽는다. 로컬(비밀번호)에서는 쓰이지 않는다.
+	runtimeOnly 'com.azure:azure-identity-extensions:1.3.1'
+	testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-flyway-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+	testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+	testImplementation 'org.testcontainers:testcontainers-postgresql'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// 시드 정본(app/data/seed)을 jar 안 classpath:seed/ 로 복사한다(읽기만, 사본을 저장소에 두지 않음).
+// SEED_DIR 이 없으면 이 내장본을 쓰므로 jar 하나로 저장소 밖에서도 적재할 수 있다.
+def seedSrc = file('../../data/seed')
+tasks.named('processResources') {
+	inputs.dir(seedSrc)
+	from(seedSrc) {
+		include '*.json'
+		into 'seed'
+	}
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+	// 테스트가 시드 정본 파일을 직접 읽어 기대값을 계산하는 위치(앱의 SEED_DIR 로도 같은 폴더를 준다)
+	systemProperty 'test.seed.dir', seedSrc.absolutePath
+	// 계약 정본(통합 대조용, 읽기만)
+	systemProperty 'test.contract.file', file('../../../P3_설계/api/catalog.yaml').absolutePath
+	testLogging {
+		events 'failed'
+		exceptionFormat 'full'
+	}
+}

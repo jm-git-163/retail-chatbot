@@ -1,0 +1,2 @@
+{"product_promotions": {"n": 600, "p50_ms": 0.99, "p95_ms": 1.35, "max_ms": 353.46}, "category_promotions": {"n": 120, "p50_ms": 1.65, "p95_ms": 2.46, "max_ms": 3.29}, "product_co_purchase": {"n": 600, "p50_ms": 6.31, "p95_ms": 7.89, "max_ms": 24.57}, "brand_stores": {"n": 100, "p50_ms": 0.83, "p95_ms": 1.46, "max_ms": 2.88}}
+image apache/age:release_PG17_1.7.0 (PostgreSQL 17.11, AGE 1.7.0)

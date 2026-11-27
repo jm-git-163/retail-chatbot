@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 형태 4: Playwright — 루트 testsuites(time) > spec 파일별 testsuite. 손계산: 총 2 · 통과 2 · 소요 12.345(루트 time) -->
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="12.345">
+<testsuite name="chat.spec.ts" timestamp="2026-11-15T00:01:00.000Z" hostname="chromium" tests="2" failures="0" skipped="0" time="12" errors="0">
+<testcase name="S1 › TS-S1-01 린넨 셔츠 추천 → 추천 카드" classname="chat.spec.ts" time="10">
+</testcase>
+<testcase name="S1 › TS-S1-06 조건 불일치 → 없음 안내" classname="chat.spec.ts" time="2">
+</testcase>
+</testsuite>
+</testsuites>

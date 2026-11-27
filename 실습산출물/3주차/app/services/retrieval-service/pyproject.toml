@@ -1,0 +1,31 @@
+[project]
+name = "retrieval-service"
+version = "0.1.0"
+description = "W1-P4-03 retrieval-service — Hybrid RAG(ES BM25 + Qdrant 벡터, RRF) + Graph RAG(Neo4j 템플릿) + 시드 색인"
+requires-python = "==3.12.*"
+dependencies = [
+    "azure-identity==1.27.0",
+    "elasticsearch[async]==8.15.1",
+    "fastapi==0.162.0",
+    "httpx==0.28.1",
+    "neo4j==5.28.8",
+    "psycopg[binary]==3.3.9",
+    "pydantic==2.14.1",
+    "qdrant-client==1.12.2",
+    "uvicorn==0.54.0",
+]
+
+[build-system]
+requires = ["uv_build==0.12.12"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "jsonschema==4.26.0",
+    "pytest==9.1.1",
+    "pyyaml==6.0.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

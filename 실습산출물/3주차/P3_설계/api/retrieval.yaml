@@ -1,0 +1,305 @@
+openapi: 3.0.3
+info:
+  title: retrieval-service API
+  version: 0.1.0
+  description: |
+    Hybrid RAG(Elasticsearch BM25·nori + Qdrant 벡터, RRF k=60)와 Graph RAG(Neo4j) — **클러스터 내부 전용**(api-gateway 라우트 없음).
+    호출자: agent-orchestrator. 관련 요구: FR-01·04·05·07·08·09, NFR-08. 결정 근거: ADR-002, ADR-003.
+  license:
+    name: Internal (training)
+    url: https://example.invalid/license
+servers:
+  - url: http://retrieval-service.app:8091
+    description: 클러스터 내부 주소
+security: []
+tags:
+  - name: search
+    description: 검색
+  - name: ingest
+    description: 색인
+  - name: ops
+    description: 운영
+paths:
+  /search/hybrid:
+    post:
+      tags: [search]
+      operationId: searchHybrid
+      summary: BM25 top-N + 벡터 top-N → RRF 융합 → top_k
+      description: score = Σ 1/(k + rank), k = 60. embed 실패 시 BM25만으로 응답하고 degraded=true.
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HybridRequest'
+            example:
+              query: 온라인에서 산 걸 매장에서 반품할 수 있어?
+              top_k: 5
+              filters:
+                doc_type: policy
+      responses:
+        '200':
+          description: 융합 결과
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HybridResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /search/graph:
+    post:
+      tags: [search]
+      operationId: searchGraph
+      summary: 질문 속 상품·브랜드·카테고리를 찾아 Cypher 템플릿으로 다중 홉 조회
+      description: 템플릿 — 상품→적용 프로모션, 카테고리→적용 프로모션, 상품→함께 구매 추천, 브랜드→취급 매장. at(기본 현재, KST 날짜로 변환) 기준 프로모션 상태를 Fact.properties.status(active·ended·upcoming)로 함께 반환한다(종료도 안내, AC-FR05-2). 템플릿 원문은 app/platform/data/neo4j-queries.cypher.
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GraphRequest'
+            example:
+              query: 린넨 셔츠에 적용되는 프로모션
+      responses:
+        '200':
+          description: 사실 목록과 경로
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /ingest/seed:
+    post:
+      tags: [ingest]
+      operationId: ingestSeed
+      summary: 시드 문서 청킹·임베딩·색인, 관계 MERGE(멱등)
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+      responses:
+        '200':
+          description: 색인 결과
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestResult'
+        '409':
+          description: 이미 색인 작업이 진행 중
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '500':
+          $ref: '#/components/responses/ServerError'
+  /healthz:
+    get:
+      tags: [ops]
+      operationId: healthz
+      summary: 의존 저장소 상태
+      responses:
+        '200':
+          description: 정상
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+components:
+  parameters:
+    RequestId:
+      name: X-Request-Id
+      in: header
+      required: false
+      schema:
+        type: string
+  responses:
+    BadRequest:
+      description: 잘못된 요청
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unavailable:
+      description: 의존 저장소 사용 불가
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    ServerError:
+      description: 서버 오류
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    DocType:
+      type: string
+      enum: [policy, faq, brand_guide, product]
+    HybridRequest:
+      type: object
+      required: [query]
+      properties:
+        query:
+          type: string
+          minLength: 1
+        top_k:
+          type: integer
+          minimum: 1
+          maximum: 20
+          default: 5
+        candidates:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+          description: 각 검색기에서 가져올 top-N
+        filters:
+          type: object
+          properties:
+            doc_type:
+              $ref: '#/components/schemas/DocType'
+            tags:
+              type: array
+              items:
+                type: string
+    Hit:
+      type: object
+      required: [doc_id, title, snippet, score, source]
+      properties:
+        doc_id:
+          type: string
+          description: 문서·조항 ID(citation id로 그대로 쓴다)
+        chunk_id:
+          type: string
+        title:
+          type: string
+        snippet:
+          type: string
+        score:
+          type: number
+          format: double
+          description: RRF 점수
+        bm25_rank:
+          type: integer
+          nullable: true
+        vector_rank:
+          type: integer
+          nullable: true
+        source:
+          type: string
+          description: 문서명·조항 번호
+        doc_type:
+          $ref: '#/components/schemas/DocType'
+    HybridResponse:
+      type: object
+      required: [hits, degraded]
+      properties:
+        hits:
+          type: array
+          items:
+            $ref: '#/components/schemas/Hit'
+        degraded:
+          type: boolean
+          description: 벡터 검색을 못 해 BM25만 쓴 경우 true
+    GraphRequest:
+      type: object
+      required: [query]
+      properties:
+        query:
+          type: string
+          minLength: 1
+        at:
+          type: string
+          format: date-time
+    Fact:
+      type: object
+      required: [subject, relation, object, path]
+      properties:
+        subject:
+          type: string
+          example: P-1023
+        relation:
+          type: string
+          example: APPLIES_TO
+        object:
+          type: string
+          example: PR-2026-07
+        path:
+          type: array
+          items:
+            type: string
+          example: ['(Promotion PR-2026-07)', '-[:APPLIES_TO]->', '(Category 셔츠)', '<-[:IN_CATEGORY]-', '(Product P-1023)']
+          description: 첫 경로. 같은 사실에 경로가 여럿이면(직접 + 카테고리 경유) 전부를 properties.paths 에 둔다
+        properties:
+          type: object
+          additionalProperties: true
+          description: '템플릿 반환 열. 프로모션 템플릿(product_promotions·category_promotions) — status(active·ended·upcoming), starts_on, ends_on(date), channel, stackable, paths(직접·카테고리 경유 경로 전부, 각 원소는 path 형식). category_promotions 는 scopes(category·product) 추가. product_co_purchase — name, price. brand_stores — name, product_ids'
+    GraphResponse:
+      type: object
+      required: [entities, facts, template]
+      properties:
+        entities:
+          type: array
+          description: 질문에서 찾은 이름과 노드 ID
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              label:
+                type: string
+              id:
+                type: string
+        template:
+          type: string
+          enum: [product_promotions, category_promotions, product_co_purchase, brand_stores, none]
+        facts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+    IngestResult:
+      type: object
+      required: [documents, chunks, es_indexed, qdrant_upserted, graph_merged]
+      properties:
+        documents:
+          type: integer
+        chunks:
+          type: integer
+        es_indexed:
+          type: integer
+        qdrant_upserted:
+          type: integer
+        graph_merged:
+          type: integer
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded]
+        elasticsearch:
+          type: string
+        qdrant:
+          type: string
+        neo4j:
+          type: string
+    Problem:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        request_id:
+          type: string

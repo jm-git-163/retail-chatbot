@@ -1,0 +1,91 @@
+# 파드 → Azure 호출 서비스 4종 + ai-gateway: 서비스 계정 지정, 워크로드 ID 레이블(웹훅이 AZURE_* 환경 변수·토큰 파일을 넣음),
+# 비밀번호 환경 변수 삭제($patch: delete), Entra 인증 환경 변수 추가. 컨테이너·env 목록은 name 으로 병합된다(strategic merge).
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: retrieval-service, namespace: app }
+spec:
+  template:
+    metadata:
+      labels: { azure.workload.identity/use: "true" }
+    spec:
+      serviceAccountName: retrieval-service
+      containers:
+        - name: retrieval-service
+          env:
+            - { name: NEO4J_PASSWORD, $patch: delete }
+            - { name: SEARCH_BACKEND, value: azure }
+            - { name: HYBRID_MODE, value: native }
+            - { name: AZURE_SEARCH_ENDPOINT, value: "${SEARCH_ENDPOINT}" }
+            - { name: AZURE_SEARCH_INDEX, value: kb-v1 }
+            - { name: GRAPH_BACKEND, value: age }
+            - { name: PGHOST, value: "${PG_HOST}" }
+            - { name: PGDATABASE, value: retail }
+            - { name: PGUSER, value: "${RETRIEVAL_NAME}" }
+            - { name: PG_AUTH, value: entra }
+            - { name: PGSSLMODE, value: require }
+            - { name: INGEST_ENABLED, value: "false" }
+            - { name: AZURE_SEARCH_MANAGE_SCHEMA, value: "false" }
+          volumeMounts:
+            - { name: kv, mountPath: /mnt/kv, readOnly: true }
+      volumes:
+        - name: kv
+          csi: { driver: secrets-store.csi.k8s.io, readOnly: true, volumeAttributes: { secretProviderClass: retail-kv } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: chat-service, namespace: app }
+spec:
+  template:
+    metadata:
+      labels: { azure.workload.identity/use: "true" }
+    spec:
+      serviceAccountName: chat-service
+      containers:
+        - name: chat-service
+          env:
+            - { name: DB_PASSWORD, $patch: delete }
+            # JDBC 인증 플러그인이 워크로드 ID 토큰을 비밀번호로 쓴다(azure-identity-extensions, 코드 변경 없음)
+            - name: DB_URL
+              value: "jdbc:postgresql://${PG_HOST}:5432/retail?sslmode=require&authenticationPluginClassName=com.azure.identity.extensions.jdbc.postgresql.AzurePostgresqlAuthenticationPlugin"
+            - name: DB_USER
+              value: "${CHAT_NAME}"
+              valueFrom: null
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: catalog-service, namespace: app }
+spec:
+  template:
+    metadata:
+      labels: { azure.workload.identity/use: "true" }
+    spec:
+      serviceAccountName: catalog-service
+      containers:
+        - name: catalog-service
+          env:
+            - { name: DB_PASSWORD, $patch: delete }
+            - name: DB_URL
+              value: "jdbc:postgresql://${PG_HOST}:5432/retail?sslmode=require&authenticationPluginClassName=com.azure.identity.extensions.jdbc.postgresql.AzurePostgresqlAuthenticationPlugin"
+            - name: DB_USER
+              value: "${CATALOG_NAME}"
+              valueFrom: null
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: ai-gateway, namespace: ai }
+spec:
+  template:
+    metadata:
+      labels: { azure.workload.identity/use: "true" }
+    spec:
+      serviceAccountName: ai-gateway
+      containers:
+        - name: litellm
+          env:
+            - { name: OLLAMA_BASE_URL, $patch: delete }
+            - { name: AZURE_API_BASE, value: "${AOAI_ENDPOINT}" }
+          volumeMounts:
+            - { name: kv, mountPath: /mnt/kv, readOnly: true }
+      volumes:
+        - name: kv
+          csi: { driver: secrets-store.csi.k8s.io, readOnly: true, volumeAttributes: { secretProviderClass: retail-kv } }

@@ -1,0 +1,38 @@
+# W3-P7-01 색인 Job — 쓰기 역할 ID(Search Index Data Contributor + 그래프 소유)로 1회 실행. 인덱스·동의어 맵(스키마)은 배포자가 먼저 만든다.
+# 역할 할당이 퍼지는 데 몇 분 걸릴 수 있어(RBAC 전파) 실패 시 재시도(backoffLimit 6, 지수 대기).
+# 같은 이미지, 진입점만 다르다(python -m retrieval_service.ingest_cli). 멱등(문서 단위 upload·MERGE)이라 다시 돌려도 건수가 같다.
+# 다시 돌리려면(Job 템플릿은 바꿀 수 없는 필드라 지우고 다시): deploy-azure.ps1 이 apply 전에 지운다
+apiVersion: batch/v1
+kind: Job
+metadata: { name: retrieval-ingest, namespace: app }
+spec:
+  backoffLimit: 6
+  template:
+    metadata:
+      labels: { azure.workload.identity/use: "true" }
+    spec:
+      serviceAccountName: retrieval-ingest
+      restartPolicy: OnFailure
+      containers:
+        - name: ingest
+          image: retail/retrieval-service:0.1.0
+          command: ["python", "-m", "retrieval_service.ingest_cli"]
+          env:
+            - { name: AI_GATEWAY_URL, value: "http://ai-gateway.ai.svc.cluster.local:4000" }
+            - name: LITELLM_MASTER_KEY
+              valueFrom: { secretKeyRef: { name: retail-secrets, key: LITELLM_MASTER_KEY } }
+            - { name: SEARCH_BACKEND, value: azure }
+            - { name: AZURE_SEARCH_ENDPOINT, value: "${SEARCH_ENDPOINT}" }
+            - { name: AZURE_SEARCH_INDEX, value: kb-v1 }
+            - { name: GRAPH_BACKEND, value: age }
+            - { name: PGHOST, value: "${PG_HOST}" }
+            - { name: PGDATABASE, value: retail }
+            - { name: PGUSER, value: "${INGEST_NAME}" }
+            - { name: PG_AUTH, value: entra }
+            - { name: PGSSLMODE, value: require }
+            - { name: INGEST_EMBED_TIMEOUT_S, value: "120" }
+            - { name: AZURE_SEARCH_MANAGE_SCHEMA, value: "false" }
+            - { name: AGE_READER_ROLE, value: "${RETRIEVAL_NAME}" }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 512Mi }

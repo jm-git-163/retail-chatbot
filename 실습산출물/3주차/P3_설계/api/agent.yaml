@@ -1,0 +1,135 @@
+openapi: 3.0.3
+info:
+  title: agent-orchestrator API
+  version: 0.1.0
+  description: |
+    LangGraph 멀티에이전트 스트림 — **클러스터 내부 전용**(호출자: chat-service). 이벤트 스키마는 chat.yaml 의 StreamEvent 를 그대로 쓴다.
+    done 의 conversation_id·message_id 는 chat-service가 보강하므로 여기서는 비어 있을 수 있다.
+    관련 요구: FR-01~FR-12·14·17·20. 노드 상세는 W1-P3-04 에이전트 그래프 설계서.
+  license:
+    name: Internal (training)
+    url: https://example.invalid/license
+servers:
+  - url: http://agent-orchestrator.app:8090
+    description: 클러스터 내부 주소
+security: []
+tags:
+  - name: agent
+    description: 에이전트 실행
+  - name: ops
+    description: 운영
+paths:
+  /agent/stream:
+    post:
+      tags: [agent]
+      operationId: streamAgent
+      summary: 질문을 라우팅·처리하고 이벤트를 SSE로 보낸다
+      description: |
+        이벤트 순서와 형식은 chat.yaml StreamEvent 와 같다. 종단 마감 90초(초과 시 error UPSTREAM_TIMEOUT).
+        router(chat-small, user_type 입력) → 워커(검색 단계 chat-small create_agent → 생성 단계 chat-large 게이트) → critic(규칙 C-1~C-5) → responder(done).
+        재생성 상한 — S4 안마다 1회(AC-FR10-2·11-2), S1~S3 합계 2회, 남은 예산 ≥ 25초일 때만(설계서 §6.3, AC 우선).
+      parameters:
+        - name: X-Request-Id
+          in: header
+          required: false
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgentRequest'
+            example:
+              conversation_id: c-01
+              message: 이 셔츠에 적용되는 할인 있어?
+              user_type: customer
+              history:
+                - role: assistant
+                  content: 린넨 레귤러 셔츠(P-1023)를 추천드려요.
+                  product_ids: [P-1023]
+      responses:
+        '200':
+          description: SSE 스트림(data = chat.yaml StreamEvent)
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        '400':
+          description: 잘못된 요청
+          content:
+            application/json:
+              schema:
+                $ref: './chat.yaml#/components/schemas/Problem'
+  /healthz:
+    get:
+      tags: [ops]
+      operationId: agentHealthz
+      summary: 상태(ai-gateway·retrieval·catalog 연결)
+      responses:
+        '200':
+          description: 정상
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [ok, degraded]
+        '503':
+          description: 의존 서비스 사용 불가
+          content:
+            application/json:
+              schema:
+                $ref: './chat.yaml#/components/schemas/Problem'
+components:
+  schemas:
+    AgentRequest:
+      type: object
+      required: [conversation_id, message, user_type]
+      properties:
+        conversation_id:
+          type: string
+        message:
+          type: string
+          minLength: 1
+          description: chat-service가 개인정보를 마스킹한 뒤 전달
+        user_type:
+          $ref: './chat.yaml#/components/schemas/UserType'
+        channel:
+          type: string
+          enum: [instagram, web_banner]
+        tone:
+          type: string
+        length:
+          type: string
+          enum: [short, medium, long]
+        pii_masked:
+          type: boolean
+          default: false
+          description: chat-service가 개인정보를 마스킹했으면 true → 응답 앞에 입력 금지 안내(AC-FR17-2)
+        history:
+          type: array
+          description: 같은 대화의 최근 턴(최대 6). 지시어 해석용(FR-20)
+          maxItems: 6
+          items:
+            $ref: '#/components/schemas/HistoryTurn'
+    HistoryTurn:
+      type: object
+      required: [role, content]
+      properties:
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+        product_ids:
+          type: array
+          description: 그 턴의 답변에 나온 상품 ID(citation에서 추출)
+          items:
+            type: string
+        promotion_ids:
+          type: array
+          items:
+            type: string

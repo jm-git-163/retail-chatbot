@@ -1,0 +1,85 @@
+# W3-P7-01 Azure(AKS) 배포 진입점 — render_overlay.py 가 이 폴더의 ${변수} 를 Bicep 출력으로 채워 ../generated/ 에 쓴다.
+# 적용: kubectl apply -k app/platform/k8s/overlays/azure/generated   (generated/ 는 git 제외 — 리소스 이름·클라이언트 ID 가 들어감)
+# base 를 그대로 쓰고(R-9: 앱 매니페스트 원본 수정 없음) 바뀌는 것만 덮는다:
+#   ① 데이터 계층 4종(postgres·elasticsearch·qdrant·neo4j) 삭제 → 관리형 PaaS(PostgreSQL Flexible·AI Search)
+#   ② 서비스 계정 + 워크로드 ID 레이블·주석, 비밀번호 환경 변수 삭제, Entra 인증 환경 변수 추가
+#   ③ 시드 Job(HTTP 호출) → 색인 Job(쓰기 역할 ID, ingest_cli) ④ Traefik → 앱 라우팅(관리형 NGINX)
+#   ⑤ LiteLLM 설정 → Azure OpenAI(Entra 토큰), 비밀(retail-secrets) → Key Vault CSI 동기화
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../base
+  - serviceaccounts.yaml
+  - secretproviderclass.yaml
+  - retrieval-ingest-job.yaml
+configMapGenerator:
+  - name: litellm-config
+    namespace: ai
+    files: [config.yaml=litellm-azure.yaml]
+generatorOptions:
+  disableNameSuffixHash: true
+patches:
+  # ① 데이터 계층 4종(관리형으로 이전) + ③ 로컬 시드 Job 삭제 — 한 파일에 여러 문서로 두면 kustomize 가 멈춰서(v5.x 패닉) 하나씩 둔다
+  - patch: |-
+      $patch: delete
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata: { name: elasticsearch, namespace: data }
+  - patch: |-
+      $patch: delete
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata: { name: qdrant, namespace: data }
+  - patch: |-
+      $patch: delete
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata: { name: neo4j, namespace: data }
+  - patch: |-
+      $patch: delete
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata: { name: postgres, namespace: data }
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata: { name: elasticsearch, namespace: data }
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata: { name: qdrant, namespace: data }
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata: { name: neo4j, namespace: data }
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata: { name: postgres, namespace: data }
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Namespace
+      metadata: { name: data }
+  - patch: |-
+      $patch: delete
+      apiVersion: batch/v1
+      kind: Job
+      metadata: { name: seed-ingest, namespace: app }
+  - path: workload-identity.yaml
+  - target: { kind: Ingress, name: retail }
+    patch: |-
+      - op: replace
+        path: /spec/ingressClassName
+        value: webapprouting.kubernetes.azure.com
+images:
+  - { name: retail/api-gateway, newName: ${ACR}/retail/api-gateway, newTag: "${TAG}" }
+  - { name: retail/chat-service, newName: ${ACR}/retail/chat-service, newTag: "${TAG}" }
+  - { name: retail/catalog-service, newName: ${ACR}/retail/catalog-service, newTag: "${TAG}" }
+  - { name: retail/agent-orchestrator, newName: ${ACR}/retail/agent-orchestrator, newTag: "${TAG}" }
+  - { name: retail/retrieval-service, newName: ${ACR}/retail/retrieval-service, newTag: "${TAG}" }
+  - { name: retail/web, newName: ${ACR}/retail/web, newTag: "${TAG}" }

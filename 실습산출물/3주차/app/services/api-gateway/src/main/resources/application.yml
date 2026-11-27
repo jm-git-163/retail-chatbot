@@ -1,0 +1,85 @@
+# api-gateway 설정 (W1-P4-02). 근거: P3_설계/W1-P3-01_아키텍처설계서.md §3
+# 모든 값은 환경 변수로 덮어쓸 수 있다. ${ENV:기본값} 자리표시자 외의 키도 Spring Boot 완화 바인딩
+# (예: LOGGING_STRUCTURED_FORMAT_CONSOLE, MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE)으로 덮어쓸 수 있다.
+# 설정 키는 설치된 jar의 META-INF/spring-configuration-metadata.json 으로 확인했다
+# (spring-cloud-gateway-server-webflux 5.0.4, spring-boot 4.1.2).
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+  reactor:
+    # Reactor 연산자에서 컨텍스트(requestId) -> ThreadLocal(MDC) 자동 복원 (Hooks.enableAutomaticContextPropagation)
+    context-propagation: ${REACTOR_CONTEXT_PROPAGATION:auto}
+  cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            # 연결 타임아웃(ms, Integer)
+            connect-timeout: ${GATEWAY_CONNECT_TIMEOUT_MS:2000}
+            # 전역 응답 타임아웃(Duration). 라우트 metadata.response-timeout(ms)이 있으면 그 값이 우선, 음수면 해제
+            response-timeout: ${GATEWAY_RESPONSE_TIMEOUT:10s}
+          globalcors:
+            # 메서드 조건(Method=POST 등)이 붙은 라우트는 OPTIONS preflight 와 매칭되지 않으므로
+            # 라우트에 안 걸린 요청에도 같은 CORS 설정을 적용한다(SCG 공식 문서 CORS Configuration).
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+                allowed-methods: GET,POST
+                allowed-headers: Content-Type,X-Request-Id
+                exposed-headers: X-Request-Id
+                max-age: 1800
+          routes:
+            # SSE 스트림: /api/chat/** 보다 먼저(order 낮음). 응답 타임아웃 해제(-1)
+            - id: chat-stream
+              uri: ${CHAT_SERVICE_URL:http://chat-service.app:8081}
+              order: 1
+              predicates:
+                - Path=/api/chat/stream
+                - Method=POST
+              metadata:
+                response-timeout: ${CHAT_STREAM_RESPONSE_TIMEOUT_MS:-1}
+            # 대화 목록·이력·피드백: 전역 응답 타임아웃(10s)
+            - id: chat
+              uri: ${CHAT_SERVICE_URL:http://chat-service.app:8081}
+              order: 10
+              predicates:
+                - Path=/api/chat/**
+                - Method=GET,POST
+            # 카탈로그(읽기 전용, GET만): 설계서 §3.1 응답 타임아웃 5초
+            - id: catalog
+              uri: ${CATALOG_SERVICE_URL:http://catalog-service.app:8082}
+              order: 20
+              predicates:
+                - Path=/api/catalog/**
+                - Method=GET
+              metadata:
+                response-timeout: ${CATALOG_RESPONSE_TIMEOUT_MS:5000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        # /actuator/health/liveness, /actuator/health/readiness
+        enabled: true
+
+logging:
+  structured:
+    format:
+      # JSON 한 줄 로그(Spring Boot structured logging, logstash 형식). 설계서 §7 필드 ts·level·service·requestId·msg 에 맞춘다
+      # (chat-service 와 같은 방식). MDC 값(requestId)은 최상위 필드로 들어간다
+      console: ${LOG_FORMAT_CONSOLE:logstash}
+    json:
+      rename:
+        '[@timestamp]': ts
+        message: msg
+      add:
+        service: api-gateway
+      exclude: '@version,level_value'

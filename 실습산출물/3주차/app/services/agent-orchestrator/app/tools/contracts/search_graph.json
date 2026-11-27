@@ -1,0 +1,64 @@
+{
+  "name": "search_graph",
+  "description": "질문 속 상품·브랜드·카테고리 이름을 찾아 템플릿 Cypher(app/platform/data/neo4j-queries.cypher)로 다중 홉 조회한다. Fact 는 retrieval.yaml Fact 형식 그대로다: subject = 질문한 노드(상품·카테고리·브랜드), object = 연결된 노드(프로모션·상품·매장), path = Cypher 경로 문자열 배열. 프로모션 상태는 Fact.properties.status(active·ended·upcoming) — 종료도 돌려준다(AC-FR05-2).",
+  "upstream": "retrieval-service POST /search/graph",
+  "timeout_s": 5,
+  "x-api-mapping": {"query": "body.query", "at": "body.at"},
+  "x-contract": {"$": "GraphResponse"},
+  "x-omitted": [],
+  "x-filled-by-tool": [],
+  "input_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["query"],
+    "additionalProperties": false,
+    "properties": {
+      "query": {"type": "string", "minLength": 1, "maxLength": 500},
+      "at": {"type": "string", "format": "date-time", "description": "질의 시각(오프셋 포함). retrieval 이 KST 날짜로 바꿔 판정(W1-P3-02 D-5). 기본 = request 시각"}
+    }
+  },
+  "output_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["entities", "template", "facts"],
+    "properties": {
+      "entities": {"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}, "label": {"type": "string"}, "id": {"type": "string"}}}},
+      "template": {"enum": ["product_promotions", "category_promotions", "product_co_purchase", "brand_stores", "none"]},
+      "facts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["subject", "relation", "object", "path"],
+          "properties": {
+            "subject": {"type": "string"},
+            "relation": {"type": "string"},
+            "object": {"type": "string"},
+            "path": {"type": "array", "items": {"type": "string"}},
+            "properties": {
+              "type": "object",
+              "description": "neo4j-queries.cypher 반환 열 중 subject·relation·object·paths 를 뺀 나머지 + paths 전체. 프로모션 템플릿: status·starts_on·ends_on·channel·stackable·paths(직접+카테고리 경유 전부), category_promotions: + scopes",
+              "properties": {
+                "status": {"enum": ["active", "ended", "upcoming"]},
+                "starts_on": {"type": "string", "format": "date"},
+                "ends_on": {"type": "string", "format": "date"},
+                "channel": {"enum": ["online", "store", "all"]},
+                "stackable": {"type": "boolean"},
+                "paths": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}},
+                "scopes": {"type": "array", "items": {"enum": ["category", "product"]}}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "examples": {
+    "input": {"query": "린넨 레귤러 셔츠에 적용되는 할인", "at": "2026-11-14T10:00:00+09:00"},
+    "output": {"entities": [{"name": "린넨 레귤러 셔츠", "label": "Product", "id": "P-1023"}], "template": "product_promotions", "facts": [
+      {"subject": "P-1023", "relation": "APPLIES_TO", "object": "PR-2026-11D", "path": ["(Promotion PR-2026-11D)", "-[:APPLIES_TO]->", "(Product P-1023)"],
+       "properties": {"status": "active", "starts_on": "2026-11-01", "ends_on": "2026-11-30", "channel": "online", "stackable": true, "paths": [["(Promotion PR-2026-11D)", "-[:APPLIES_TO]->", "(Product P-1023)"]]}},
+      {"subject": "P-1023", "relation": "APPLIES_TO", "object": "PR-2026-07", "path": ["(Promotion PR-2026-07)", "-[:APPLIES_TO]->", "(Category 셔츠)", "<-[:IN_CATEGORY]-", "(Product P-1023)"],
+       "properties": {"status": "ended", "starts_on": "2026-07-01", "ends_on": "2026-08-31", "channel": "all", "stackable": false, "paths": [["(Promotion PR-2026-07)", "-[:APPLIES_TO]->", "(Category 셔츠)", "<-[:IN_CATEGORY]-", "(Product P-1023)"]]}}]},
+    "error": {"error": {"code": "UPSTREAM_ERROR", "message": "neo4j 사용 불가(503)", "retryable": true, "upstream": "retrieval-service", "http_status": 503, "request_id": "6f1c"}}
+  }
+}

@@ -1,0 +1,35 @@
+# W3-P8-01 '운영' 표기 전수 — 2026-11-27T18:35:19+09:00. 판정: 실습 등급 환경을 '운영 환경'으로 단정하는 문장이 없는지
+| 파일:줄 | 문장(앞 120자) |
+|---|---|
+| 00_산출물목록.md:1 | # 3주차 산출물 목록 — Azure 이전(운영 구성의 실습 등급 환경) |
+| app/platform/azure/main.bicep:1 | // W3-P6-01 retail-chatbot Azure 환경(운영 구성의 실습 등급 — SLA 없음, 설계서 §8.1) — 설계  P3_� |
+| app/platform/azure/main.bicep:150 |   sku  { name  'Base', tier  'Free' }   // 실습용  SLA 없음. 운영 등급은 설계서 §8.1(Standard 티어) |
+| app/platform/k8s/base/app/api-gateway.yaml:2 | # 하위 주소는 클러스터 DNS. CORS 는 운영(같은 출처)에선 필요 없지만 개발용 기본값을 그대 |
+| app/platform/k8s/base/elasticsearch.yaml:3 | # node.store.allow_mmap=false  k3d 노드의 vm.max_map_count 를 바꾸지 않고 기동(공식 문서  운영 비권� |
+| P3_설계/adr/ADR-005_AISearch하이브리드.md:12 | 로컬은 같은 청크를 Elasticsearch(nori, BM25)와 Qdrant(1024 Cosine)에 두 번 저장하고 앱이 RRF(k=60)로  |
+| P3_설계/adr/ADR-005_AISearch하이브리드.md:16 | - 운영 질의는 **native 하이브리드**(1회 요청, 서버 RRF). 로컬과 순위를 비교할 때는 **split**(� |
+| P3_설계/adr/ADR-005_AISearch하이브리드.md:21 | 1. 저장소 2개 → 1개로 운영 대상이 줄고, 문서 단위 원자적 쓰기로 텍스트·벡터 불일치를  |
+| P3_설계/adr/ADR-005_AISearch하이브리드.md:28 | / ES·Qdrant 를 AKS StatefulSet 으로 유지 / 백업·패치·디스크 직접 운영, 비밀번호·키 비밀 유� |
+| P3_설계/adr/ADR-005_AISearch하이브리드.md:34 | - 좋아지는 것  운영 저장소 1개, 키 0개, 하이브리드 왕복 1회. |
+| P3_설계/adr/ADR-007_그래프AGE평가.md:12 | 그래프 RAG(ADR-003)는 고정 템플릿 4종(상품·카테고리 프로모션, 함께 구매, 브랜드 매장)과 � |
+| P3_설계/adr/ADR-008_AKS선택.md:24 | / 운영 부담 / 노드 업그레이드(자동 채널 patch·NodeImage) / 거의 없음 / |
+| P3_설계/adr/ADR-008_AKS선택.md:30 | - 재검토 조건  상시 운영(트래픽 적음)으로 바뀌면 Container Apps 로 비용 비교. |
+| P3_설계/api/agent.yaml:20 |     description  운영 |
+| P3_설계/api/retrieval.yaml:21 |     description  운영 |
+| P3_설계/W3-P3-01_Azure마이그레이션설계서.md:1 | # W3-P3-01 Azure 마이그레이션 설계서 — 로컬 k3d MSA → Azure(운영 구성의 실습 등급 환경) |
+| P3_설계/W3-P3-01_Azure마이그레이션설계서.md:13 | / 로컬(1·2주차) / Azure(운영 구성, 실습 등급 — §8.1) / 바뀌는 것 / 근거 / |
+| P3_설계/W3-P3-01_Azure마이그레이션설계서.md:75 | / **AKS**(Free 티어, 노드 2 × Standard_D2as_v5, AzureLinux, Azure CNI 오버레이) / ① 1·2주차 kustomize 매� |
+| P3_설계/W3-P3-01_Azure마이그레이션설계서.md:90 | / 데이터 이전 / — / **덤프·복원하지 않음.** catalog 는 `SEED_ON_START`(멱등 upsert), chat 은 대화  |
+| P3_설계/W3-P3-01_Azure마이그레이션설계서.md:141 | / 용도 / 이전 직후 로컬과 순위 비교·회귀 분석 / 운영 / |
+| P3_설계/W3-P3-01_Azure마이그레이션설계서.md:153 | - `/healthz` 응답 키(`elasticsearch`·`qdrant`·`neo4j`)는 계약이라 이름을 바꾸지 않는다. Azure 백엔� |
+| P3_설계/W3-P3-01_Azure마이그레이션설계서.md:170 | / G5 / 운영  관리형(백업·패치·HA 선택), Entra 인증 / 예 / **설계상 예(실측 전)** — Flexible Ser |
+| P3_설계/W3-P3-01_Azure마이그레이션설계서.md:201 | / Neo4j community 를 AKS StatefulSet 으로 / 수정 0 / 백업·패치·디스크를 직접 운영, 비밀번호 비� |
+| P3_설계/W3-P3-01_Azure마이그레이션설계서.md:280 | ### 8.1 실습 등급과 운영 등급 |
+| P3_설계/W3-P3-01_Azure마이그레이션설계서.md:281 | 이 배포는 "운영 형태를 갖춘 실습 환경"이다. SLA 가 있는 운영 등급으로 올릴 때 바꿀 것  A |
+| P3_설계/W3-P3-01_Azure마이그레이션설계서.md:321 | / V2 / AI Search 어댑터  요청 모양·필터·키·원자적 색인·split/native·degraded·503·토큰(운영 배 |
+| P4_개발/W3-P4-01_검증.md:12 | - 결과  17/17 PASS — 필터·키·인덱스 정의 대조·동의어 12줄·원자적 색인(실패 시 부분 문� |
+| P8_검증/W3-P8-01_검증.md:34 | / V2 / AI Search 어댑터 `test_azure_search.py`  OData 필터·이스케이프, 키 규칙, 인덱스 정의 ↔ ES·Q |
+| P8_검증/W3-P8-01_검증.md:37 | / V4b / 비superuser 권한 구조(`shared_preload_libraries=age`, 관리자 = CREATEROLE·CREATEDB 만)  운영 `postgr |
+| P8_검증/W3-P8-01_검증.md:72 | / 16 / qc R3 **B**(기술 차단 0) — 중대 3  ① -WhatIf 뒤 증적 파일 때문에 미커밋 검사에 걸림(N8) |
+
+판정: 설계서·인프라 머리말에 "운영 환경"으로 단정하는 문장 0건. 남은 "운영"은 ① 운영 구성·운영 등급(실습 등급과 구분하는 표현) ② 운영 부담·운영 질의·운영 저장소(동작 방식) ③ 1·2주차 원본 매니페스트·API 계약 주석(이번 범위 밖, 수정 금지 대상).

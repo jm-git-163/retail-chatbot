@@ -1,0 +1,694 @@
+[
+  {
+    "id": "P-1001",
+    "name": "베이직 옥스포드 셔츠",
+    "category_id": "C-SHIRT",
+    "brand_id": "B-MOA",
+    "price": 39000,
+    "material": "면 100%",
+    "materials": [
+      "면"
+    ],
+    "colors": [
+      "화이트",
+      "스카이블루"
+    ],
+    "tags": [
+      "출근",
+      "사계절"
+    ],
+    "description": "구김이 적은 옥스포드 원단의 기본 셔츠.",
+    "image_url": "/images/products/P-1001.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1002",
+    "name": "스트라이프 오버핏 셔츠",
+    "category_id": "C-SHIRT",
+    "brand_id": "B-MOA",
+    "price": 42000,
+    "material": "면 100%",
+    "materials": [
+      "면"
+    ],
+    "colors": [
+      "네이비 스트라이프"
+    ],
+    "tags": [
+      "캐주얼",
+      "봄",
+      "가을"
+    ],
+    "description": "여유 있는 핏의 줄무늬 셔츠.",
+    "image_url": "/images/products/P-1002.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1003",
+    "name": "린넨 반팔 셔츠",
+    "category_id": "C-SHIRT",
+    "brand_id": "B-LINO",
+    "price": 36000,
+    "material": "린넨 100%",
+    "materials": [
+      "린넨"
+    ],
+    "colors": [
+      "베이지",
+      "화이트"
+    ],
+    "tags": [
+      "여름",
+      "출근",
+      "통기성"
+    ],
+    "description": "통기성이 좋은 반팔 린넨 셔츠.",
+    "image_url": "/images/products/P-1003.jpg",
+    "pairs_with": [
+      "P-1007"
+    ]
+  },
+  {
+    "id": "P-1004",
+    "name": "린넨 밴드카라 셔츠",
+    "category_id": "C-SHIRT",
+    "brand_id": "B-LINO",
+    "price": 58000,
+    "material": "린넨 100%",
+    "materials": [
+      "린넨"
+    ],
+    "colors": [
+      "오트밀",
+      "카키"
+    ],
+    "tags": [
+      "여름",
+      "외출"
+    ],
+    "description": "밴드카라 디자인의 긴팔 린넨 셔츠.",
+    "image_url": "/images/products/P-1004.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1005",
+    "name": "구김 방지 슬림 셔츠",
+    "category_id": "C-SHIRT",
+    "brand_id": "B-DAILY",
+    "price": 49000,
+    "material": "면 70%·폴리에스터 30%",
+    "materials": [
+      "면",
+      "폴리에스터"
+    ],
+    "colors": [
+      "화이트",
+      "라이트그레이"
+    ],
+    "tags": [
+      "출근",
+      "구김 방지",
+      "사계절"
+    ],
+    "description": "출근용 구김 방지 가공 셔츠.",
+    "image_url": "/images/products/P-1005.jpg",
+    "pairs_with": [
+      "P-1006"
+    ]
+  },
+  {
+    "id": "P-1006",
+    "name": "와이드 슬랙스",
+    "category_id": "C-PANTS",
+    "brand_id": "B-DAILY",
+    "price": 52000,
+    "material": "폴리에스터 65%·레이온 35%",
+    "materials": [
+      "폴리에스터",
+      "레이온"
+    ],
+    "colors": [
+      "블랙",
+      "차콜"
+    ],
+    "tags": [
+      "출근",
+      "사계절"
+    ],
+    "description": "허리 밴딩이 있는 와이드 핏 슬랙스.",
+    "image_url": "/images/products/P-1006.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1007",
+    "name": "린넨 이지 팬츠",
+    "category_id": "C-PANTS",
+    "brand_id": "B-LINO",
+    "price": 45000,
+    "material": "린넨 55%·면 45%",
+    "materials": [
+      "린넨",
+      "면"
+    ],
+    "colors": [
+      "베이지",
+      "네이비"
+    ],
+    "tags": [
+      "여름",
+      "통기성"
+    ],
+    "description": "가볍게 입는 린넨 혼방 밴딩 팬츠.",
+    "image_url": "/images/products/P-1007.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1008",
+    "name": "스트레이트 데님",
+    "category_id": "C-PANTS",
+    "brand_id": "B-MOA",
+    "price": 55000,
+    "material": "면 98%·스판덱스 2%",
+    "materials": [
+      "면",
+      "스판덱스"
+    ],
+    "colors": [
+      "미디엄 블루"
+    ],
+    "tags": [
+      "캐주얼",
+      "사계절"
+    ],
+    "description": "일자 핏 기본 데님.",
+    "image_url": "/images/products/P-1008.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1009",
+    "name": "코튼 치노 팬츠",
+    "category_id": "C-PANTS",
+    "brand_id": "B-MOA",
+    "price": 39000,
+    "material": "면 97%·스판덱스 3%",
+    "materials": [
+      "면",
+      "스판덱스"
+    ],
+    "colors": [
+      "베이지",
+      "올리브"
+    ],
+    "tags": [
+      "캐주얼",
+      "출근"
+    ],
+    "description": "적당한 신축성의 치노 팬츠.",
+    "image_url": "/images/products/P-1009.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1010",
+    "name": "세미와이드 기모 슬랙스",
+    "category_id": "C-PANTS",
+    "brand_id": "B-DAILY",
+    "price": 59000,
+    "material": "폴리에스터 80%·레이온 20%",
+    "materials": [
+      "폴리에스터",
+      "레이온"
+    ],
+    "colors": [
+      "차콜",
+      "브라운"
+    ],
+    "tags": [
+      "겨울",
+      "출근",
+      "기모"
+    ],
+    "description": "안쪽 기모로 따뜻한 겨울 슬랙스.",
+    "image_url": "/images/products/P-1010.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1011",
+    "name": "울 블렌드 라운드 니트",
+    "category_id": "C-KNIT",
+    "brand_id": "B-MOA",
+    "price": 49000,
+    "material": "울 30%·아크릴 70%",
+    "materials": [
+      "울",
+      "아크릴"
+    ],
+    "colors": [
+      "아이보리",
+      "그레이"
+    ],
+    "tags": [
+      "겨울",
+      "가을"
+    ],
+    "description": "부드러운 울 혼방 라운드넥 니트.",
+    "image_url": "/images/products/P-1011.jpg",
+    "pairs_with": [
+      "P-1009"
+    ]
+  },
+  {
+    "id": "P-1012",
+    "name": "캐시미어 터치 가디건",
+    "category_id": "C-KNIT",
+    "brand_id": "B-DAILY",
+    "price": 69000,
+    "material": "아크릴 60%·나일론 40%",
+    "materials": [
+      "아크릴",
+      "나일론"
+    ],
+    "colors": [
+      "카멜",
+      "블랙"
+    ],
+    "tags": [
+      "가을",
+      "겨울",
+      "출근"
+    ],
+    "description": "캐시미어 같은 촉감의 V넥 가디건.",
+    "image_url": "/images/products/P-1012.jpg",
+    "pairs_with": [
+      "P-1017"
+    ]
+  },
+  {
+    "id": "P-1013",
+    "name": "꽈배기 크루넥 니트",
+    "category_id": "C-KNIT",
+    "brand_id": "B-MOA",
+    "price": 54000,
+    "material": "아크릴 80%·울 20%",
+    "materials": [
+      "아크릴",
+      "울"
+    ],
+    "colors": [
+      "크림",
+      "네이비"
+    ],
+    "tags": [
+      "겨울"
+    ],
+    "description": "꽈배기 짜임의 두툼한 니트.",
+    "image_url": "/images/products/P-1013.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1014",
+    "name": "면 니트 베스트",
+    "category_id": "C-KNIT",
+    "brand_id": "B-LINO",
+    "price": 35000,
+    "material": "면 100%",
+    "materials": [
+      "면"
+    ],
+    "colors": [
+      "오트밀"
+    ],
+    "tags": [
+      "봄",
+      "가을",
+      "레이어드"
+    ],
+    "description": "셔츠 위에 입는 면 니트 조끼.",
+    "image_url": "/images/products/P-1014.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1015",
+    "name": "하프넥 리브 니트",
+    "category_id": "C-KNIT",
+    "brand_id": "B-DAILY",
+    "price": 45000,
+    "material": "레이온 70%·나일론 30%",
+    "materials": [
+      "레이온",
+      "나일론"
+    ],
+    "colors": [
+      "블랙",
+      "버건디"
+    ],
+    "tags": [
+      "가을",
+      "겨울",
+      "출근"
+    ],
+    "description": "몸에 붙는 하프넥 골지 니트.",
+    "image_url": "/images/products/P-1015.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1016",
+    "name": "린넨 셔츠 원피스",
+    "category_id": "C-DRESS",
+    "brand_id": "B-LINO",
+    "price": 79000,
+    "material": "린넨 100%",
+    "materials": [
+      "린넨"
+    ],
+    "colors": [
+      "베이지"
+    ],
+    "tags": [
+      "여름",
+      "외출"
+    ],
+    "description": "허리 끈이 있는 셔츠형 린넨 원피스.",
+    "image_url": "/images/products/P-1016.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1017",
+    "name": "플리츠 미디 원피스",
+    "category_id": "C-DRESS",
+    "brand_id": "B-DAILY",
+    "price": 89000,
+    "material": "폴리에스터 100%",
+    "materials": [
+      "폴리에스터"
+    ],
+    "colors": [
+      "네이비",
+      "블랙"
+    ],
+    "tags": [
+      "출근",
+      "사계절"
+    ],
+    "description": "주름이 잡힌 미디 길이 원피스.",
+    "image_url": "/images/products/P-1017.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1018",
+    "name": "니트 롱 원피스",
+    "category_id": "C-DRESS",
+    "brand_id": "B-MOA",
+    "price": 72000,
+    "material": "아크릴 70%·나일론 30%",
+    "materials": [
+      "아크릴",
+      "나일론"
+    ],
+    "colors": [
+      "그레이",
+      "브라운"
+    ],
+    "tags": [
+      "겨울"
+    ],
+    "description": "발목까지 오는 니트 원피스.",
+    "image_url": "/images/products/P-1018.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1019",
+    "name": "코튼 체크 원피스",
+    "category_id": "C-DRESS",
+    "brand_id": "B-MOA",
+    "price": 59000,
+    "material": "면 100%",
+    "materials": [
+      "면"
+    ],
+    "colors": [
+      "레드 체크"
+    ],
+    "tags": [
+      "봄",
+      "가을"
+    ],
+    "description": "잔잔한 체크 무늬 면 원피스.",
+    "image_url": "/images/products/P-1019.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1020",
+    "name": "슬리브리스 린넨 원피스",
+    "category_id": "C-DRESS",
+    "brand_id": "B-LINO",
+    "price": 65000,
+    "material": "린넨 100%",
+    "materials": [
+      "린넨"
+    ],
+    "colors": [
+      "화이트",
+      "블랙"
+    ],
+    "tags": [
+      "여름"
+    ],
+    "description": "민소매 린넨 원피스.",
+    "image_url": "/images/products/P-1020.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1021",
+    "name": "린넨 레귤러 반팔 셔츠",
+    "category_id": "C-SHIRT",
+    "brand_id": "B-LINO",
+    "price": 32000,
+    "material": "린넨 100%",
+    "materials": [
+      "린넨"
+    ],
+    "colors": [
+      "화이트"
+    ],
+    "tags": [
+      "여름",
+      "캐주얼",
+      "통기성"
+    ],
+    "description": "레귤러 핏 반팔 린넨 셔츠.",
+    "image_url": "/images/products/P-1021.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1022",
+    "name": "옥스포드 버튼다운 셔츠",
+    "category_id": "C-SHIRT",
+    "brand_id": "B-DAILY",
+    "price": 44000,
+    "material": "면 100%",
+    "materials": [
+      "면"
+    ],
+    "colors": [
+      "화이트",
+      "핑크"
+    ],
+    "tags": [
+      "출근",
+      "봄",
+      "가을"
+    ],
+    "description": "버튼다운 칼라 출근용 셔츠.",
+    "image_url": "/images/products/P-1022.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1023",
+    "name": "린넨 레귤러 셔츠",
+    "category_id": "C-SHIRT",
+    "brand_id": "B-LINO",
+    "price": 45000,
+    "material": "린넨 100%",
+    "materials": [
+      "린넨"
+    ],
+    "colors": [
+      "화이트",
+      "스카이블루",
+      "베이지"
+    ],
+    "tags": [
+      "여름",
+      "출근",
+      "통기성"
+    ],
+    "description": "출근에도 입기 좋은 긴팔 레귤러 핏 린넨 셔츠.",
+    "image_url": "/images/products/P-1023.jpg",
+    "pairs_with": [
+      "P-1006",
+      "P-1007"
+    ]
+  },
+  {
+    "id": "P-1024",
+    "name": "모달 차렵이불 세트(퀸)",
+    "category_id": "C-BEDDING",
+    "brand_id": "B-POGEUN",
+    "price": 129000,
+    "material": "모달 50%·면 50%",
+    "materials": [
+      "모달",
+      "면"
+    ],
+    "colors": [
+      "아이보리",
+      "그레이"
+    ],
+    "tags": [
+      "사계절",
+      "세트",
+      "선물"
+    ],
+    "description": "이불 1·베개 커버 2 구성의 차렵 세트.",
+    "image_url": "/images/products/P-1024.jpg",
+    "pairs_with": [
+      "P-1028"
+    ]
+  },
+  {
+    "id": "P-1025",
+    "name": "구스 다운 이불(퀸)",
+    "category_id": "C-BEDDING",
+    "brand_id": "B-POGEUN",
+    "price": 189000,
+    "material": "겉감 면 100%·충전재 구스 다운 80%",
+    "materials": [
+      "면",
+      "구스 다운"
+    ],
+    "colors": [
+      "화이트"
+    ],
+    "tags": [
+      "겨울",
+      "선물"
+    ],
+    "description": "가볍고 따뜻한 구스 다운 이불.",
+    "image_url": "/images/products/P-1025.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1026",
+    "name": "60수 순면 침구 세트(슈퍼싱글)",
+    "category_id": "C-BEDDING",
+    "brand_id": "B-POGEUN",
+    "price": 99000,
+    "material": "면 100%",
+    "materials": [
+      "면"
+    ],
+    "colors": [
+      "화이트",
+      "민트"
+    ],
+    "tags": [
+      "사계절",
+      "세트"
+    ],
+    "description": "이불 커버·매트리스 커버·베개 커버 세트.",
+    "image_url": "/images/products/P-1026.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1027",
+    "name": "극세사 겨울 이불 세트(킹)",
+    "category_id": "C-BEDDING",
+    "brand_id": "B-POGEUN",
+    "price": 149000,
+    "material": "폴리에스터 100%",
+    "materials": [
+      "폴리에스터"
+    ],
+    "colors": [
+      "베이지",
+      "차콜"
+    ],
+    "tags": [
+      "겨울",
+      "세트",
+      "선물"
+    ],
+    "description": "보온성이 좋은 극세사 이불 세트.",
+    "image_url": "/images/products/P-1027.jpg",
+    "pairs_with": [
+      "P-1030"
+    ]
+  },
+  {
+    "id": "P-1028",
+    "name": "워셔블 코튼 러그(140×200)",
+    "category_id": "C-RUG",
+    "brand_id": "B-TERRA",
+    "price": 69000,
+    "material": "면 100%",
+    "materials": [
+      "면"
+    ],
+    "colors": [
+      "아이보리",
+      "라이트베이지"
+    ],
+    "tags": [
+      "세탁 가능",
+      "원룸",
+      "밝은 색"
+    ],
+    "description": "세탁기로 빨 수 있는 면 러그.",
+    "image_url": "/images/products/P-1028.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1029",
+    "name": "사이잘 느낌 원형 러그(150)",
+    "category_id": "C-RUG",
+    "brand_id": "B-TERRA",
+    "price": 85000,
+    "material": "폴리프로필렌 100%",
+    "materials": [
+      "폴리프로필렌"
+    ],
+    "colors": [
+      "내추럴"
+    ],
+    "tags": [
+      "원형",
+      "거실"
+    ],
+    "description": "물에 강한 원형 러그.",
+    "image_url": "/images/products/P-1029.jpg",
+    "pairs_with": []
+  },
+  {
+    "id": "P-1030",
+    "name": "극세사 극세모 러그(160×230)",
+    "category_id": "C-RUG",
+    "brand_id": "B-TERRA",
+    "price": 99000,
+    "material": "폴리에스터 100%",
+    "materials": [
+      "폴리에스터"
+    ],
+    "colors": [
+      "크림",
+      "그레이"
+    ],
+    "tags": [
+      "겨울",
+      "거실",
+      "밝은 색"
+    ],
+    "description": "푹신한 극세모 거실 러그.",
+    "image_url": "/images/products/P-1030.jpg",
+    "pairs_with": []
+  }
+]
