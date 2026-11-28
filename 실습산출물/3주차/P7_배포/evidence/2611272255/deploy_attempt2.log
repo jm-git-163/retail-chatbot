@@ -1,0 +1,26 @@
+﻿[0] 과금 안전 점검 — 구독 'Azure in Open' 의 지출 한도(크레딧 소진 시 자동 정지)
+  spendingLimit=On quotaId=AzureInOpen_2014-09-01
+[1] 리소스 그룹 rg-retail-w3 (koreacentral)
+[2] Bicep 배포(먼저 what-if)
+[3] PostgreSQL: shared_preload_libraries 에 age 추가(기존 값 유지) → 재시작
+[4] 이미지: 로컬 docker 빌드(BuildKit) → ACR 푸시, 태그 a0b470d
+powershell : WARNING: You may want to use 'az acr login -n acrretail6l4yijcohyu24 --expose-token' to get a refresh toke
+n, which does not require Docker to be installed.
+At line:1 char:302
++ ... tch {} } }; powershell -NoProfile -ExecutionPolicy Bypass -File "C:\U ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: You ma...o be installed.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ERROR: 2026-11-27 13:43:04.412757 An error occurred: DOCKER_COMMAND_ERROR
+error during connect: Get "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/containers/json": open //./pipe/docke
+rDesktopLinuxEngine: The system cannot find the file specified.
+
+명령 실패(exit 1):  az acr login -n $acr.Split('.')[0] 
+At C:\dev\workspace-igm\matchup-x-ai-contents\retail-chatbot\실습산출물\3주차\app\platform\azure\deploy-lib.ps1:5 char:75
++ ...  if ($LASTEXITCODE -ne 0) { throw "명령 실패(exit $LASTEXITCODE): $b" } }
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (명령 실패(exit 1): ....Split('.')[0] :String) [], RuntimeException
+    + FullyQualifiedErrorId : 명령 실패(exit 1):  az acr login -n $acr.Split('.')[0] 
+ 
+EXIT=1

@@ -25,3 +25,6 @@ Thumbs.db
 # 테스트·캡처 도구 결과물
 test-results/
 playwright-report/
+
+# 배포 증적 로그는 기록한다(검증 기록이 가리키는 근거, qc R7 A1)
+!실습산출물/*/P7_배포/evidence/**/*.log

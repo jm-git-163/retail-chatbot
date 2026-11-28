@@ -1,0 +1,5 @@
+﻿[0] 2026-11-27T22:33:04 과금 안전 점검 — 구독 'Azure in Open' 의 지출 한도(크레딧 소진 시 자동 정지)
+[1] 2026-11-27T22:33:05 리소스 그룹 rg-retail-w3 (koreacentral)
+[2] 2026-11-27T22:33:08 Bicep 배포(먼저 what-if)
+[3] 2026-11-27T22:41:44 PostgreSQL: shared_preload_libraries 에 age 추가(기존 값 유지) → 재시작
+[4] 2026-11-27T22:43:02 이미지: 로컬 docker 빌드(BuildKit) → ACR 푸시, 태그 a0b470d

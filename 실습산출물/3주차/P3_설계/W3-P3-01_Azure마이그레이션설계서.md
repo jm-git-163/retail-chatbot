@@ -4,20 +4,20 @@
 |---|---|
 | 문서 ID | W3-P3-01 |
 | 주차·단계 | 3주차 · P3 설계 |
-| 작성일 | 2026-11-27 (개정 1: 지시 반영 — ES+nori → AI Search 하이브리드, Qdrant → AI Search 벡터 필드, Neo4j → PostgreSQL Apache AGE 평가, 관리 ID·워크로드 ID 방향별 최적화) · 개정 2: qc-chief R1(B) 반려 반영 — 토큰 재사용, 문서 단위 원자적 색인, 스키마 권한을 배포자로, KV 권한 축소, AKS 서브넷 권한, DB 첫 설정 비superuser 구조, 시간 예산, 경로 순서 고정, 동의어 갱신, simple 구문 이스케이프, 예산 경보·지출 한도 점검, 로컬 빌드 → ACR 푸시, 표현 정정 |
-| 입력(근거) | `../1주차/P3_설계/W1-P3-01_아키텍처설계서.md`·`W1-P3-02_데이터설계서.md`·`adr/ADR-001~004`·`api/*.yaml`, `../2주차/P1_기획/W2-P1-01_품질기준선.md`, `app/`(2주차 복사본) 코드·매니페스트·`platform/data`, 공식 문서(§12, 2026-11-27 확인) |
-| 상태 | 검증(정적·단위·AGE 실DB·배포 부품 리허설 PASS, 클라우드 실측은 배포 후 — `../P8_검증/W3-P8-01_검증.md`) |
+| 작성일 | 2026-11-27 (개정 1: 지시 반영 — ES+nori → AI Search 하이브리드, Qdrant → AI Search 벡터 필드, Neo4j → PostgreSQL Apache AGE 평가, 관리 ID·워크로드 ID 방향별 최적화) · 개정 2: qc-chief R1(B) 반려 반영 — 토큰 재사용, 문서 단위 원자적 색인, 스키마 권한을 배포자로, KV 권한 축소, AKS 서브넷 권한, DB 첫 설정 비superuser 구조, 시간 예산, 경로 순서 고정, 동의어 갱신, simple 구문 이스케이프, 예산 경보·지출 한도 점검, 로컬 빌드 → ACR 푸시, 표현 정정 · **개정 3(2026-11-28): Azure 실제 배포(2026-11-27 22:18 what-if → 3회차 성공) 결과 반영** — PostgreSQL SKU(B1ms 불가 → D2ds_v4), AKS CPU 예약·교체 순서, **Azure 기본 하이브리드 native → split**(native 의 null 순위가 agent FAQ 관련도 검사를 깨뜨림 — §4.3·§4.5 정정), 재생성 중복 문장 차단, §9.1 배포에서 배운 것, §10 V7d·V8 실행 결과, §11 위험·교훈 · 개정 3-1(2026-11-28): qc R7 [A] 반려 반영 — 97%·98% 를 '관찰'로 표시하고 패치 후 실측 파일(87%·98%) 추가, 1회차 생성 수를 2회차 what-if 근거의 35개로 정정, 반품 답에 핵심 문장이 없다는 사실(§9.1·V8e·R16), F5 의 S1 원인 미확인 · 개정 3-2(2026-11-28): qc R8 A-R8-1 반영 — 반품 답 핵심 문장이 "보류돼" 빠졌다는 원인 단정 삭제(보류된 문장의 글은 기록되지 않아 원인 미확인, M7+·V8e·R16) |
+| 입력(근거) | `../1주차/P3_설계/W1-P3-01_아키텍처설계서.md`·`W1-P3-02_데이터설계서.md`·`adr/ADR-001~004`·`api/*.yaml`, `../2주차/P1_기획/W2-P1-01_품질기준선.md`, `app/`(2주차 복사본) 코드·매니페스트·`platform/data`, 공식 문서(§12, 2026-11-27 확인), **배포 증적 `../P7_배포/evidence/2611272218/`(what-if)·`2611272219/`(1회차)·`2611272233/`(2회차)·`2611272255/`(3회차, 20개 파일 — qc R7 뒤 `.log` 포함·노드 설명 2개 추가)** |
+| 상태 | 검증(정적·단위·AGE 실DB·배포 부품 리허설 PASS + **Azure 실배포 3회차 스모크 PASS**(RUN_TS 2611272255). 2주차 20문항 품질 비교(M8)·한국어 Recall·Azure AGE 지연은 **미측정** — `../P8_검증/W3-P8-01_검증.md` §2b·§3). 리소스 그룹 `rg-retail-w3` 은 2026-11-28 수업 제출까지 켜 둠 — teardown **아직 안 함** · qc R9 [A] A |
 
 ## 0. 결론 요약
 
 | 로컬(1·2주차) | Azure(운영 구성, 실습 등급 — §8.1) | 바뀌는 것 | 근거 |
 |---|---|---|---|
-| k3d(k3s v1.35) · 네임스페이스 app·data·ai | **AKS**(Free 티어, Azure CNI 오버레이, AzureLinux, OIDC 발급자 + 워크로드 ID) | 매니페스트는 그대로, 오버레이만 추가 | §3.1 · ADR-008 |
+| k3d(k3s v1.35) · 네임스페이스 app·data·ai | **AKS**(Free 티어, 1.36, Azure CNI 오버레이, AzureLinux, OIDC 발급자 + 워크로드 ID) | 매니페스트는 그대로, 오버레이만 추가(개정 3: Azure 오버레이에서 앱 4종 CPU 요청 100m → 50m, 교체 순서 maxSurge 0) | §3.1 · §9.1 · ADR-008 |
 | Traefik Ingress `localhost:8080` | AKS **앱 라우팅**(관리형 NGINX) | `ingressClassName` 1줄 | §3.1 |
 | 로컬 빌드 → `k3d image import` | **ACR** Basic · 로컬 `docker build`(BuildKit) → `docker push` · kubelet **관리 ID** → AcrPull | 이미지 이름 접두사 | §3.1 |
-| PostgreSQL 17.2 StatefulSet | **Azure Database for PostgreSQL Flexible Server 17**(B1ms, VNet 사설 접근, Entra 인증만) | DB_URL·DB_USER, 비밀번호 없음 | §3.2 |
+| PostgreSQL 17.2 StatefulSet | **Azure Database for PostgreSQL Flexible Server 17**(General Purpose **Standard_D2ds_v4** — B1ms 는 이 구독·koreacentral 에서 `SkuNotAvailable`(배포 1회차), VNet 사설 접근, Entra 인증만) | DB_URL·DB_USER, 비밀번호 없음 | §3.2 · §9.1 |
 | **Elasticsearch 8.15.3 + nori**(BM25) | **Azure AI Search** 인덱스 `kb-v1` 텍스트 필드(`ko.lucene` + 동의어 맵) | retrieval-service 어댑터 | §4 · ADR-005 |
-| **Qdrant 1.12.4**(벡터 1024, Cosine) | 같은 AI Search 인덱스의 **벡터 필드** `content_vector`(HNSW cosine 1024) + **하이브리드 질의**(서버 RRF) | 저장소 2개 → 1개 | §4 · ADR-005 |
+| **Qdrant 1.12.4**(벡터 1024, Cosine) | 같은 AI Search 인덱스의 **벡터 필드** `content_vector`(HNSW cosine 1024) + **하이브리드 질의 — Azure 기본 `split`**(키워드·벡터 2회 + 앱 RRF k=60, 개정 3). 서버 RRF 1회(`native`)는 선택지로만 남김(§4.3) | 저장소 2개 → 1개 | §4 · ADR-005 |
 | **Neo4j 5.26 community**(그래프 RAG) | **PostgreSQL + Apache AGE**(같은 Flexible Server, 그래프 `retail_graph`) — **평가 결과 채택**(동등성·멱등·지연 로컬 실측 PASS) | Cypher 템플릿 4종 재작성 + 실행기 | §5 · ADR-007 |
 | LiteLLM → 호스트 Ollama(qwen2.5:3b·bge-m3) | LiteLLM(AKS 유지) → **Azure OpenAI**(chat 배포 + text-embedding-3-large `dimensions=1024`), Entra 토큰 | LiteLLM 설정 파일만(별칭 유지) | §3.3 |
 | `.env` → K8s Secret `retail-secrets` | **Key Vault**(RBAC) → Secrets Store CSI(워크로드 ID) → 같은 이름의 Secret | 비밀 4개 → 1개(LiteLLM 내부 키) | §6.5 |
@@ -78,11 +78,14 @@ PostgreSQL(catalog·chat 스키마) ← catalog-service·chat-service(Flyway)
 | ACR Basic, 관리자 계정 끔, 로컬 BuildKit 빌드 → 푸시(`az acr login` = Entra 토큰) | Spring 3종 Dockerfile 이 BuildKit 전용 `RUN --mount=type=cache` 를 쓰므로 ACR 작업(`az acr build`) 대신 로컬 Docker 로 같은 빌드를 재현. 이미지 pull 은 **kubelet 관리 ID**(AcrPull) | 파드별 pull 비밀(비밀이 늘어남), `az acr build`(BuildKit 문법 지원 여부 미확인 — R1) |
 | Container Insights → Log Analytics(30일) | 기존 JSON 로그(ts·level·service·requestId)를 그대로 수집 | 별도 로그 스택 |
 
+**개정 3(배포 중 `kubectl describe` 관찰 — 97%·98% 는 당시 파일 증적 없음):** 노드 2 × D2as_v5 는 AKS 애드온(앱 라우팅 NGINX 500m × 2 등)이 CPU 요청의 대부분을 먼저 잡아, 노드 CPU 요청률 97%·98% 에서 retrieval-service 가 `Insufficient cpu` 로 Pending 이 됐다(배포 3회차). 애드온 요청(NGINX 500m × 2 등)과 50m 패치 후 노드 요청률 87%·98% 는 2026-11-28 00:36 실측 파일 `../P7_배포/evidence/2611272255/pod_cpu_requests.txt`·`nodes_allocated.txt`. 노드를 늘리지 않고 Azure 오버레이에서 실사용이 적은 앱 4종(agent-orchestrator·api-gateway·catalog-service·chat-service)의 CPU **요청**을 100m → 50m 로 낮추고(한도는 그대로, 커밋 9c2b48c), 교체 순서를 `maxSurge: 0`·`maxUnavailable: 1` 로 바꿨다(커밋 7513265 — 여유 CPU 가 없어 새 파드를 먼저 띄울 수 없음). 운영 등급이면 노드를 3대로 늘리거나 애드온 전용 시스템 노드풀을 둔다(§8.1). 상세 §9.1.
+
 ### 3.2 PostgreSQL
 
 | 항목 | 로컬 | Azure | 비고 |
 |---|---|---|---|
 | 버전 | 17.2 | Flexible Server **17** | 같은 주 버전 → Flyway V1 그대로. AGE 1.7.1 지원 버전 |
+| 크기(SKU) | — | **General Purpose Standard_D2ds_v4**(Bicep 매개변수 `pgSkuName`·`pgTier`, 커밋 a0b470d) | 처음 설계한 Burstable B1ms 는 이 구독(Azure in Open)·koreacentral 에서 `SkuNotAvailable` — 배포 1회차에 PG 서버와 그 하위 2개(관리자·`azure.extensions` 설정)를 뺀 35개 생성(2회차 what-if `../P7_배포/evidence/2611272233/whatif.json` = Create 3 · NoChange 16 · Modify 19, 실패 기록 `deploy_attempt1.log`) |
 | 인증 | 비밀번호(Secret) | **Entra 만**(`passwordAuth: Disabled`) | 앱 = 워크로드 ID 토큰을 비밀번호로(§6.4) |
 | 계정 | `retail` 1개(모든 서비스 공유) | 관리 ID 별 역할 4개: catalog·chat(자기 스키마 소유), retrieval(그래프 읽기), ingest(그래프 쓰기) | `postgres-bootstrap.sql` |
 | 네트워크 | 클러스터 내부 | VNet 위임 서브넷, 공개 접근 끔 | |
@@ -93,8 +96,8 @@ PostgreSQL(catalog·chat 스키마) ← catalog-service·chat-service(Flyway)
 
 | 별칭(앱이 부르는 이름) | 로컬 | Azure | 차이 |
 |---|---|---|---|
-| `chat-small`·`chat-large` | Ollama qwen2.5:3b | Azure OpenAI 배포 `chat`(기본 gpt-4.1-mini — 지역 제공 여부 배포 전 확인) | 품질↑, 토큰 과금 |
-| `embed` | Ollama bge-m3(1024) | `text-embedding-3-large`, **dimensions=1024** | 차원은 같지만 **모델이 달라 벡터 호환 안 됨 → 재색인 필수**(§4.6) |
+| `chat-small`·`chat-large` | Ollama qwen2.5:3b | Azure OpenAI 배포 `chat`(gpt-4.1-mini `2025-04-14`, GlobalStandard 30 — koreacentral 배포 성공, 개정 3) | 품질↑, 토큰 과금 |
+| `embed` | Ollama bge-m3(1024) | `text-embedding-3-large`(버전 1, Standard 30 — koreacentral 배포 성공), **dimensions=1024** | 차원은 같지만 **모델이 달라 벡터 호환 안 됨 → 재색인 필수**(§4.6) |
 
 LiteLLM 은 그대로 둔다(별칭·폴백·사용량 기록·시간 예산이 1주차 설계 §4 그대로 유지). 인증은 `enable_azure_ad_token_refresh: true` — 키 없이 Entra 토큰(DefaultAzureCredential → 웹훅이 넣은 워크로드 ID 환경 변수). 대안 APIM AI 게이트웨이는 관리형이지만 별칭·폴백 설정을 새로 짜야 하고 Developer 티어 이상 비용이 들어 다음 단계로 미룬다.
 
@@ -130,15 +133,17 @@ LiteLLM 은 그대로 둔다(별칭·폴백·사용량 기록·시간 예산이 
 
 ### 4.3 하이브리드 질의 — split / native 두 방식
 
-| | split(로컬과 같은 방식) | **native(Azure 기본)** |
+**개정 3: Azure 기본값을 native → `split` 으로 바꿨다**(`overlays/azure/templates/workload-identity.yaml` 의 `HYBRID_MODE=split`, 커밋 9a89f0c — 설정만, 코드 변경 0). 이유: native 는 `bm25_rank`·`vector_rank` 를 늘 `null` 로 돌려주는데, agent-orchestrator 의 FAQ 근거 충분성 검사 `tbd06_sufficient`(`app/tools/evidence.py`)가 바로 이 두 순위를 읽는다. 규칙은 "policy·faq 문서 중 `bm25_rank ≤ k` 이고 `vector_rank ≤ k` 인 hit 가 1개 이상, 모든 `vector_rank` 가 null 이면(=임베딩 실패로 본다) `bm25_rank = 1` 인 hit 가 있을 때만" 이다. native 에서는 두 순위가 모두 null 이라 두 갈래 다 거짓 → FAQ 에이전트가 답을 만들지 않고 늘 "확인할 수 없습니다. 상담원 연결 …" 만 나왔다(배포 3회차 실측, `../P7_배포/evidence/2611272255/screen_chat_fallback.jpg`). split 은 1·2주차와 같은 순위를 채워 이 검사가 원래대로 동작한다. native 는 **검색기별 순위를 읽는 소비자가 없을 때만** 고를 수 있는 선택지로 남긴다.
+
+| | **split(Azure 기본, 개정 3) · 로컬과 같은 방식** | native(선택 — 지금은 쓰지 않음) |
 |---|---|---|
 | 요청 | 키워드 1회(`search`) + 벡터 1회(`vectorQueries`) 병렬 → 앱이 RRF(k=60) | **1회**: `search` + `vectorQueries[{kind:vector, k, fields:content_vector}]` → 서버가 RRF |
-| `bm25_rank`·`vector_rank` | 채움(검색기별 순위, 평가·디버깅용) | `null`(계약상 nullable — 응답에 검색기별 순위 없음) |
+| `bm25_rank`·`vector_rank` | 채움(검색기별 순위) — **agent 의 FAQ 근거 검사(tbd06)가 이 값을 쓴다** | `null`(스키마상 nullable 이지만 **의미상 비호환** — tbd06 이 늘 '근거 부족'으로 판정, §4.5) |
 | 임베딩 실패 | 벡터 쪽만 빠짐 → BM25 만, `degraded=true` | 같은 의미: 키워드 질의로 바꿔 `degraded=true` |
 | 시간 예산 | 두 검색 병렬, 각 `search_timeout_s` | 임베딩 → 검색이 순서대로라 **합계**를 `search_timeout_s`(4.5초, 툴 1회 5초 안) 안에 — 검색에는 남은 시간만 준다(R1, 시험 `test_native_respects_total_time_budget`) |
 | 검색 서비스 실패 | 503 `ES_UNAVAILABLE`(계약의 코드 이름 유지) | 같음 |
 | 왕복 | 2회(병렬) | 1회 |
-| 용도 | 이전 직후 로컬과 순위 비교·회귀 분석 | 운영 |
+| 용도 | **Azure 기본(개정 3)** + 로컬과 순위 비교·회귀 분석 | 검색기별 순위를 읽는 소비자를 없애거나 바꾼 뒤에만(개정 2 까지는 '운영 기본'이었음 — 철회) |
 
 질의어는 simple 구문의 연산자 문자(`+ - & | ! ( ) { } [ ] ^ " ~ * ? : \ /`)를 `\` 로 이스케이프한다 — ES `multi_match` 처럼 글자 그대로 찾게(R1). 필터는 OData 로 바꾼다: `doc_type eq 'policy' and tags/any(t: search.in(t, '반품|교환', '|'))` — tags 는 "하나라도 일치"(ES `terms`·Qdrant `MatchAny` 와 같은 의미), 구분자 `|` 로 쉼표·공백이 든 태그도 안전. 작은따옴표는 `''` 로 이스케이프.
 
@@ -150,6 +155,8 @@ LiteLLM 은 그대로 둔다(별칭·폴백·사용량 기록·시간 예산이 
 
 ### 4.5 계약 호환 규칙
 
+- **정정(개정 3) — "nullable 이면 null 로 둬도 계약 위반이 아니다"는 틀렸다.** 개정 2 까지 §4.3 표와 ADR-005 근거 2 는 `Hit.bm25_rank`·`vector_rank` 가 계약(`api/retrieval.yaml`)에서 nullable 이므로 native 에서 늘 null 이어도 안전하다고 적었다. 스키마(형식) 검사는 통과하지만, 아래쪽 소비자(agent-orchestrator `tbd06_sufficient`)가 그 값을 **판단 근거로 읽고 있었고**, null 은 거기서 '임베딩 실패' 신호라는 별도 의미였다. 그래서 FAQ 에이전트가 생성 단계에 들어가지 못했다(§4.3). 이번 이전 설계가 만든 결함이며, 시험(retrieval-service 112건·계약 검증)은 서비스 하나만 봐서 잡지 못했다.
+- 규칙(추가): 계약 필드를 '가끔 null' 에서 '늘 null' 로 바꾸는 변경은 형식 호환만으로 판단하지 않는다 — 그 필드를 읽는 소비자를 저장소 전체에서 찾아(`grep bm25_rank`) 의미까지 확인하고, 실제 연결 경로(agent → retrieval)로 한 번 돌려 본 뒤에 기본값으로 삼는다.
 - `/healthz` 응답 키(`elasticsearch`·`qdrant`·`neo4j`)는 계약이라 이름을 바꾸지 않는다. Azure 백엔드에서는 앞의 둘 = AI Search 인덱스, `neo4j` = PostgreSQL+AGE 그래프 상태를 뜻한다(운영 문서에 명시).
 - `/ingest/seed` 는 질의 파드에서 `INGEST_ENABLED=false` 면 403 `INGEST_DISABLED`(계약 추가 응답 — 로컬 기본값은 true 라 기존 동작 그대로).
 
@@ -165,9 +172,9 @@ ES·Qdrant 데이터는 덤프하지 않는다. ① 원본은 시드(`data/seed`
 |---|---|---|---|
 | G1 | 기능 동등: 조회 템플릿 4종이 같은 시드에서 같은 사실(주어·관계·목적어·상태·범위)을 돌려줌 | 시드에서 직접 계산한 정답과 100% 일치(3개 기준일) | **PASS** — 3개 기준일 × 4템플릿 × 모든 대상 ID 일치, 모든 직접 대상 쌍에서 직접 경로가 `paths[0]`(AGE 1.7.0, W3-P8-01 V4, RUN_TS 2611271837) |
 | G2 | 적재 멱등: MERGE 2회 후 노드·관계 수 동일 | 일치 | **PASS** — 노드 5종·관계 5종 수 = 시드, 2회 후 동일. 비superuser 권한 구조에서도 적재·읽기 PASS(V4b) |
-| G3 | 지연: 템플릿 1회 p95 | < `GRAPH_TIMEOUT_S` 4초(시간 예산), 목표 < 100ms | **PASS(로컬)** — p95: product_promotions 1.40ms · category_promotions 2.18ms · product_co_purchase 8.26ms · brand_stores 1.30ms(최대 331ms = 첫 호출 계획 수립). 잠금 대기·연결 포함 시간 상한 시험 PASS. Azure B1ms·네트워크 왕복은 V8 에서 다시 잰다 |
+| G3 | 지연: 템플릿 1회 p95 | < `GRAPH_TIMEOUT_S` 4초(시간 예산), 목표 < 100ms | **PASS(로컬)** — p95: product_promotions 1.40ms · category_promotions 2.18ms · product_co_purchase 8.26ms · brand_stores 1.30ms(최대 331ms = 첫 호출 계획 수립). 잠금 대기·연결 포함 시간 상한 시험 PASS. **Azure(D2ds_v4)·네트워크 왕복 포함 지연은 미측정**(개정 3 — 스모크는 그래프 사실 2건이 돌아오는 것만 확인, `live_check.json`) |
 | G4 | 결과 직렬화: 응답이 계약 `Fact` 스키마 | JSON 기본형 | 단위 시험 PASS(agtype 해석) |
-| G5 | 운영: 관리형(백업·패치·HA 선택), Entra 인증 | 예 | **설계상 예(실측 전)** — Flexible Server 의 백업·패치·Entra 는 문서 기능, 이 프로젝트에서 동작은 V8(배포 후) 에서 확인 |
+| G5 | 운영: 관리형(백업·패치·HA 선택), Entra 인증 | 예 | **Entra 부분 실측 PASS(개정 3)** — DB 첫 설정에서 관리 ID 역할 4개 생성·AGE 확장(`pg_bootstrap.log`), 색인 Job 이 그래프 154건 적재(`ingest.log`), catalog-service 가 비밀번호 없이(JDBC Entra 플러그인) 연결해 프로모션 3건 표시(`screen_promotions.jpg`). 백업·패치·HA 는 **확인하지 않음** |
 | G6 | 비용: 추가 서버 | 0 | 0 — catalog·chat 과 **같은 서버**의 같은 DB |
 | G7 | 이식 비용 | 서비스 코드 변경 ≤ 어댑터 1개 | 어댑터 1개 + 템플릿 파일 1개, `service.py` 그래프 로직 변경 0 |
 
@@ -196,7 +203,7 @@ ES·Qdrant 데이터는 덤프하지 않는다. ① 원본은 시드(`data/seed`
 
 | 대안 | 장점 | 단점 | 판단 |
 |---|---|---|---|
-| **PostgreSQL + AGE**(같은 서버) | 추가 비용 0, Entra·백업·VNet 을 catalog 와 공유, openCypher 유지 | Cypher 부분집합(서브쿼리·시간 함수 없음), 커뮤니티 규모 작음 | **채택**(로컬 G1~G3 PASS) — Azure 실측(V8)에서 G3 재확인 |
+| **PostgreSQL + AGE**(같은 서버) | 추가 비용 0, Entra·백업·VNet 을 catalog 와 공유, openCypher 유지 | Cypher 부분집합(서브쿼리·시간 함수 없음), 커뮤니티 규모 작음 | **채택**(로컬 G1~G3 PASS, Azure 에서 적재 154건·스모크 그래프 사실 2건 동작 — Azure 지연(G3)은 미측정) |
 | Neo4j AuraDB(관리형) | 템플릿 수정 0 | 별도 업체·과금, Entra 워크로드 ID 미지원(비밀번호 비밀 남음), VNet 사설 연결 제약 | 기각(비밀이 다시 생김) |
 | Neo4j community 를 AKS StatefulSet 으로 | 수정 0 | 백업·패치·디스크를 직접 운영, 비밀번호 비밀 | 기각(관리형 원칙 위배) |
 | Cosmos DB for Apache Gremlin | 관리형·Entra | 쿼리 언어 전면 재작성(Gremlin), 비용 | 기각 |
@@ -263,12 +270,13 @@ PostgreSQL 은 VNet 사설 접근만(공개 끔). AI Search·Azure OpenAI·Key V
 
 | 서비스 | 변경 | 파일 |
 |---|---|---|
-| retrieval-service | 백엔드 선택(`SEARCH_BACKEND`·`GRAPH_BACKEND`·`HYBRID_MODE`), AI Search 어댑터, AGE 어댑터, Entra 토큰, 색인 CLI, native 하이브리드 경로 | `config.py`·`app.py`·`service.py`(native 함수 추가)·`identity.py`·`stores_azure.py`·`stores_age.py`·`ingest_cli.py`, 의존성 `azure-identity==1.27.0`·`psycopg[binary]==3.3.9` |
+| retrieval-service | 백엔드 선택(`SEARCH_BACKEND`·`GRAPH_BACKEND`·`HYBRID_MODE` — Azure 값은 split, 개정 3), AI Search 어댑터, AGE 어댑터, Entra 토큰, 색인 CLI, native 하이브리드 경로(선택지로 유지) | `config.py`·`app.py`·`service.py`(native 함수 추가)·`identity.py`·`stores_azure.py`·`stores_age.py`·`ingest_cli.py`, 의존성 `azure-identity==1.27.0`·`psycopg[binary]==3.3.9` |
 | chat-service·catalog-service | 런타임 의존성 1줄, 환경 변수(오버레이) | `build.gradle` |
 | ai-gateway | Azure 설정 파일 | `overlays/azure/templates/litellm-azure.yaml` |
 | 플랫폼 데이터 | AI Search 인덱스·동의어 맵, AGE 문장·스키마 | `platform/data/aisearch-*.json`, `age-queries.cypher`, `age-schema.sql` |
 | 인프라 | Bicep, DB 첫 설정 SQL, 배포·정리 스크립트, 오버레이 렌더러 | `platform/azure/*`, `platform/k8s/overlays/azure/templates/*` |
-| web·api-gateway·agent-orchestrator | 없음(이미지 레지스트리만) | — |
+| agent-orchestrator | **개정 3**: critic 되돌림 뒤 재생성 때 표현만 바꾼 같은 문장 반복을 버림(`is_near_duplicate` — 공백·문장부호 제거 후 포함 또는 유사도 0.85, 커밋 93177d5). Azure 실측에서 반품 답변의 같은 문장이 3번 나온 결함 대응(`agent_probe_s3_split_before_dedupe.txt`). 이 이미지만 태그 93177d5 로 다시 빌드 | `app/agents/workers.py`, `tests/test_near_duplicate.py`(4건) |
+| web·api-gateway | 없음(이미지 레지스트리만) | — |
 
 ## 8. 비용·과금 안전(월, 추정 — 배포 전 Azure 가격 계산기로 확인)
 
@@ -277,8 +285,10 @@ PostgreSQL 은 VNet 사설 접근만(공개 끔). AI Search·Azure OpenAI·Key V
 2. **예산 경보**: Bicep `budget`(리소스 그룹, 월) 50·80·100%(실제)·100%(예측)에서 배포자 메일. 경보는 알림일 뿐 차단은 1이 한다.
 3. **정리 기한**: 발표 직후(늦어도 1주) `teardown-azure.ps1`. 남은 과금 대상 확인은 `-Check`.
 
+**실측(개정 3):** ① 0단계가 구독 'Azure in Open'(`quotaId=AzureInOpen_2014-09-01`)의 `spendingLimit=On` 을 읽고 진행했다(`../P7_배포/evidence/2611272255/subscription_policies.json`, 세 번 모두 같은 값). ② 비용은 배포 세션의 **추정 약 700원/시간**(D2ds_v4 포함) — 가격 계산기 화면·청구 내역 증적은 남기지 않았으므로 확정 금액이 아니다. 실제 청구는 정리 2~3일 뒤 비용 분석에서 확인한다. ③ 정리: 2026-11-28 수업 제출까지 켜 두고 **수업 직후 `teardown-azure.ps1 -ResourceGroup rg-retail-w3`** — 이 문서 작성 시점(2026-11-28)에는 **아직 실행하지 않았다**(공인 주소 `http://20.196.227.246/` 도 그때 사라진다).
+
 ### 8.1 실습 등급과 운영 등급
-이 배포는 "운영 형태를 갖춘 실습 환경"이다. SLA 가 있는 운영 등급으로 올릴 때 바꿀 것: AKS **Standard** 티어 + 가용성 영역 노드 3개, PostgreSQL **General Purpose** + 영역 중복 HA, AI Search **S1 이상 복제본 2(읽기 SLA)·3(읽기·쓰기 SLA)**, 사설 엔드포인트(§6.6). 지금 SKU(AKS Free·Burstable B1ms·Search Basic 복제 1)는 비용 최소화가 목적이며 SLA 를 주지 않는다(R1 정정).
+이 배포는 "운영 형태를 갖춘 실습 환경"이다. SLA 가 있는 운영 등급으로 올릴 때 바꿀 것: AKS **Standard** 티어 + 가용성 영역 노드 3개(+ 애드온 전용 시스템 노드풀 — 2대에서는 애드온이 CPU 요청을 거의 다 잡았다, §3.1), PostgreSQL **General Purpose** + 영역 중복 HA, AI Search **S1 이상 복제본 2(읽기 SLA)·3(읽기·쓰기 SLA)**, 사설 엔드포인트(§6.6). 지금 SKU(AKS Free·PostgreSQL General Purpose D2ds_v4 단일 서버(HA 없음 — B1ms 가 이 구독·지역에서 불가해 올림)·Search Basic 복제 1)는 비용 최소화가 목적이며 SLA 를 주지 않는다(R1 정정).
 
 출처 없는 금액은 쓰지 않는다. 과금 단위와 크기만 적고, 금액은 배포 전 [가격 계산기](https://azure.microsoft.com/pricing/calculator/)로 `koreacentral` 기준 확인해 `P7_배포/evidence` 에 남긴다.
 
@@ -286,7 +296,7 @@ PostgreSQL 은 VNet 사설 접근만(공개 끔). AI Search·Azure OpenAI·Key V
 |---|---|---|---|
 | AKS | Free 티어(컨트롤 플레인 무료) + D2as_v5 × 2 | 노드 VM 시간 | 가장 큰 항목. 실습 뒤 즉시 삭제 |
 | Azure AI Search | Basic(복제 1·파티션 1) | 시간(켜 두면 계속) | 사용량과 무관하게 과금 |
-| PostgreSQL Flexible | B1ms, 32GB | 시간 + 저장소 | |
+| PostgreSQL Flexible | General Purpose Standard_D2ds_v4, 32GB(개정 3 — B1ms 불가) | 시간 + 저장소 | B1ms 보다 시간 단가가 큼 |
 | Azure OpenAI | chat GlobalStandard, embed Standard | 토큰 | quick_set 20문항 × 수 회 수준 |
 | ACR | Basic | 일 | |
 | Log Analytics | 사용량 | GB | 30일 보존 |
@@ -313,6 +323,30 @@ GitHub Actions 로 자동화할 경우: Entra 앱(또는 사용자 할당 ID)에
 
 **되돌리기:** 로컬 k3d 스택은 그대로 남아 있다(1·2주차 폴더 수정 없음). 앱은 같은 이미지에서 `SEARCH_BACKEND=elastic`·`GRAPH_BACKEND=neo4j` 로 원래 저장소를 쓴다. Azure 쪽 문제는 리소스 그룹 삭제로 원상 복구.
 
+### 9.1 실제 배포 기록과 배운 것(개정 3, 2026-11-27 · 리소스 그룹 `rg-retail-w3` · koreacentral)
+
+| 단계 | 실행 결과 | 증적(`../P7_배포/evidence/…`) |
+|---|---|---|
+| M1 what-if | 22:18 — **Create 38 · Modify 0 · Delete 0**. 구독 'Azure in Open', `spendingLimit=On` | `2611272218/whatif.json`·`subscription_policies.json` |
+| M2 1회차 | 22:19 시작, 2단계 Bicep 배포 실패 — PostgreSQL `SkuNotAvailable`(B1ms), PG 서버와 그 하위 2개를 뺀 35개 생성(2회차 what-if Create 3) | `2611272219/steps.log`, `2611272255/deploy_attempt1.log`, `2611272233/whatif.json` |
+| M2~M3 2회차 | 22:33 시작, 0~3단계 성공(PG `shared_preload_libraries` = `pg_cron,pg_stat_statements` → `+age`), 4단계 실패 — 로컬 Docker Desktop 엔진 파이프 없음(`dockerDesktopLinuxEngine`) | `2611272233/steps.log`·`pg_preload.txt`, `2611272255/deploy_attempt2.log` |
+| M2~M5 3회차 | 22:55 시작, 0~8단계 실행. 이미지 6종 푸시(태그 a0b470d), DB 첫 설정(역할 4개·DB·AGE 확장·GRANT), 검색 스키마, 오버레이 적용. 8단계 `kubectl wait --timeout=900s` 시간 초과(ai-gateway 만 Available) | `2611272255/steps.log`·`deploy_attempt3.log`·`pg_bootstrap.log`·`outputs.json` |
+| M5 복구 | 앱 4종 CPU 요청 50m + `maxSurge 0` 오버레이 재적용 → 앱 7종(web·api-gateway·chat·catalog·agent·retrieval·ai-gateway) 모두 Running | 커밋 9c2b48c·7513265 |
+| M6 색인 | 9단계를 같은 `deploy-lib.ps1` 함수로 손으로 실행: documents 59 · chunks 77 · AI Search 77 · 그래프 154, `WorkloadIdentityCredential.get_token succeeded` | `2611272255/ingest.log` |
+| M7 스모크 | 10단계 손으로 실행: `pass=true` — healthz ok(계약 키 이름 그대로), 하이브리드 hit 3(1위 FAQ-01), 그래프 사실 2 | `2611272255/live_check.json`, `urls.txt`(`http://20.196.227.246/`) |
+| M7+ 화면 | 챗봇이 처음엔 "확인할 수 없습니다"만 → split·중복 문장 차단 후 S3 반품 답변(근거 5개 인용 — 단 핵심 문장 POL-OMNI 제1조의 내용은 답에 없음, 보류 때문인지는 기록이 없어 모름, R16)·S1 상품 카드 3개. 프로모션 화면 진행 중 3건 | `screen_chat_fallback.jpg` → `screen_chat_s3_after_fix.jpg`·`screen_chat_s1_after_fix.jpg`, `screen_promotions.jpg` |
+| M8 품질 비교 | **미실행** — 2주차 quick_set 20문항 비교를 돌리지 않음 | — |
+
+| # | 발견 | 원인 | 조치 | 다음에 미리 할 일 |
+|---|---|---|---|---|
+| F1 | PostgreSQL B1ms `SkuNotAvailable` | 구독 종류(Azure in Open)·지역에 따라 Burstable 크기를 못 씀. what-if 는 이것을 잡지 못한다(38 Create 로 정상 표시) | `pgSkuName` 매개변수화, 기본 D2ds_v4·GeneralPurpose(a0b470d) | 배포 전 `az postgres flexible-server list-skus -l koreacentral` 로 그 구독에서 고를 수 있는 크기 확인을 0단계에 넣는다 |
+| F2 | retrieval-service `Pending`(Insufficient cpu) | 노드 2 × D2as_v5 의 CPU 요청률 97%·98%(배포 중 관찰, 당시 파일 증적 없음) — 대부분 AKS 애드온(앱 라우팅 NGINX 500m × 2 등, `2611272255/pod_cpu_requests.txt`)이 예약. 50m 패치 후 실측 87%·98%(`2611272255/nodes_allocated.txt`). 앱 요청 합이 남은 자리를 넘음 | 앱 4종 요청 100m → 50m(9c2b48c), `maxSurge 0`·`maxUnavailable 1`(7513265) | 렌더 결과의 CPU 요청 합 + 애드온 예약을 노드 할당 가능량과 비교하는 정적 검사, 또는 노드 3대 |
+| F3 | Pod 3개가 Secret `retail-secrets` 없음으로 멈춤 | Key Vault CSI 드라이버는 **그 볼륨을 마운트하는 파드가 실행될 때만** Secret 을 만든다. 마운트하는 파드 = retrieval-service 인데 F2 로 Pending → Secret 이 안 생김 → secretKeyRef 로 읽는 파드들이 시작 못 함(순서 의존) | F2 해결로 retrieval-service 가 뜨자 Secret 동기화 | Secret 을 만드는 파드를 가장 작은 요청으로 먼저 띄우거나, 동기화 전용 작은 Deployment 를 둔다 |
+| F4 | 4단계 이미지 빌드 실패 | 배포가 **로컬 Docker Desktop** 에 의존(BuildKit 빌드 → push). 엔진이 멈춰 있었음(옛 dockerInference 소켓 파일) | 사용자가 파일 삭제·Docker 재시작 후 3회차 | 0단계에서 `docker info` 를 확인하거나, CI(GitHub Actions) 빌드로 옮긴다(§9 위 문단) |
+| F5 | 챗봇이 "확인할 수 없습니다"만(S3·S1 화면 모두) | S3(FAQ): native 의 null 순위 → agent FAQ 근거 검사 실패(§4.3·§4.5) — **이 설계가 만든 결함**. S1 화면 실패 원인은 **미확인** — tbd06 은 FAQ 에이전트만 쓰고, 직접 호출한 `agent_probe_s1_before_fix.txt` 는 카드 3개를 냄(대화 기록에 앞 질문 실패가 함께 넘어간 영향으로 추정) | `HYBRID_MODE=split`(9a89f0c, 설정만) | 계약 필드 의미 변경은 소비자 grep + 실제 연결 경로 시험 |
+| F6 | 반품 답변의 같은 문장 3회 | critic 되돌림 뒤 재생성 때 모델이 표현만 바꿔 같은 문장을 다시 씀(`agent_probe_s3_split_before_dedupe.txt`) | `is_near_duplicate`(93177d5), agent 시험 127 passed·8 skipped(`../P8_검증/evidence/W3-P8-01_pytest_agent_2611280006.txt`) | — |
+| F7 | 8단계 시간 초과 뒤 9·10단계 | 스크립트가 8단계에서 멈춤 | 같은 `deploy-lib.ps1` 함수로 9·10단계를 손으로 실행 | 스크립트에 `-FromStep` 같은 이어 하기 옵션(미구현) |
+
 ## 10. 검증 계획
 
 | # | 검증 | 방법 | 상태 |
@@ -325,24 +359,36 @@ GitHub Actions 로 자동화할 경우: Entra 앱(또는 사용자 할당 ID)에
 | V6 | Spring 의존성·전체 시험 | `gradlew test`(Testcontainers) | PASS catalog 68/68 · chat 61/61 |
 | V7a | Bicep 컴파일 | `az bicep build`(Bicep 0.49.2) | **PASS**(경고 1 → 수정, 재빌드 경고 0) |
 | V7b | 스크립트 구문 | PowerShell 5.1 파서 | **PASS** 오류 0 |
-| V7d | 배포 미리 보기 | `deploy-azure.ps1 -WhatIf` | **미실행** — 기관 테넌트 로그인이 보안 기본값(530035)으로 차단 |
-| V7c | 배포 부품 리허설(6단계 DB 첫 설정·10단계 스모크) | `verify-deploy-steps.ps1`(로컬 k3d, PS 5.1) | **PASS** 7/7 — 토큰 파일·Secret 잔존 0, ConfigMap = SQL 원문, Job 서버 검증, 한글 질의 왕복 |
-| V8 | 클라우드 실측: 하이브리드·한국어 분석 Recall, AGE 지연, 워크로드 ID 토큰 | M6~M8 | **미실행** — 배포 후 |
+| V7d | 배포 미리 보기 | `deploy-azure.ps1 -WhatIf` | **PASS**(개정 3) — 2026-11-27 22:18, Create 38 · Modify 0 · Delete 0, `spendingLimit=On`(`../P7_배포/evidence/2611272218/whatif.json`·`steps.log`). (처음엔 같은 테넌트 로그인이 보안 기본값 530035 로 막혔고, 로그인이 가능해진 뒤 실행 — 해제 경위는 증적 밖) |
+| V7c | 배포 부품 리허설(6단계 DB 첫 설정·10단계 스모크) | `verify-deploy-steps.ps1`(로컬 k3d, PS 5.1) | **PASS** 7/7 — 토큰 파일·Secret 잔존 0, ConfigMap = SQL 원문, Job 서버 검증, 한글 질의 왕복. 실배포에서도 6단계(`pg_bootstrap.log`)·10단계(`live_check.json`) 동작 |
+| V8a | 실배포(M2~M5) | `deploy-azure.ps1`(3회 시도, §9.1) | **PASS(3회차)** — 1회차 SKU, 2회차 로컬 Docker, 3회차 8단계 CPU 부족 → 오버레이 수정 후 앱 7종 Running |
+| V8b | 워크로드 ID 토큰(검색)·관리 ID 역할(PostgreSQL) | M4·M6 | **PASS** — `WorkloadIdentityCredential.get_token succeeded`(`ingest.log`), 관리 ID 역할 4개 생성(`pg_bootstrap.log`, 경고 2줄 `not all privileges were granted for "ag_graph"/"ag_label"` — 적재·조회는 정상) |
+| V8c | 색인 | M6 | **PASS** — documents 59 · chunks 77 · AI Search 77 · 그래프 154(`ingest.log`) |
+| V8d | 스모크 | M7 `smoke_probe.py` | **PASS** — `pass=true`, healthz ok, 하이브리드 hit 3(1위 FAQ-01), 그래프 사실 2(`live_check.json`) |
+| V8e | 화면 동작(챗봇·프로모션) | 브라우저 `http://20.196.227.246/` | **부분 PASS** — 수정 전 "확인할 수 없습니다"만(F5, S1 원인은 미확인) → 수정 후 S3 반품: 근거 5개(POL-OMNI 제1~4조·POL-RETURN 제2조) 인용, `needs_check=true` — 단 핵심 문장(제1조, 온라인 구매 → 7일 안 매장 반품 가능)의 내용은 답에 없고 반대 경우 문장(제4조)이 나옴 — 같은 답에서 일부 문장이 '확인 필요'로 보류됐지만 보류된 문장의 글은 기록되지 않아(trace 는 규칙 이름만, `workers.py:226`) 보류된 것이 제1조 문장인지, 모델이 처음부터 쓰지 않은 것인지는 모름 · S1: 5만 원 이하 상품 카드 3개(P-1003 36,000원 · P-1021 32,000원 · P-1023 45,000원), 일부 문장 '확인 필요'로 보류 · 프로모션 진행 중 3건. **답변 품질은 제한적**(보류 문장 있음, 문장 사이 띄어쓰기 빠짐) |
+| V8f | 한국어 분석 Recall(`ko.lucene`·`ko.microsoft`)·2주차 quick_set 20문항 비교(M8)·Azure AGE 지연 | M8 | **미실행** — PASS 아님 |
 
 ## 11. 위험·미확정
 
 | # | 내용 | 대응 |
 |---|---|---|
-| R1 | `ko.lucene` 이 nori mixed + 사용자 사전과 같은 토큰을 내지 않을 수 있음(단일 토큰 등록 14줄 대응 수단 없음) | 동의어 맵 12줄 + 벡터 보완, V8 에서 `ko.microsoft` 와 비교 |
+| R1 | `ko.lucene` 이 nori mixed + 사용자 사전과 같은 토큰을 내지 않을 수 있음(단일 토큰 등록 14줄 대응 수단 없음) | 동의어 맵 12줄 + 벡터 보완, `ko.microsoft` 와 비교 — **아직 미측정**(배포 뒤에도 V8f 미실행). 실배포 스모크는 하이브리드 hit 3·1위 FAQ-01 만 확인 |
 | R2 | AGE 의 `OPTIONAL MATCH`·`collect(DISTINCT …)`·`label()`·별칭 `ORDER BY` 는 매뉴얼 절 목록에 명시되지 않음 | **해소**: AGE 1.7.0 실측에서 모두 동작(V4). Azure 는 1.7.1 — 같은 계열 |
-| R3 | Azure 관리형 AGE 에서 비관리자 계정의 `create_graph` 권한 범위가 문서에 없음 | 로컬 비superuser 시험(V4b)으로 bootstrap 의 AGE-GRANTS 만으로 색인 역할이 그래프를 만듦을 확인. Azure 에서 실패하면 6단계 로그로 원인 확인 후 bootstrap 의 GRANT 를 보강(관리자가 남의 스키마를 바꾸는 방식은 쓰지 않음) |
-| R4 | LiteLLM 문서가 워크로드 ID 를 직접 언급하지 않음(DefaultAzureCredential 동작에 기댐) | M7 스모크에서 embed 호출 성공으로 확인, 실패 시 `azure_ad_token` 을 사이드카로 갱신 |
-| R5 | 모델(gpt-4.1-mini)·버전의 `koreacentral` 제공 여부 | 배포 전 `az cognitiveservices model list -l koreacentral` |
+| R3 | Azure 관리형 AGE 에서 비관리자 계정의 `create_graph` 권한 범위가 문서에 없음 | **해소(개정 3 실측)**: bootstrap 의 GRANT 로 색인 역할이 그래프를 만들고 154건 적재(`ingest.log`), 질의 역할 조회 정상(스모크 그래프 사실 2). 6단계에 경고 2줄(`not all privileges were granted for "ag_graph"/"ag_label"`)이 남았지만 동작에는 영향 없음 |
+| R4 | LiteLLM 문서가 워크로드 ID 를 직접 언급하지 않음(DefaultAzureCredential 동작에 기댐) | **해소(개정 3)**: 색인 77청크 벡터 기록(`ingest.log`)·agent 응답 usage `chat-large`(`agent_probe_*.txt`) — 둘 다 키 없이 LiteLLM → Azure OpenAI 경로. LiteLLM 파드 자체의 토큰 로그는 증적으로 남기지 않음 |
+| R5 | 모델(gpt-4.1-mini)·버전의 `koreacentral` 제공 여부 | **해소(개정 3)**: gpt-4.1-mini `2025-04-14`(GlobalStandard)·text-embedding-3-large `1`(Standard) 배포가 koreacentral 에서 생성됨(`2611272255/whatif.json` 의 배포 정의 + 배포 성공) |
 | R6 | Spring Dockerfile 의 BuildKit 전용 문법(`RUN --mount`) | **해소**: ACR 작업 대신 로컬 BuildKit 빌드 → 푸시(로컬 build-all.ps1 과 같은 빌드) |
 | R7 | AI Search·Azure OpenAI·Key Vault 공개 엔드포인트 | 다음 단계: 사설 엔드포인트 3개 + 사설 DNS |
-| R8 | AI Search 의 서버 측 RRF 상수·점수는 로컬 k=60 과 다를 수 있음 | split 모드로 로컬과 같은 계산 유지 가능, native 는 순위만 사용 |
-| R9 | Azure 관리자가 AGE 확장 객체(ag_catalog 표)에 GRANT 를 줄 수 있다는 가정 — 로컬 시험은 superuser 가 확장을 만든 뒤 관리자 흉내 계정에 같은 권한을 넘겨 재현(완전히 같지는 않음) | V8 첫 배포 6단계 로그로 확인, 실패 시 Azure 지원 문서 절차로 |
+| R8 | AI Search 의 서버 측 RRF 상수·점수는 로컬 k=60 과 다를 수 있음 | **개정 3**: Azure 기본이 split 이라 로컬과 같은 앱 RRF(k=60). native 를 다시 켤 때만 해당 |
+| R9 | Azure 관리자가 AGE 확장 객체(ag_catalog 표)에 GRANT 를 줄 수 있다는 가정 — 로컬 시험은 superuser 가 확장을 만든 뒤 관리자 흉내 계정에 같은 권한을 넘겨 재현(완전히 같지는 않음) | **해소(개정 3)**: 6단계 GRANT 성공(`pg_bootstrap.log`, 위 R3 의 경고 2줄 포함) |
 | R10 | api-version·AGE 버전 근거 | **해소**: 공식 API 버전 목록의 최신 안정판 2026-04-01 로 고정, AGE PG17 = 1.7.1 표와 LOAD 금지 문장을 원문 인용(`evidence/W3-P3-01_공식문서확인.md` 1·8행, 문서 갱신일 포함) |
+| R11 | (개정 3, **발생**) 계약상 nullable 필드를 '늘 null' 로 바꿔 소비자 판단이 깨짐(native → FAQ 에이전트 미생성) | split 으로 해소(§4.3). 교훈: 형식 호환 ≠ 의미 호환 — 소비자 grep + 연결 경로 실행(§4.5) |
+| R12 | (개정 3, **발생**) 노드 2대의 CPU 요청 여유가 거의 없음(97%·98% — 배포 중 관찰, 당시 파일 증적 없음. 50m 패치 후 실측 87%·98%, `../P7_배포/evidence/2611272255/nodes_allocated.txt`) — 다음 이미지 교체·파드 추가 때 다시 Pending 가능 | 요청 50m·`maxSurge 0` 로 버팀(교체 중 잠깐 1개 파드가 없어짐). 운영이면 노드 3대 또는 시스템 노드풀(§8.1) |
+| R13 | (개정 3, **발생**) Key Vault → Secret 동기화가 마운트 파드 실행에 묶여, 그 파드가 못 뜨면 다른 파드까지 연쇄로 멈춤 | §9.1 F3 — 동기화 전용 작은 파드 또는 먼저 뜨는 순서 |
+| R14 | (개정 3, **발생**) 배포가 로컬 Docker Desktop 상태에 의존 | §9.1 F4 — 0단계 `docker info` 확인, 또는 CI 빌드 |
+| R15 | (개정 3, **발생**) SKU 를 고를 수 있는지는 구독·지역에 따라 다르고 what-if 가 잡지 못함 | §9.1 F1 — 배포 전 SKU 목록 확인 |
+| R16 | 답변 품질 한계: 근거가 충분하지 않은 문장은 게이트가 '확인 필요'로 보류(설계 의도) — 실배포 반품 질문에서는 핵심 문장(POL-OMNI 제1조)이 답에 없어 질문의 예/아니오가 빠지고 반대 경우 문장(제4조 "온라인으로는 반품할 수 없습니다")만 남음(`screen_chat_s3_after_fix.jpg`). 같은 답에서 일부 문장이 보류됐지만(`needs_check=true`) 보류 단위의 글이 기록되지 않아(trace 는 규칙 이름만, `workers.py:226`) 원인 미확인, 웹 화면이 문장 사이 띄어쓰기 없이 이어 붙임("합니다.매장에서"), `test_age` 느린 질의 시간 상한 시험 보강은 이월 | 품질 비교(M8)로 보류율·정답률을 잼. 핵심 문장 누락 원인을 확인하려면 보류 단위의 글을 trace 에 남기는 코드 변경이 먼저(별도 작업, 이번 범위 밖). 웹 문장 연결은 web 서비스 작업으로 — **미해결** |
+| R17 | 정리 미실행 — 리소스 그룹이 켜져 있는 동안 시간 과금(추정 약 700원/시간) | 2026-11-28 수업 제출 직후 `teardown-azure.ps1`, 2~3일 뒤 비용 분석 0 확인 |
 
 ## 12. 확인한 공식 문서(2026-11-27)
 

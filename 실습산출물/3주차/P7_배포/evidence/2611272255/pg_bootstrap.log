@@ -1,0 +1,30 @@
+You are now connected to database "postgres" as user "<배포자 계정>".
+  pgaadauth_create_principal_with_oid   
+----------------------------------------
+ Created role for "id-retail-retrieval"
+(1 row)
+
+ pgaadauth_create_principal_with_oid 
+-------------------------------------
+ Created role for "id-retail-ingest"
+(1 row)
+
+ pgaadauth_create_principal_with_oid 
+-------------------------------------
+ Created role for "id-retail-chat"
+(1 row)
+
+ pgaadauth_create_principal_with_oid  
+--------------------------------------
+ Created role for "id-retail-catalog"
+(1 row)
+
+CREATE DATABASE
+You are now connected to database "retail" as user "<배포자 계정>".
+CREATE EXTENSION
+GRANT
+GRANT
+GRANT
+psql:/sql/bootstrap.sql:35: WARNING:  not all privileges were granted for "ag_graph"
+psql:/sql/bootstrap.sql:35: WARNING:  not all privileges were granted for "ag_label"
+GRANT

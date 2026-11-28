@@ -1,0 +1,52 @@
+﻿# kubectl describe nodes (Allocated resources) — 2026-11-28T00:36:59, 클러스터 aks-retail. 현재 상태(요청 50m 패치 뒤)라 3회차 실패 당시 97/98% 와 같지 않을 수 있음
+
+> Name:               aks-system-63977342-vmss000000
+  Roles:              <none>
+  Labels:             agentpool=system
+                      beta.kubernetes.io/arch=amd64
+                      beta.kubernetes.io/instance-type=Standard_D2as_v5
+                      beta.kubernetes.io/os=linux
+>   cpu:                2
+    ephemeral-storage:  131463532Ki
+    hugepages-1Gi:      0
+    hugepages-2Mi:      0
+    memory:             8135116Ki
+    pods:               250
+> Allocatable:
+>   cpu:                1900m
+    ephemeral-storage:  121156790891
+    hugepages-1Gi:      0
+    hugepages-2Mi:      0
+    memory:             5935564Ki
+    pods:               250
+> Allocated resources:
+    (Total limits may be over 100 percent, i.e., overcommitted.)
+    Resource           Requests      Limits
+    --------           --------      ------
+    cpu                1656m (87%)   8992m (473%)
+    memory             3822Mi (65%)  19648Mi (338%)
+> Name:               aks-system-63977342-vmss000001
+  Roles:              <none>
+  Labels:             agentpool=system
+                      beta.kubernetes.io/arch=amd64
+                      beta.kubernetes.io/instance-type=Standard_D2as_v5
+                      beta.kubernetes.io/os=linux
+>   cpu:                2
+    ephemeral-storage:  131463532Ki
+    hugepages-1Gi:      0
+    hugepages-2Mi:      0
+    memory:             8135116Ki
+    pods:               250
+> Allocatable:
+>   cpu:                1900m
+    ephemeral-storage:  121156790891
+    hugepages-1Gi:      0
+    hugepages-2Mi:      0
+    memory:             5935564Ki
+    pods:               250
+> Allocated resources:
+    (Total limits may be over 100 percent, i.e., overcommitted.)
+    Resource           Requests      Limits
+    --------           --------      ------
+    cpu                1874m (98%)   6440m (338%)
+    memory             1618Mi (27%)  12849440Ki (216%)

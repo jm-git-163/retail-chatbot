@@ -1,0 +1,955 @@
+﻿[0] 과금 안전 점검 — 구독 'Azure in Open' 의 지출 한도(크레딧 소진 시 자동 정지)
+  spendingLimit=On quotaId=AzureInOpen_2014-09-01
+[1] 리소스 그룹 rg-retail-w3 (koreacentral)
+[2] Bicep 배포(먼저 what-if)
+[3] PostgreSQL: shared_preload_libraries 에 age 추가(기존 값 유지) → 재시작
+[4] 이미지: 로컬 docker 빌드(BuildKit) → ACR 푸시, 태그 a0b470d
+Login Succeeded
+powershell : #0 building with "desktop-linux" instance using docker driver
+At line:1 char:302
++ ... tch {} } }; powershell -NoProfile -ExecutionPolicy Bypass -File "C:\U ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.79kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine-3.24
+#3 DONE 1.7s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble
+#2 DONE 2.3s
+
+#4 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine-3.24@sha256:ac05c3c42b7c2f1a52c9bd52f01041
+fa1958231b15ebeae7420429cbc5baf474
+#4 resolve docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine-3.24@sha256:ac05c3c42b7c2f1a52c9bd52f01041fa1958231b1
+5ebeae7420429cbc5baf474 0.0s done
+#4 DONE 0.0s
+
+#5 [build 1/5] FROM docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d
+813b867f9df5a1f168c9a44feb
+#5 resolve docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d813b867f9
+df5a1f168c9a44feb 0.0s done
+#5 DONE 0.2s
+
+#6 [internal] load build context
+#6 transferring context: 28B
+#6 transferring context: 73.11kB 0.5s done
+#6 DONE 0.5s
+
+#5 [build 1/5] FROM docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d
+813b867f9df5a1f168c9a44feb
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 1.05MB / 158.42MB 0.5s
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 0B / 29.06MB 0.3s
+#5 sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 0B / 29.79MB 0.3s
+#5 sha256:4f15a300d17d18df1277a5c9a06c5aa77e4872aa8dc6ca1e4f02eb0708c27232 0B / 158B 0.3s
+#5 sha256:4f15a300d17d18df1277a5c9a06c5aa77e4872aa8dc6ca1e4f02eb0708c27232 158B / 158B 0.6s done
+#5 sha256:8843148c9f1154e55b80044588b54b816e000784f3efa618d776600f6fc4bf7b 2.46kB / 2.46kB 0.3s done
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 2.10MB / 29.06MB 1.1s
+#5 sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 3.78MB / 29.79MB 1.2s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 10.49MB / 158.42MB 1.5s
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 4.19MB / 29.06MB 1.4s
+#5 sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 5.83MB / 29.79MB 1.4s
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 7.34MB / 29.06MB 1.7s
+#5 sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 8.39MB / 29.79MB 1.7s
+#5 sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 10.49MB / 29.79MB 2.0s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 19.92MB / 158.42MB 2.3s
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 10.49MB / 29.06MB 2.1s
+#5 sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 12.58MB / 29.79MB 2.1s
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 12.58MB / 29.06MB 2.4s
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 14.06MB / 29.06MB 2.6s
+#5 sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 15.73MB / 29.79MB 2.6s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 29.36MB / 158.42MB 2.9s
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 15.73MB / 29.06MB 2.7s
+#5 sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 17.83MB / 29.79MB 2.9s
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 18.87MB / 29.06MB 3.0s
+#5 sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 20.97MB / 29.79MB 3.2s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 38.80MB / 158.42MB 3.5s
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 20.97MB / 29.06MB 3.3s
+#5 sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 23.07MB / 29.79MB 3.5s
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 23.07MB / 29.06MB 3.6s
+#5 sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 25.17MB / 29.79MB 3.8s
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 25.17MB / 29.06MB 3.9s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 48.29MB / 158.42MB 4.2s
+#5 sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 27.26MB / 29.79MB 4.1s
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 27.17MB / 29.06MB 4.2s
+#5 sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 29.79MB / 29.79MB 4.3s done
+#5 sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 29.06MB / 29.06MB 4.4s done
+#5 extracting sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 56.62MB / 158.42MB 5.3s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 67.11MB / 158.42MB 5.7s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 76.89MB / 158.42MB 6.0s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 85.60MB / 158.42MB 6.3s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 94.37MB / 158.42MB 6.6s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 102.76MB / 158.42MB 7.1s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 111.15MB / 158.42MB 7.4s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 120.22MB / 158.42MB 7.8s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 130.19MB / 158.42MB 8.3s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 139.46MB / 158.42MB 8.7s
+#5 extracting sha256:8e8df94085bf9af8de500d2042195f1819a4c381b7f3be2a6b920cab65039050 4.4s done
+#5 extracting sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 148.98MB / 158.42MB 9.5s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 158.42MB / 158.42MB 9.8s
+#5 sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 158.42MB / 158.42MB 9.8s done
+#5 extracting sha256:39b11213d3aa1567118f717864067458d978cea9f2c940c764fd8deecc92b121 2.1s done
+#5 DONE 11.1s
+
+#5 [build 1/5] FROM docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d
+813b867f9df5a1f168c9a44feb
+#5 extracting sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511
+#5 extracting sha256:441c8138d5bddd027aa6f58c9cb59ee9608f5901f4eee756b73cfc2b9271e511 5.1s done
+#5 DONE 16.2s
+
+#5 [build 1/5] FROM docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d
+813b867f9df5a1f168c9a44feb
+#5 extracting sha256:4f15a300d17d18df1277a5c9a06c5aa77e4872aa8dc6ca1e4f02eb0708c27232 0.0s done
+#5 extracting sha256:8843148c9f1154e55b80044588b54b816e000784f3efa618d776600f6fc4bf7b 0.0s done
+#5 DONE 16.3s
+
+#7 [build 2/5] WORKDIR /workspace/app
+#7 DONE 0.1s
+
+#8 [build 3/5] COPY services/api-gateway services/api-gateway
+#8 DONE 0.1s
+
+#9 [build 4/5] WORKDIR /workspace/app/services/api-gateway
+#9 DONE 0.1s
+
+#10 [build 5/5] RUN --mount=type=cache,target=/root/.gradle sh ./gradlew --no-daemon -q bootJar -x test  && cp build/li
+bs/api-gateway-0.0.1-SNAPSHOT.jar /workspace/app.jar
+#10 DONE 23.7s
+
+#11 [stage-1 3/4] WORKDIR /app
+#11 CACHED
+
+#12 [stage-1 2/4] RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app
+#12 CACHED
+
+#13 [stage-1 4/4] COPY --from=build --chown=10001:10001 /workspace/app.jar /app/app.jar
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:4bceca2b7047b4b99bcd10fa8faccaed5baa1bfc0fc7e2225a6ae74e5b336cc0
+#14 exporting manifest sha256:4bceca2b7047b4b99bcd10fa8faccaed5baa1bfc0fc7e2225a6ae74e5b336cc0 0.0s done
+#14 exporting config sha256:1523266981a7fde8119291ad27516480adbf0914264d237363fbfbc06a47f443 0.0s done
+#14 exporting attestation manifest sha256:26d80dd4f51b514184b2f3286430fc8ce7018ff09b480518bbcdaf900d3975c4 0.0s done
+#14 exporting manifest list sha256:a7eccaa56932f5372c2ce40faf91f9863a8b585a84ae0faf691906bdcac2fdaf
+#14 exporting manifest list sha256:a7eccaa56932f5372c2ce40faf91f9863a8b585a84ae0faf691906bdcac2fdaf 0.0s done
+#14 naming to acrretail6l4yijcohyu24.azurecr.io/retail/api-gateway:a0b470d 0.0s done
+#14 unpacking to acrretail6l4yijcohyu24.azurecr.io/retail/api-gateway:a0b470d 0.0s done
+#14 DONE 0.3s
+The push refers to repository [acrretail6l4yijcohyu24.azurecr.io/retail/api-gateway]
+3dc807e89d7e: Waiting
+6ac8bacad304: Waiting
+881fc932939e: Waiting
+c85a67710970: Waiting
+e12c30c1c6fc: Waiting
+fc0066760384: Waiting
+e84ee4d88719: Waiting
+ad2d258dddc3: Waiting
+2d99ac440d39: Waiting
+6ac8bacad304: Waiting
+881fc932939e: Waiting
+c85a67710970: Waiting
+e12c30c1c6fc: Waiting
+fc0066760384: Waiting
+e84ee4d88719: Waiting
+ad2d258dddc3: Waiting
+2d99ac440d39: Waiting
+3dc807e89d7e: Waiting
+6ac8bacad304: Waiting
+881fc932939e: Waiting
+c85a67710970: Waiting
+fc0066760384: Waiting
+e84ee4d88719: Waiting
+ad2d258dddc3: Waiting
+2d99ac440d39: Waiting
+3dc807e89d7e: Waiting
+e84ee4d88719: Pushed
+ad2d258dddc3: Pushed
+c85a67710970: Pushed
+e12c30c1c6fc: Pushed
+fc0066760384: Pushed
+881fc932939e: Pushed
+2d99ac440d39: Pushed
+3dc807e89d7e: Pushed
+6ac8bacad304: Pushed
+a0b470d: digest: sha256:a7eccaa56932f5372c2ce40faf91f9863a8b585a84ae0faf691906bdcac2fdaf size: 856
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.81kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble
+#2 DONE 0.8s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine-3.24
+#3 DONE 0.8s
+
+#4 [build 1/5] FROM docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d
+813b867f9df5a1f168c9a44feb
+#4 resolve docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d813b867f9
+df5a1f168c9a44feb 0.0s done
+#4 DONE 0.0s
+
+#5 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine-3.24@sha256:ac05c3c42b7c2f1a52c9bd52f01041
+fa1958231b15ebeae7420429cbc5baf474
+#5 resolve docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine-3.24@sha256:ac05c3c42b7c2f1a52c9bd52f01041fa1958231b1
+5ebeae7420429cbc5baf474 0.0s done
+#5 DONE 0.0s
+
+#6 [build 2/5] WORKDIR /workspace/app
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 37.50kB 0.1s
+#7 transferring context: 155.59kB 0.5s done
+#7 DONE 0.5s
+
+#8 [build 3/5] COPY services/chat-service services/chat-service
+#8 DONE 0.1s
+
+#9 [build 4/5] WORKDIR /workspace/app/services/chat-service
+#9 DONE 0.1s
+
+#10 [build 5/5] RUN --mount=type=cache,target=/root/.gradle sh ./gradlew --no-daemon -q bootJar -x test  && cp build/li
+bs/chat-service-0.0.1-SNAPSHOT.jar /workspace/app.jar
+#10 DONE 18.3s
+
+#11 [stage-1 2/4] RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app
+#11 CACHED
+
+#12 [stage-1 3/4] WORKDIR /app
+#12 CACHED
+
+#13 [stage-1 4/4] COPY --from=build --chown=10001:10001 /workspace/app.jar /app/app.jar
+#13 DONE 0.2s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 3.5s done
+#14 exporting manifest sha256:f9c0c8c69ad551bd168c53c8e4c3a0b76969d7c18318319c64ce3fbb539f517c 0.0s done
+#14 exporting config sha256:8297749eef92a6eb2475ef1d9d390c5a277c287bdaeafc0939f504904175ee09 0.0s done
+#14 exporting attestation manifest sha256:6848f5a1eac5b9a3f3c37edf1f49188fd3347ce1b0240fca9fc323dd227604a1 0.0s done
+#14 exporting manifest list sha256:fece932d14bf3dac09bfd8020d09dbaa9585eab869da6773a94af914bfcbbb21 0.0s done
+#14 naming to acrretail6l4yijcohyu24.azurecr.io/retail/chat-service:a0b470d done
+#14 unpacking to acrretail6l4yijcohyu24.azurecr.io/retail/chat-service:a0b470d
+#14 unpacking to acrretail6l4yijcohyu24.azurecr.io/retail/chat-service:a0b470d 0.9s done
+#14 DONE 4.6s
+The push refers to repository [acrretail6l4yijcohyu24.azurecr.io/retail/chat-service]
+ba5148edc2bf: Waiting
+2d99ac440d39: Waiting
+6ac8bacad304: Waiting
+e84ee4d88719: Waiting
+e12c30c1c6fc: Waiting
+c85a67710970: Waiting
+ad2d258dddc3: Waiting
+788dc10fa176: Waiting
+881fc932939e: Waiting
+e12c30c1c6fc: Waiting
+c85a67710970: Waiting
+ad2d258dddc3: Waiting
+788dc10fa176: Waiting
+881fc932939e: Waiting
+ba5148edc2bf: Waiting
+2d99ac440d39: Waiting
+6ac8bacad304: Waiting
+e84ee4d88719: Waiting
+881fc932939e: Mounted from retail/api-gateway
+2d99ac440d39: Mounted from retail/api-gateway
+6ac8bacad304: Mounted from retail/api-gateway
+e84ee4d88719: Mounted from retail/api-gateway
+e12c30c1c6fc: Mounted from retail/api-gateway
+c85a67710970: Mounted from retail/api-gateway
+ad2d258dddc3: Mounted from retail/api-gateway
+788dc10fa176: Pushed
+ba5148edc2bf: Pushed
+a0b470d: digest: sha256:fece932d14bf3dac09bfd8020d09dbaa9585eab869da6773a94af914bfcbbb21 size: 856
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.97kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine-3.24
+#3 DONE 0.8s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble
+#2 DONE 0.8s
+
+#4 [build 1/6] FROM docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d
+813b867f9df5a1f168c9a44feb
+#4 resolve docker.io/library/eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d813b867f9
+df5a1f168c9a44feb 0.0s done
+#4 DONE 0.0s
+
+#5 [build 2/6] WORKDIR /workspace/app
+#5 CACHED
+
+#6 [stage-1 1/4] FROM docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine-3.24@sha256:ac05c3c42b7c2f1a52c9bd52f01041
+fa1958231b15ebeae7420429cbc5baf474
+#6 resolve docker.io/library/eclipse-temurin:21.0.13_9-jre-alpine-3.24@sha256:ac05c3c42b7c2f1a52c9bd52f01041fa1958231b1
+5ebeae7420429cbc5baf474 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 69.21kB 0.1s
+#7 transferring context: 178.82kB 0.5s done
+#7 DONE 0.5s
+
+#8 [build 3/6] COPY services/catalog-service services/catalog-service
+#8 DONE 0.1s
+
+#9 [build 4/6] COPY data/seed data/seed
+#9 DONE 0.1s
+
+#10 [build 5/6] WORKDIR /workspace/app/services/catalog-service
+#10 DONE 0.0s
+
+#11 [build 6/6] RUN --mount=type=cache,target=/root/.gradle sh ./gradlew --no-daemon -q bootJar -x test  && cp build/li
+bs/catalog-service-0.0.1-SNAPSHOT.jar /workspace/app.jar
+#11 DONE 15.6s
+
+#12 [stage-1 2/4] RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app
+#12 CACHED
+
+#13 [stage-1 3/4] WORKDIR /app
+#13 CACHED
+
+#14 [stage-1 4/4] COPY --from=build --chown=10001:10001 /workspace/app.jar /app/app.jar
+#14 DONE 0.2s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 2.1s done
+#15 exporting manifest sha256:fffce66f0c874b02c6e462700e48f0c395e7226a9aa1d72e65710e59dee6388d 0.0s done
+#15 exporting config sha256:655c82725608bedf866d1b7f6c707b03d53e84b532b8b5edc277c8532dafb3cc 0.0s done
+#15 exporting attestation manifest sha256:ad48792ca04a49cbd88074106a73b3ff420183a87085a93fc9fcca6a1ee50b5b 0.0s done
+#15 exporting manifest list sha256:79234fc6ede57b4a307e65d5962a0d35c9cffe027892750308f39d93860bbaa3 0.0s done
+#15 naming to acrretail6l4yijcohyu24.azurecr.io/retail/catalog-service:a0b470d
+#15 naming to acrretail6l4yijcohyu24.azurecr.io/retail/catalog-service:a0b470d done
+#15 unpacking to acrretail6l4yijcohyu24.azurecr.io/retail/catalog-service:a0b470d
+#15 unpacking to acrretail6l4yijcohyu24.azurecr.io/retail/catalog-service:a0b470d 0.4s done
+#15 DONE 2.7s
+The push refers to repository [acrretail6l4yijcohyu24.azurecr.io/retail/catalog-service]
+e12c30c1c6fc: Waiting
+ed8a2d4b2593: Waiting
+329ff63d4881: Waiting
+6ac8bacad304: Waiting
+881fc932939e: Waiting
+c85a67710970: Waiting
+ad2d258dddc3: Waiting
+e84ee4d88719: Waiting
+2d99ac440d39: Waiting
+881fc932939e: Waiting
+c85a67710970: Waiting
+ad2d258dddc3: Waiting
+e84ee4d88719: Waiting
+2d99ac440d39: Waiting
+e12c30c1c6fc: Waiting
+ed8a2d4b2593: Waiting
+329ff63d4881: Waiting
+6ac8bacad304: Waiting
+881fc932939e: Mounted from retail/chat-service
+c85a67710970: Mounted from retail/chat-service
+ad2d258dddc3: Mounted from retail/chat-service
+e84ee4d88719: Mounted from retail/chat-service
+2d99ac440d39: Mounted from retail/chat-service
+e12c30c1c6fc: Mounted from retail/chat-service
+6ac8bacad304: Mounted from retail/chat-service
+ed8a2d4b2593: Pushed
+329ff63d4881: Pushed
+a0b470d: digest: sha256:79234fc6ede57b4a307e65d5962a0d35c9cffe027892750308f39d93860bbaa3 size: 856
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.97kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm
+#2 ...
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.12
+#3 DONE 1.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm
+#2 DONE 2.1s
+
+#4 FROM ghcr.io/astral-sh/uv:0.12.12@sha256:73d2665b478d8fa2de1cf105c6841f8e9cb6b09e568fc7700440c09f8fcd7ac4
+#4 resolve ghcr.io/astral-sh/uv:0.12.12@sha256:73d2665b478d8fa2de1cf105c6841f8e9cb6b09e568fc7700440c09f8fcd7ac4 0.0s do
+ne
+#4 CACHED
+
+#5 [build 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb1
+27e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e292493
+3daa3e8c64 0.0s done
+#5 ...
+
+#6 [internal] load build context
+#6 transferring context: 259.52kB 0.2s done
+#6 DONE 0.2s
+
+#5 [build 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb1
+27e2924933daa3e8c64
+#5 sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf 0B / 248B 0.2s
+#5 sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf 248B / 248B 0.2s done
+#5 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 0B / 13.68MB 0.3s
+#5 sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 0B / 3.34MB 0.2s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0B / 28.25MB 0.2s
+#5 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 3.15MB / 13.68MB 0.6s
+#5 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 7.34MB / 13.68MB 0.8s
+#5 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 10.49MB / 13.68MB 0.9s
+#5 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 13.68MB / 13.68MB 1.0s done
+#5 sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 1.05MB / 3.34MB 1.2s
+#5 sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 2.10MB / 3.34MB 1.5s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 2.10MB / 28.25MB 1.4s
+#5 sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 3.34MB / 3.34MB 1.6s done
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 4.19MB / 28.25MB 1.7s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 7.34MB / 28.25MB 1.8s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 9.44MB / 28.25MB 2.0s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 12.58MB / 28.25MB 2.1s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 15.73MB / 28.25MB 2.3s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 19.92MB / 28.25MB 2.4s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 23.07MB / 28.25MB 2.6s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 27.26MB / 28.25MB 2.7s
+#5 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 2.7s done
+#5 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4
+#5 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0.9s done
+#5 DONE 3.8s
+
+#5 [build 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb1
+27e2924933daa3e8c64
+#5 extracting sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 0.1s done
+#5 DONE 4.0s
+
+#5 [build 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb1
+27e2924933daa3e8c64
+#5 extracting sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f
+#5 extracting sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 0.5s done
+#5 DONE 4.5s
+
+#5 [build 1/7] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb1
+27e2924933daa3e8c64
+#5 extracting sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf 0.0s done
+#5 DONE 4.5s
+
+#7 [stage-1 2/4] WORKDIR /srv
+#7 DONE 0.2s
+
+#8 [build 2/7] COPY --from=ghcr.io/astral-sh/uv:0.12.12 /uv /uvx /bin/
+#8 DONE 1.1s
+
+#9 [build 3/7] WORKDIR /srv
+#9 DONE 0.1s
+
+#10 [build 4/7] COPY services/agent-orchestrator/pyproject.toml services/agent-orchestrator/uv.lock services/agent-orch
+estrator/.python-version ./
+#10 DONE 0.1s
+
+#11 [build 5/7] RUN uv sync --frozen --no-dev --no-install-project
+#11 0.673 Using CPython 3.12.16 interpreter at: /usr/local/bin/python3.12
+#11 0.673 Creating virtual environment at: .venv
+#11 0.883 Downloading openai (2.3MiB)
+#11 0.885 Downloading zstandard (5.3MiB)
+#11 0.886 Downloading tiktoken (1.1MiB)
+#11 0.922 Downloading pydantic-core (2.1MiB)
+#11 1.366  Downloaded tiktoken
+#11 1.481  Downloaded pydantic-core
+#11 1.592  Downloaded openai
+#11 1.600  Downloaded zstandard
+#11 1.600 Prepared 55 packages in 922ms
+#11 2.143 Installed 55 packages in 541ms
+#11 5.230 Bytecode compiled 3671 files in 3.08s
+#11 5.230  + annotated-doc==0.0.6
+#11 5.230  + annotated-types==0.8.0
+#11 5.230  + anyio==4.16.0
+#11 5.230  + attrs==26.1.0
+#11 5.230  + certifi==2026.10.23
+#11 5.230  + charset-normalizer==3.5.2
+#11 5.230  + click==8.5.1
+#11 5.230  + distro==1.9.0
+#11 5.230  + fastapi==0.162.0
+#11 5.230  + h11==0.16.0
+#11 5.230  + httpcore==1.0.9
+#11 5.230  + httpcore2==2.16.0
+#11 5.230  + httpx==0.28.1
+#11 5.230  + httpx2==2.16.0
+#11 5.230  + idna==3.20
+#11 5.230  + jiter==0.19.0
+#11 5.230  + jsonpatch==1.47
+#11 5.230  + jsonpointer==3.12
+#11 5.230  + jsonschema==4.26.0
+#11 5.230  + jsonschema-specifications==2025.9.1
+#11 5.230  + langchain==1.4.7
+#11 5.230  + langchain-core==1.8.0
+#11 5.230  + langchain-openai==1.7.3
+#11 5.230  + langchain-protocol==0.0.21
+#11 5.230  + langgraph==1.2.19
+#11 5.230  + langgraph-checkpoint==4.3.2
+#11 5.230  + langgraph-prebuilt==1.1.2
+#11 5.230  + langgraph-sdk==0.4.14
+#11 5.230  + langsmith==0.14.17
+#11 5.230  + openai==3.51.0
+#11 5.230  + opentelemetry-api==1.45.2
+#11 5.230  + orjson==3.13.0
+#11 5.230  + ormsgpack==1.13.1
+#11 5.230  + packaging==26.3
+#11 5.230  + pydantic==2.14.1
+#11 5.230  + pydantic-core==2.50.1
+#11 5.230  + pyyaml==6.0.3
+#11 5.230  + referencing==0.37.0
+#11 5.230  + regex==2026.11.9
+#11 5.230  + requests==2.34.2
+#11 5.230  + requests-toolbelt==1.0.0
+#11 5.230  + rpds-py==2026.9.1
+#11 5.230  + sniffio==1.3.1
+#11 5.230  + starlette==1.10.0
+#11 5.230  + tenacity==9.2.1
+#11 5.230  + tiktoken==0.14.0
+#11 5.230  + truststore==0.10.5
+#11 5.230  + typing-extensions==4.16.0
+#11 5.230  + typing-inspection==0.4.5
+#11 5.230  + urllib3==2.8.0
+#11 5.230  + uuid-utils==0.19.0
+#11 5.230  + uvicorn==0.54.0
+#11 5.230  + websockets==17.4
+#11 5.230  + xxhash==4.1.0
+#11 5.230  + zstandard==0.25.0
+#11 DONE 5.3s
+
+#12 [build 6/7] COPY services/agent-orchestrator/app ./app
+#12 DONE 0.1s
+
+#13 [build 7/7] RUN uv sync --frozen --no-dev --no-editable
+#13 0.364    Building agent-orchestrator @ file:///srv
+#13 0.370       Built agent-orchestrator @ file:///srv
+#13 0.379 Prepared 1 package in 16ms
+#13 0.384 Installed 1 package in 4ms
+#13 0.741 Bytecode compiled 3691 files in 356ms
+#13 0.741  + agent-orchestrator==0.1.0 (from file:///srv)
+#13 DONE 0.8s
+
+#14 [stage-1 3/4] COPY --from=build /srv/.venv /srv/.venv
+#14 DONE 0.9s
+
+#15 [stage-1 4/4] RUN useradd --system --uid 10001 app
+#15 0.280 useradd warning: app's uid 10001 is greater than SYS_UID_MAX 999
+#15 DONE 0.3s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 2.9s done
+#16 exporting manifest sha256:3b813c7501f307d4165d7a0c75ad0d1e56408513d6180e3eebfda154c9c731d4 0.0s done
+#16 exporting config sha256:eb0ce018dbd5f64e3bb0d321cc33f2ac2bae0302f47e9447833ec2e41167ba8b 0.0s done
+#16 exporting attestation manifest sha256:0cc6a541fe6520dabf5050855ef5c6422751b5c597085787f8e4519aee13b937 0.0s done
+#16 exporting manifest list sha256:987496afd33d0f469574188020d479394f87f8f69d592ce96135f44d72eb3ab0 0.0s done
+#16 naming to acrretail6l4yijcohyu24.azurecr.io/retail/agent-orchestrator:a0b470d done
+#16 unpacking to acrretail6l4yijcohyu24.azurecr.io/retail/agent-orchestrator:a0b470d
+#16 unpacking to acrretail6l4yijcohyu24.azurecr.io/retail/agent-orchestrator:a0b470d 1.4s done
+#16 DONE 4.5s
+The push refers to repository [acrretail6l4yijcohyu24.azurecr.io/retail/agent-orchestrator]
+700042941e8d: Waiting
+4f4fb700ef54: Waiting
+e3022bc5d032: Waiting
+38f2d47d8c02: Waiting
+35c1cb66845b: Waiting
+3eb59e47c15f: Waiting
+b1dd3d113aab: Waiting
+a407931f44b4: Waiting
+700042941e8d: Waiting
+4f4fb700ef54: Waiting
+e3022bc5d032: Waiting
+38f2d47d8c02: Waiting
+35c1cb66845b: Waiting
+3eb59e47c15f: Waiting
+b1dd3d113aab: Waiting
+a407931f44b4: Waiting
+700042941e8d: Pushed
+4f4fb700ef54: Pushed
+3eb59e47c15f: Pushed
+a407931f44b4: Pushed
+38f2d47d8c02: Pushed
+35c1cb66845b: Pushed
+b1dd3d113aab: Pushed
+e3022bc5d032: Pushed
+a0b470d: digest: sha256:987496afd33d0f469574188020d479394f87f8f69d592ce96135f44d72eb3ab0 size: 856
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.09kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.12
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm
+#3 DONE 0.4s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.12
+#2 DONE 0.4s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [stage-0  1/10] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c
+1cb127e2924933daa3e8c64
+#5 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e292493
+3daa3e8c64 0.0s done
+#5 DONE 0.0s
+
+#6 FROM ghcr.io/astral-sh/uv:0.12.12@sha256:73d2665b478d8fa2de1cf105c6841f8e9cb6b09e568fc7700440c09f8fcd7ac4
+#6 resolve ghcr.io/astral-sh/uv:0.12.12@sha256:73d2665b478d8fa2de1cf105c6841f8e9cb6b09e568fc7700440c09f8fcd7ac4
+#6 resolve ghcr.io/astral-sh/uv:0.12.12@sha256:73d2665b478d8fa2de1cf105c6841f8e9cb6b09e568fc7700440c09f8fcd7ac4 0.0s do
+ne
+#6 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 154.82kB 0.1s
+#4 transferring context: 292.57kB 0.1s done
+#4 DONE 0.1s
+
+#7 [stage-0  2/10] COPY --from=ghcr.io/astral-sh/uv:0.12.12 /uv /uvx /bin/
+#7 CACHED
+
+#8 [stage-0  3/10] WORKDIR /srv
+#8 CACHED
+
+#9 [stage-0  4/10] COPY services/retrieval-service/pyproject.toml services/retrieval-service/uv.lock services/retrieval
+-service/.python-version ./
+#9 DONE 0.1s
+
+#10 [stage-0  5/10] RUN uv sync --frozen --no-dev --no-install-project
+#10 0.442 Using CPython 3.12.16 interpreter at: /usr/local/bin/python3.12
+#10 0.442 Creating virtual environment at: .venv
+#10 0.687 Downloading cryptography (4.5MiB)
+#10 0.688 Downloading aiohttp (1.8MiB)
+#10 0.690 Downloading pydantic-core (2.1MiB)
+#10 0.692 Downloading psycopg-binary (3.7MiB)
+#10 0.696 Downloading numpy (16.0MiB)
+#10 0.698 Downloading grpcio-tools (2.7MiB)
+#10 0.702 Downloading grpcio (7.0MiB)
+#10 1.472  Downloaded aiohttp
+#10 1.515  Downloaded pydantic-core
+#10 1.774  Downloaded grpcio-tools
+#10 1.834  Downloaded psycopg-binary
+#10 1.996  Downloaded cryptography
+#10 2.095  Downloaded grpcio
+#10 2.573  Downloaded numpy
+#10 2.573 Prepared 52 packages in 2.06s
+#10 3.616 Installed 52 packages in 1.04s
+#10 5.097 Bytecode compiled 2099 files in 1.48s
+#10 5.105  + aiohappyeyeballs==2.7.1
+#10 5.105  + aiohttp==3.14.5
+#10 5.105  + aiosignal==1.4.0
+#10 5.105  + annotated-doc==0.0.6
+#10 5.105  + annotated-types==0.8.0
+#10 5.105  + anyio==4.16.0
+#10 5.105  + attrs==26.1.0
+#10 5.105  + azure-core==1.41.0
+#10 5.105  + azure-identity==1.27.0
+#10 5.105  + certifi==2026.10.23
+#10 5.105  + cffi==2.1.1
+#10 5.105  + charset-normalizer==3.5.3
+#10 5.105  + click==8.5.1
+#10 5.105  + cryptography==50.0.2
+#10 5.105  + elastic-transport==8.19.0
+#10 5.105  + elasticsearch==8.15.1
+#10 5.105  + fastapi==0.162.0
+#10 5.105  + frozenlist==1.8.0
+#10 5.105  + grpcio==1.85.1
+#10 5.105  + grpcio-tools==1.85.1
+#10 5.105  + h11==0.16.0
+#10 5.105  + h2==4.4.1
+#10 5.105  + hpack==4.2.0
+#10 5.105  + httpcore==1.0.9
+#10 5.105  + httpx==0.28.1
+#10 5.105  + hyperframe==6.1.0
+#10 5.105  + idna==3.20
+#10 5.105  + msal==1.39.0
+#10 5.105  + msal-extensions==1.3.1
+#10 5.105  + multidict==7.2.1
+#10 5.105  + neo4j==5.28.8
+#10 5.105  + numpy==2.5.4
+#10 5.105  + opentelemetry-api==1.45.2
+#10 5.105  + portalocker==2.10.1
+#10 5.105  + propcache==0.5.4
+#10 5.105  + protobuf==7.36.2
+#10 5.105  + psycopg==3.3.9
+#10 5.105  + psycopg-binary==3.3.9
+#10 5.105  + pycparser==3.12
+#10 5.105  + pydantic==2.14.1
+#10 5.105  + pydantic-core==2.50.1
+#10 5.105  + pyjwt==2.15.1
+#10 5.105  + pytz==2026.6
+#10 5.105  + qdrant-client==1.12.2
+#10 5.105  + requests==2.34.2
+#10 5.105  + setuptools==84.2.1
+#10 5.105  + starlette==1.10.0
+#10 5.105  + typing-extensions==4.16.0
+#10 5.105  + typing-inspection==0.4.5
+#10 5.105  + urllib3==2.8.0
+#10 5.105  + uvicorn==0.54.0
+#10 5.105  + yarl==1.25.1
+#10 DONE 5.3s
+
+#11 [stage-0  6/10] COPY services/retrieval-service/src ./src
+#11 DONE 0.4s
+
+#12 [stage-0  7/10] RUN uv sync --frozen --no-dev --no-editable
+#12 1.169    Building retrieval-service @ file:///srv
+#12 1.179       Built retrieval-service @ file:///srv
+#12 1.187 Prepared 1 package in 20ms
+#12 1.190 Installed 1 package in 2ms
+#12 1.358 Bytecode compiled 2114 files in 167ms
+#12 1.358  + retrieval-service==0.1.0 (from file:///srv)
+#12 DONE 1.4s
+
+#13 [stage-0  8/10] COPY platform/data /srv/platform-data
+#13 DONE 0.1s
+
+#14 [stage-0  9/10] COPY data/seed /srv/seed
+#14 DONE 0.1s
+
+#15 [stage-0 10/10] RUN useradd --system --uid 10001 app
+#15 0.254 useradd warning: app's uid 10001 is greater than SYS_UID_MAX 999
+#15 DONE 0.3s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 10.3s done
+#16 exporting manifest sha256:9e77b39cc119c123939301122e046c5399364dc09e2039cfd0fdb201c3c8d7b4 0.0s done
+#16 exporting config sha256:a0b59739891aa9c5ba7c445e93b36df5f8a3706b29745d3e2961dd0db4e816e9 0.0s done
+#16 exporting attestation manifest sha256:7a231fed377430779bbba762ee881f4d0f10198f3c8899b6730f95c2dc65b5ef 0.0s done
+#16 exporting manifest list sha256:f665eeee228c4d06e40d69710c296c563ad01282e8f800643f0495b1aef43bed 0.0s done
+#16 naming to acrretail6l4yijcohyu24.azurecr.io/retail/retrieval-service:a0b470d done
+#16 unpacking to acrretail6l4yijcohyu24.azurecr.io/retail/retrieval-service:a0b470d
+#16 unpacking to acrretail6l4yijcohyu24.azurecr.io/retail/retrieval-service:a0b470d 2.9s done
+#16 DONE 13.4s
+The push refers to repository [acrretail6l4yijcohyu24.azurecr.io/retail/retrieval-service]
+ff30f4713460: Waiting
+b1dd3d113aab: Waiting
+35c1cb66845b: Waiting
+700042941e8d: Waiting
+d610a6d51deb: Waiting
+f44877599e45: Waiting
+4f4fb700ef54: Waiting
+a91f5d212c87: Waiting
+38f2d47d8c02: Waiting
+0759fd0925d6: Waiting
+bac7d46d4dbd: Waiting
+95be8481fe72: Waiting
+e2c213f50f0d: Waiting
+46ed4baea4e9: Waiting
+e2c213f50f0d: Waiting
+46ed4baea4e9: Waiting
+ff30f4713460: Waiting
+b1dd3d113aab: Waiting
+35c1cb66845b: Waiting
+700042941e8d: Waiting
+d610a6d51deb: Waiting
+f44877599e45: Waiting
+4f4fb700ef54: Waiting
+a91f5d212c87: Waiting
+38f2d47d8c02: Waiting
+0759fd0925d6: Waiting
+bac7d46d4dbd: Waiting
+95be8481fe72: Waiting
+f44877599e45: Waiting
+4f4fb700ef54: Mounted from retail/agent-orchestrator
+38f2d47d8c02: Waiting
+e2c213f50f0d: Waiting
+b1dd3d113aab: Mounted from retail/agent-orchestrator
+35c1cb66845b: Waiting
+700042941e8d: Waiting
+d610a6d51deb: Waiting
+35c1cb66845b: Mounted from retail/agent-orchestrator
+700042941e8d: Mounted from retail/agent-orchestrator
+38f2d47d8c02: Mounted from retail/agent-orchestrator
+ff30f4713460: Pushed
+d610a6d51deb: Pushed
+a91f5d212c87: Pushed
+0759fd0925d6: Pushed
+95be8481fe72: Pushed
+e2c213f50f0d: Pushed
+46ed4baea4e9: Pushed
+bac7d46d4dbd: Pushed
+f44877599e45: Pushed
+a0b470d: digest: sha256:f665eeee228c4d06e40d69710c296c563ad01282e8f800643f0495b1aef43bed size: 856
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.04kB 0.0s done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 2.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s d
+one
+#3 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0B / 15.19MB 0.2s
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 4.19MB / 15.19MB 0.5s
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 8.39MB / 15.19MB 0.6s
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 12.58MB / 15.19MB 0.8s
+#3 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 0.8s done
+#3 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.1s done
+#3 DONE 1.3s
+
+#4 [internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.27.3-alpine3.20
+#4 DONE 1.1s
+
+#5 [internal] load metadata for docker.io/library/node:22.12.0-alpine3.21
+#5 DONE 1.1s
+
+#6 [runtime 1/3] FROM docker.io/nginxinc/nginx-unprivileged:1.27.3-alpine3.20@sha256:9e7238f579a54582263a960d1b0094b4a3
+ecce641342eda3f8e2ff82b1703d2b
+#6 resolve docker.io/nginxinc/nginx-unprivileged:1.27.3-alpine3.20@sha256:9e7238f579a54582263a960d1b0094b4a3ecce641342e
+da3f8e2ff82b1703d2b 0.0s done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/node:22.12.0-alpine3.21@sha256:51eff88af6dff26f59316b6e356188ffa2c422bd3c3b76f255
+6a2e7e89d080bd
+#7 resolve docker.io/library/node:22.12.0-alpine3.21@sha256:51eff88af6dff26f59316b6e356188ffa2c422bd3c3b76f2556a2e7e89d
+080bd 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 28B
+#8 transferring context: 216.02kB 0.2s done
+#8 DONE 0.2s
+
+#9 [build 3/6] COPY services/web/package.json services/web/package-lock.json ./
+#9 CACHED
+
+#10 [build 4/6] RUN npm ci --no-audit --no-fund
+#10 CACHED
+
+#11 [runtime 2/3] COPY --chown=101:101 services/web/nginx.conf /etc/nginx/conf.d/default.conf
+#11 CACHED
+
+#12 [build 2/6] WORKDIR /src/services/web
+#12 CACHED
+
+#13 [build 5/6] COPY services/web/ ./
+#13 CACHED
+
+#14 [build 6/6] RUN npx vite build
+#14 CACHED
+
+#15 [runtime 3/3] COPY --from=build --chown=101:101 /src/services/web/dist /usr/share/nginx/html
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:a4111cb5df780c838ba75d7b9ca4448b31076eac3cafeb428e793fb5579197b0 0.0s done
+#16 exporting config sha256:0baa033c3e2a8d63c55655b0db02d18d287dad392b17328dfa23a944aeed9eaa
+#16 exporting config sha256:0baa033c3e2a8d63c55655b0db02d18d287dad392b17328dfa23a944aeed9eaa 0.0s done
+#16 exporting attestation manifest sha256:36b0b9b0b3976ec8dd14ccbfebc1fa0eaa5abc7b270957e2dfca013ee4aee05b 0.0s done
+#16 exporting manifest list sha256:31dcdddb20af7f5831db8467c9fc561d3a1d3645b2bf61058980456511c832a1 0.0s done
+#16 naming to acrretail6l4yijcohyu24.azurecr.io/retail/web:a0b470d done
+#16 unpacking to acrretail6l4yijcohyu24.azurecr.io/retail/web:a0b470d 0.0s done
+#16 DONE 0.2s
+The push refers to repository [acrretail6l4yijcohyu24.azurecr.io/retail/web]
+63b62044d0f4: Waiting
+43c5d2991cb4: Waiting
+66a3d608f3fa: Waiting
+8cdc583f4f46: Waiting
+0b2af3de6469: Waiting
+a0d13457dcd8: Waiting
+df56af008e7d: Waiting
+caf552d14cb6: Waiting
+664fc43ec0db: Waiting
+9fdc4b047694: Waiting
+6ed5abb09156: Waiting
+daca60393786: Waiting
+df56af008e7d: Waiting
+caf552d14cb6: Waiting
+664fc43ec0db: Waiting
+9fdc4b047694: Waiting
+6ed5abb09156: Waiting
+daca60393786: Waiting
+63b62044d0f4: Waiting
+43c5d2991cb4: Waiting
+66a3d608f3fa: Waiting
+8cdc583f4f46: Waiting
+0b2af3de6469: Waiting
+a0d13457dcd8: Waiting
+43c5d2991cb4: Waiting
+caf552d14cb6: Pushed
+0b2af3de6469: Pushed
+8cdc583f4f46: Pushed
+a0d13457dcd8: Pushed
+df56af008e7d: Pushed
+9fdc4b047694: Pushed
+6ed5abb09156: Pushed
+63b62044d0f4: Pushed
+43c5d2991cb4: Pushed
+664fc43ec0db: Pushed
+66a3d608f3fa: Pushed
+daca60393786: Pushed
+a0b470d: digest: sha256:31dcdddb20af7f5831db8467c9fc561d3a1d3645b2bf61058980456511c832a1 size: 856
+[5] AKS 자격 증명(Entra, 로컬 계정 꺼짐)
+WARNING: Merged "aks-retail" as current context in C:\Users\user\.kube\config
+WARNING: Converted kubeconfig to use Azure CLI authentication.
+[6] DB 첫 설정(역할·데이터베이스·AGE 확장·권한) — PostgreSQL 은 사설이라 클러스터 안 임시 Job 으로(deploy-lib.ps1)
+[7] 검색 스키마(동의어 맵·인덱스) — 배포자 권한(Search Service Contributor)으로, 파드에는 주지 않음
+[8] 오버레이 렌더·적용
+{"rendered": ["kustomization.yaml", "litellm-azure.yaml", "retrieval-ingest-job.yaml", "secretproviderclass.yaml", "serviceaccounts.yaml", "workload-identity.yaml"], "out": "C:\\dev\\workspace-igm\\matchup-x-ai-contents\\retail-chatbot\\실습산출물\\3주차\\app\\platform\\k8s\\overlays\\azure\\generated"}
+namespace/ai created
+namespace/app created
+serviceaccount/ai-gateway created
+serviceaccount/catalog-service created
+serviceaccount/chat-service created
+serviceaccount/retrieval-ingest created
+serviceaccount/retrieval-service created
+configmap/litellm-config created
+service/ai-gateway created
+service/agent-orchestrator created
+service/api-gateway created
+service/catalog-service created
+service/chat-service created
+service/retrieval-service created
+service/web created
+deployment.apps/ai-gateway created
+deployment.apps/agent-orchestrator created
+deployment.apps/api-gateway created
+deployment.apps/catalog-service created
+deployment.apps/chat-service created
+deployment.apps/retrieval-service created
+deployment.apps/web created
+job.batch/retrieval-ingest created
+ingress.networking.k8s.io/retail created
+secretproviderclass.secrets-store.csi.x-k8s.io/retail-kv created
+secretproviderclass.secrets-store.csi.x-k8s.io/retail-kv created
+Waiting for deployment "ai-gateway" rollout to finish: 0 of 1 updated replicas are available...
+deployment "ai-gateway" successfully rolled out
+timed out waiting for the condition on deployments/agent-orchestrator
+timed out waiting for the condition on deployments/api-gateway
+timed out waiting for the condition on deployments/catalog-service
+timed out waiting for the condition on deployments/chat-service
+timed out waiting for the condition on deployments/retrieval-service
+timed out waiting for the condition on deployments/web
+명령 실패(exit 1):  kubectl -n app wait --for=condition=Available deployment --all --timeout=900s 
+At C:\dev\workspace-igm\matchup-x-ai-contents\retail-chatbot\실습산출물\3주차\app\platform\azure\deploy-lib.ps1:5 char:75
++ ...  if ($LASTEXITCODE -ne 0) { throw "명령 실패(exit $LASTEXITCODE): $b" } }
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (명령 실패(exit 1): ...--timeout=900s :String) [], RuntimeException
+    + FullyQualifiedErrorId : 명령 실패(exit 1):  kubectl -n app wait --for=condition=Available deployment --all --timeout 
+   =900s 
+ 
+EXIT=1

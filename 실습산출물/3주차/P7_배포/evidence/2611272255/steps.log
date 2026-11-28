@@ -1,0 +1,9 @@
+﻿[0] 2026-11-27T22:55:15 과금 안전 점검 — 구독 'Azure in Open' 의 지출 한도(크레딧 소진 시 자동 정지)
+[1] 2026-11-27T22:55:18 리소스 그룹 rg-retail-w3 (koreacentral)
+[2] 2026-11-27T22:55:23 Bicep 배포(먼저 what-if)
+[3] 2026-11-27T22:59:37 PostgreSQL: shared_preload_libraries 에 age 추가(기존 값 유지) → 재시작
+[4] 2026-11-27T23:00:56 이미지: 로컬 docker 빌드(BuildKit) → ACR 푸시, 태그 a0b470d
+[5] 2026-11-27T23:04:29 AKS 자격 증명(Entra, 로컬 계정 꺼짐)
+[6] 2026-11-27T23:04:32 DB 첫 설정(역할·데이터베이스·AGE 확장·권한) — PostgreSQL 은 사설이라 클러스터 안 임시 Job 으로(deploy-lib.ps1)
+[7] 2026-11-27T23:05:16 검색 스키마(동의어 맵·인덱스) — 배포자 권한(Search Service Contributor)으로, 파드에는 주지 않음
+[8] 2026-11-27T23:05:23 오버레이 렌더·적용
