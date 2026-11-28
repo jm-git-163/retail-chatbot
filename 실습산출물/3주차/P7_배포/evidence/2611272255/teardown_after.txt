@@ -1,0 +1,24 @@
+﻿# teardown 결과 — 2026-11-28T23:33:50 (Azure CLI)
+rg-retail-w3 삭제: az group delete (7분), exists=
+false
+MC_rg-retail-w3_aks-retail_koreacentral exists=
+false
+NetworkWatcherRG(2026-11-27 13:20 UTC, retail VNet 생성 때 자동 생성) 삭제 exists=
+false
+Key Vault kv-retail-6l4yijcohyu24 purge 완료, 남은 일시 삭제 KV 수=
+0
+Azure OpenAI aoai-retail-6l4yijcohyu24 purge 완료, 남은 일시 삭제 계정 수=
+0
+budget-retail 삭제, 남은 예산 수=
+C:\dsv>  "C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin\\..\python.exe" -IBm azure.cli consumption budget list --query length(@) -o tsv
+구독에 남은 리소스(모두 DSV):
+rg-dsv20733	Microsoft.ContainerRegistry/registries	dsv20733acr
+rg-dsv20733	Microsoft.Web/serverFarms	plan-dsv20733
+rg-dsv20733	Microsoft.Web/sites	app-dsv20733
+rg-dsv20733	Microsoft.Insights/components	ai-dsv20733
+ai_ai-dsv20733_26afa60f-5823-4aa4-afdb-7db613800d04_managed	microsoft.operationalinsights/workspaces	managed-ai-dsv20733-ws
+rg-dsv20733	Microsoft.Web/sites/slots	app-dsv20733/dev
+rg-dsv20733	microsoft.insights/actiongroups	Application Insights Smart Detection
+retail 이름 리소스 수=0
+실제 비용(Cost Management, KRW, UTC 일자, 수집 지연 있음): 2026-11-27 rg-retail-w3 6,632 + MC_ 4,239 = 10,871 / 2026-11-28(부분) 1,920 + 1,064 = 2,984 → 약 1,000원/시간(13:18 UTC~)
+운영 기간: 2026-11-27 22:18 KST(배포 시작) ~ 2026-11-28 약 23:20 KST(삭제) ≈ 25시간 → 예상 총액 약 2.5만 원(시간당 약 1,000원 × 25시간, 청구 기록 수집 지연 때문에 이 파일 작성 시점 기록은 부분값)

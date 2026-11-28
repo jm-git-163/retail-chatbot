@@ -1,0 +1,27 @@
+﻿# teardown 직전 목록 — 2026-11-28T23:21:26 (rg-retail-w3 + MC_ 노드 그룹)
+Rg                                       Name
+---------------------------------------  ------------------------------------------------------------------------------
+rg-retail-w3                             srch-retail-6l4yijcohyu24
+rg-retail-w3                             log-retail-6l4yijcohyu24
+rg-retail-w3                             id-retail-gateway
+rg-retail-w3                             id-retail-retrieval
+rg-retail-w3                             psql-retail-6l4yijcohyu24.private.postgres.database.azure.com
+rg-retail-w3                             id-retail-ingest
+rg-retail-w3                             aoai-retail-6l4yijcohyu24
+rg-retail-w3                             id-retail-catalog
+rg-retail-w3                             kv-retail-6l4yijcohyu24
+rg-retail-w3                             id-retail-chat
+rg-retail-w3                             id-retail-aks-cp
+rg-retail-w3                             acrretail6l4yijcohyu24
+rg-retail-w3                             vnet-retail
+rg-retail-w3                             aks-retail
+rg-retail-w3                             psql-retail-6l4yijcohyu24.private.postgres.database.azure.com/link-vnet-retail
+MC_rg-retail-w3_aks-retail_koreacentral  8af96378-2569-4a7a-b31a-3ab7a24cfe85
+MC_rg-retail-w3_aks-retail_koreacentral  kubernetes
+MC_rg-retail-w3_aks-retail_koreacentral  azurekeyvaultsecretsprovider-aks-retail
+MC_rg-retail-w3_aks-retail_koreacentral  omsagent-aks-retail
+MC_rg-retail-w3_aks-retail_koreacentral  webapprouting-aks-retail
+MC_rg-retail-w3_aks-retail_koreacentral  aks-retail-agentpool
+rg-retail-w3                             ContainerInsights(log-retail-6l4yijcohyu24)
+rg-retail-w3                             psql-retail-6l4yijcohyu24
+MC_rg-retail-w3_aks-retail_koreacentral  aks-system-63977342-vmss
