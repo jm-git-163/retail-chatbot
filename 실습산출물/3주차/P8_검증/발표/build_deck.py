@@ -10,7 +10,10 @@
   - 겹침 검사는 좌표만 본다. 실제 화면은 PowerPoint 로 PNG 를 내보내 눈으로 확인한다(README).
 
 숫자·문장의 근거는 retail-chatbot/실습산출물/3주차 의 설계서·ADR·검증 기록(README 참고).
-배포는 하지 않았다: 상태 문구는 STATUS 한 곳에서만 바꾼다.
+Azure 배포 결과(2026-11-27, RUN_TS 2611272255) 반영판 + qc R7 [B] 반려 반영(당시 9장 제목 횟수 7 · R7 상자, 10장 반품 답 핵심 문장 빠짐, 8장 건너뜀 8개)
++ qc R8 [B] 반려 반영(10장 반품 답 "핵심 답(매장 반품 가능)은 빠짐" — 원인(보류) 단정 삭제, 9장 제목·상자 = QC_NOTE).
+상태 문구는 STATUS 한 곳, 검수 상태(9장 제목 횟수·주황 상자)는 QC_NOTE 한 곳에서만 바꾼다.
+배포 결과 숫자의 근거는 3주차/P7_배포/evidence/2611272255/ 와 W3-P8-01_검증.md §2b.
 """
 import math
 import re
@@ -28,8 +31,13 @@ OUT = HERE / "W3-P8-02_발표자료.pptx"
 SCRIPT_MD = HERE / "W3-P8-02_발표대본_쉬운판.md"
 
 FONT = "Malgun Gothic"
-STATUS = "배포 준비 완료 · 기관 로그인 승인 대기"
-UPDATE_TAG = "[배포 후 갱신]"
+STATUS = "배포 완료(3회차) · 수업 후 삭제 예정"
+# 검수 상태(qc R8 B-R8-2) — 판정이 나올 때마다 여기 한 곳만 바꾼다: 9장 제목의 횟수 + 오른쪽 아래 주황 상자.
+# 다음 판정에서 A 가 나오면 예: {"rounds": 9, "box": "R7·R8 B → R9 A (배포 결과판)"} (실제 결과로).
+QC_NOTE = {"rounds": 9, "box": "R7·R8 B → R9 A (배포 결과판)"}
+QC_TITLE = f"다른 사람이 {QC_NOTE['rounds']}번 채점했다"   # 직접 고치지 말 것 — QC_NOTE 에서 만든다
+RESULT_TAG = "[배포 결과]"      # Azure 에서 실제로 잰 것
+TODO_TAG = "[아직 안 한 것]"    # 재지 않은 것 = PASS 아님(R-6)
 
 NAVY = RGBColor(0x1F, 0x2A, 0x44)
 TEAL = RGBColor(0x0F, 0x76, 0x6E)
@@ -204,9 +212,11 @@ def add_footer(slide, sn, total):
              [(f"{sn} / {total}", 11, False, GRAY, 0)], align=PP_ALIGN.RIGHT)
 
 
-def update_tag(slide, sn, x, y, w, text):
-    text_box(slide, sn, "update-tag", x, y, w, 0.5, [(UPDATE_TAG + " " + text, 15, True, ORANGE, 0)],
-             fill=ORANGE_LIGHT, line=ORANGE, anchor=MSO_ANCHOR.MIDDLE, margin=0.1,
+def tag(slide, sn, x, y, w, text, done=True):
+    """done=True: [배포 결과](청록) / done=False: [아직 안 한 것](주황)"""
+    label, color, fill = (RESULT_TAG, TEAL, TEAL_LIGHT) if done else (TODO_TAG, ORANGE, ORANGE_LIGHT)
+    text_box(slide, sn, "result-tag" if done else "todo-tag", x, y, w, 0.5, [(label + " " + text, 15, True, color, 0)],
+             fill=fill, line=color, anchor=MSO_ANCHOR.MIDDLE, margin=0.1,
              shape=MSO_SHAPE.ROUNDED_RECTANGLE)
 
 
@@ -250,12 +260,12 @@ def build():
     text_box(s, n, "subtitle", 1.1, 3.15, 11.4, 1.0,
              [("3주차 과제 · 로컬 k3d MSA → Azure 이전 설계와 검증", 24, False, RGBColor(0xCB, 0xE7, 0xE3), 0)],
              anchor=MSO_ANCHOR.MIDDLE)
-    text_box(s, n, "status", 1.1, 4.65, 7.6, 0.75, [(STATUS, 24, True, ORANGE, 0)],
-             fill=ORANGE_LIGHT, line=ORANGE, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER,
+    text_box(s, n, "status", 1.1, 4.65, 7.6, 0.75, [(STATUS, 24, True, TEAL, 0)],
+             fill=TEAL_LIGHT, line=TEAL, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER,
              shape=MSO_SHAPE.ROUNDED_RECTANGLE)
     text_box(s, n, "status-sub", 1.1, 5.55, 11.4, 0.9,
-             [("설계 · 코드 · 시험 · 내 PC 리허설 완료  |  Azure 에 만든 리소스 0개", 18, False, WHITE, 0)])
-    text_box(s, n, "date", 1.1, 6.55, 11.4, 0.45, [("2026-11-27 · retail-chatbot", 14, False, RGBColor(0x94, 0xA3, 0xB8), 0)])
+             [("Azure 실제 배포 · 스모크 시험 통과  |  챗봇 답변 품질은 아직 제한적", 18, False, WHITE, 0)])
+    text_box(s, n, "date", 1.1, 6.55, 11.4, 0.45, [("2026-11-28 · retail-chatbot · Azure 배포 2026-11-27", 14, False, RGBColor(0x94, 0xA3, 0xB8), 0)])
 
     # 2 지금 구성 -----------------------------------------------------------
     s, n = new("지금 챗봇은 어디에 살고 있나")
@@ -307,7 +317,7 @@ def build():
     add_title(s, n, "검색: 단어로 찾기 + 뜻으로 찾기", "하이브리드 검색 — Azure AI Search 인덱스 1개로 합친다")
     bullets(s, n, "body", 0.7, 1.9, 7.4, 4.4, [
         "문서 1장에 단어 칸 + 뜻 칸, 한 번에 쓰기",
-        "질문 1번에 두 순위를 서버가 합침 (RRF)",
+        "두 순위는 앱이 합침 (RRF) — 서버 합치기는 꺼 둠",
         "한국어 가위: nori 대신 ko.lucene + 동의어 12줄",
         "단어 지킴 규칙 14줄은 옮길 방법 없음 → 뜻 검색이 보완",
         "검색 시간 예산 4.5초 (도구 1번 5초 안)",
@@ -328,7 +338,7 @@ def build():
              [("Azure AI Search", 18, True, WHITE, 2), ("인덱스 kb-v1 하나", 15, False, WHITE, 2),
               ("단어 칸 + 벡터 칸(1024)", 13, False, WHITE, 0)],
              fill=TEAL, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
-    update_tag(s, n, 0.7, 6.35, 7.4, "한국어 검색 점수(Recall)는 배포 후 측정")
+    tag(s, n, 0.7, 6.35, 12.0, "Azure 에 77조각 색인 · 시험 질문에 3건 찾음 · 한국어 점수(Recall)는 아직 못 잼")
     add_footer(s, n, TOTAL)
 
     # 5 그래프 ----------------------------------------------------------------
@@ -340,7 +350,7 @@ def build():
         ["G2 두 번 넣어도 같음", "노드 · 관계 수 동일", "PASS"],
         ["G3 속도 (p95)", "4초 미만 (목표 0.1초)", "PASS (내 PC)"],
         ["G6 추가 서버", "0대", "PASS · 0대"],
-        ["G5 관리형 운영", "백업 · 패치 · Entra", "설계상 예 (실측 전)"],
+        ["G5 관리형 운영", "백업 · 패치 · Entra", "Entra 확인 · 백업 미확인"],
     ], font=15, row_h=0.6)
     text_box(s, n, "p95", 9.3, 1.85, 3.35, 3.6,
              [("p95 (밀리초)", 17, True, NAVY, 8),
@@ -352,7 +362,7 @@ def build():
              fill=TEAL_LIGHT, anchor=MSO_ANCHOR.MIDDLE, margin=0.18, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
     text_box(s, n, "note", 0.7, 5.6, 8.3, 0.75,
              [("Neo4j 문법 일부(CALL{} · 날짜 함수)가 AGE 에 없어 질문 틀 4개를 다시 씀", 15, False, INK, 0)])
-    update_tag(s, n, 0.7, 6.35, 8.3, "Azure 서버(B1ms)에서 지연 다시 측정")
+    tag(s, n, 0.7, 6.35, 12.0, "Azure 에 관계 154개 적재 · 시험 질문에 사실 2건 · Azure 속도는 아직 못 잼")
     add_footer(s, n, TOTAL)
 
     # 6 ID ----------------------------------------------------------------------
@@ -380,7 +390,7 @@ def build():
     cards = [
         ("1", "지출 한도 점검", "막는다", "크레딧을 다 쓰면 멈추는 설정(spendingLimit=On)이 아니면 배포 시작 전에 중단"),
         ("2", "예산 알림", "알린다", "예산 50% · 80% · 100%, 그리고 100% 초과 예상 때 메일"),
-        ("3", "정리 기한", "치운다", "발표 후 늦어도 1주 안에 통째로 삭제 (teardown)"),
+        ("3", "정리 기한", "치운다", "수업 제출(11/28) 직후 통째로 삭제 (teardown)"),
     ]
     for i, (num, head, verb, body) in enumerate(cards):
         x = 0.7 + i * 4.05
@@ -389,13 +399,13 @@ def build():
                  [(f"{num}. {head}", 24, True, NAVY, 2), (verb, 18, True, TEAL if i else ORANGE, 0)])
         text_box(s, n, f"card{num}-b", x + 0.2, 3.25, 3.4, 1.9, [(body, 19, False, INK, 0)])
     text_box(s, n, "grade", 0.7, 5.5, 12.0, 0.5,
-             [("실습 등급: AKS Free · PostgreSQL B1ms · AI Search Basic (비용 최소, SLA 없음)", 15, False, GRAY, 0)])
-    update_tag(s, n, 0.7, 6.3, 12.0, "금액은 출처 없이 쓰지 않음 — 배포 전 Azure 가격 계산기로 확인해 기록")
+             [("실습 등급: AKS Free · PostgreSQL D2ds_v4 (B1ms 는 이 구독에서 품절) · AI Search Basic — SLA 없음", 15, False, GRAY, 0)])
+    tag(s, n, 0.7, 6.3, 12.0, "지출 한도 On 확인 · 추정 약 700원/시간 · 수업 후 삭제는 아직 안 함")
     add_footer(s, n, TOTAL)
 
     # 8 검증 숫자 -------------------------------------------------------------
     s, n = new("시험 결과 숫자")
-    add_title(s, n, "시험 결과 숫자", "기준 실행: R5 (RUN_TS 2611271837) — 모두 내 PC 에서 측정")
+    add_title(s, n, "시험 결과 숫자", "내 PC 시험 (R5, RUN_TS 2611271837) + Azure 실제 배포 (2611272255)")
     stat(s, n, 0.7, 1.9, 3.25, 2.3, "112", "검색 서비스 시험", "AI Search 17 · AGE 16 · 기존 79")
     stat(s, n, 4.05, 1.9, 2.8, 2.3, "14", "인프라 규칙 시험", "키 인증 끔 · 최소 권한")
     stat(s, n, 6.95, 1.9, 2.8, 2.3, "68+61", "Spring 2종 시험", "상품 68 · 대화 61")
@@ -404,17 +414,18 @@ def build():
         "기존 시험 79개 모두 통과 = 이사 준비 중 원래 기능을 망가뜨리지 않음",
         "리허설: DB 첫 설정(6단계) · 마지막 점검(10단계)을 내 PC 에서 실제로 돌림",
         "Bicep(인프라 코드) 문법 검사(컴파일) 통과 · 스크립트 문법 오류 0",
+        "AI 진행(agent) 시험 127개 통과 (8개 건너뜀) — '문장 반복' 시험 4개 포함",
     ], size=17, gap=6)
-    update_tag(s, n, 0.7, 6.3, 12.0, "미실행 = PASS 아님: 배포 미리 보기(what-if) · Azure 실측(V8)")
+    tag(s, n, 0.7, 6.3, 12.0, "미리 보기(what-if) 38개 생성 · 0개 삭제 · Azure 스모크 시험 통과")
     add_footer(s, n, TOTAL)
 
     # 9 검수 -------------------------------------------------------------------
-    s, n = new("다른 사람이 5번 채점했다")
-    add_title(s, n, "다른 사람이 5번 채점했다", "만든 사람이 스스로 합격을 주지 않는다 — 독립 검수관(qc-chief)")
+    s, n = new(QC_TITLE)
+    add_title(s, n, QC_TITLE, "만든 사람이 스스로 합격을 주지 않는다 — 독립 검수관(qc-chief)")
     # 다섯 줄(R1~R5)이 1.9in~6.2in 안에 들어가게: 높이 0.75 · 간격 0.88 (마지막 줄 아래 끝 6.17in)
     steps = [("R1", "등급 B", "차단 6 · 중대 12"), ("R2", "등급 B", "새 차단 2"),
              ("R3", "등급 B", "기술 차단 0"), ("R4", "등급 B", "증적 보강"),
-             ("R5", "[A] A · [B] B → 수정 중", "[A] 이사 작업 통과 · [B] 발표 자료")]
+             ("R5·6", "[A] A · [B] A", "R5 이사 작업 통과 · R6 발표 자료 통과")]
     for i, (r, g, d) in enumerate(steps):
         y = 1.9 + i * 0.88
         last = i == len(steps) - 1
@@ -437,18 +448,23 @@ def build():
     text_box(s, n, "punch", 5.75, 5.42, 6.9, 0.5,
              [("세 가지 모두 Azure 에 올리기 전에 발견", 18, True, TEAL, 0)],
              align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    # qc R7·R8: R1~R5·6 줄 배치는 그대로 두고, 그 뒤 채점 결과를 오른쪽 아래 한 줄로 덧붙인다(글자는 맨 위 QC_NOTE)
+    text_box(s, n, "qc-note", 5.75, 6.1, 6.9, 0.5,
+             [(QC_NOTE["box"], 16, True, ORANGE, 0)],
+             fill=ORANGE_LIGHT, line=ORANGE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE,
+             shape=MSO_SHAPE.ROUNDED_RECTANGLE)
     add_footer(s, n, TOTAL)
 
     # 10 배포 상태 ------------------------------------------------------------
     s, n = new("지금 상태, 정직하게")
     add_title(s, n, "지금 상태, 정직하게")
-    text_box(s, n, "status", 0.7, 1.25, 12.0, 0.85, [(STATUS, 28, True, ORANGE, 0)],
-             fill=ORANGE_LIGHT, line=ORANGE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE,
+    text_box(s, n, "status", 0.7, 1.25, 12.0, 0.85, [(STATUS, 28, True, TEAL, 0)],
+             fill=TEAL_LIGHT, line=TEAL, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE,
              shape=MSO_SHAPE.ROUNDED_RECTANGLE)
     bullets(s, n, "facts", 0.7, 2.3, 12.0, 1.75, [
-        "막힌 곳: 수업 크레딧이 든 기관 계정 로그인 — 오류 AADSTS530035 (Entra '보안 기본값')",
-        "기관 관리자만 풀 수 있음 → 강사님께 요청함",
-        "Azure 에 만든 리소스 0개 · 돈이 안 드는 미리 보기(what-if)도 미실행",
+        "3번째에 성공: ① DB 크기 품절 ② 내 PC Docker 멈춤 ③ CPU 자리 부족(Pending)",
+        "스모크 시험 통과 · 77조각 색인 · 관계 154개 · 비밀번호 없이 DB 연결",
+        "챗봇: 반품 질문에 근거 5개 · 추천 카드 3개 — 핵심 답(매장 반품 가능)은 빠짐",
     ], size=18, gap=8)
     flow = ["M1\n미리 보기", "M2\n한도·생성", "M3\n이미지", "M4\nDB 설정",
             "M5\n배포", "M6\n색인", "M7\n점검", "M8\n20문항 비교"]
@@ -456,10 +472,11 @@ def build():
     for i, f in enumerate(flow):
         x = 0.7 + i * 1.5
         head, sub = f.split("\n")
+        done = i < 7                      # M1~M7 실행, M8 미실행
         shp = s.shapes.add_shape(MSO_SHAPE.CHEVRON if i else MSO_SHAPE.PENTAGON,
                                  Inches(x), Inches(fy), Inches(1.45), Inches(1.1))
         shp.fill.solid()
-        shp.fill.fore_color.rgb = TEAL if i else NAVY
+        shp.fill.fore_color.rgb = TEAL if done else RGBColor(0x94, 0xA3, 0xB8)
         shp.line.fill.background()
         shp.shadow.inherit = False
         shp.adjustments[0] = 0.28
@@ -467,8 +484,8 @@ def build():
                  [(head, 17, True, WHITE, 0), (sub, 12, False, WHITE, 0)],
                  align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, margin=0.0)
     text_box(s, n, "flow-note", 0.7, 5.45, 12.0, 0.45,
-             [("돈이 드는 배포(M2) 직전: 구독 · 예상 비용 · 정리 날짜를 한 번 더 확인받는다", 15, False, INK, 0)])
-    update_tag(s, n, 0.7, 6.3, 12.0, "what-if · 스모크 · 검색 점수 · AGE 지연(Azure) · 실제 비용")
+             [("청록 M1~M7 = 실행함 · 회색 M8 = 안 함  |  공개 주소 http://20.196.227.246/ (수업 후 삭제)", 15, False, INK, 0)])
+    tag(s, n, 0.7, 6.3, 12.0, "20문항 품질 비교 · 한국어 검색 점수 · Azure 속도 · 수업 후 삭제(teardown)", done=False)
     add_footer(s, n, TOTAL)
 
     # 11 배운 점 --------------------------------------------------------------
@@ -478,19 +495,19 @@ def build():
     text_box(s, n, "learn-h", 0.95, 1.6, 5.4, 0.6, [("배운 점", 24, True, NAVY, 0)])
     text_box(s, n, "learn", 0.95, 2.3, 5.45, 3.35, [
         ("•  시험 통과 ≠ 실제로 돌아감", 20, True, INK, 0),
-        ("리허설로 직접 돌려 본다", 16, False, GRAY, 14),
+        ("Azure 에서 결함 2개 더 찾음 (순위 빈칸 · 문장 반복)", 16, False, GRAY, 14),
         ("•  재지 않은 것은 PASS 가 아니다", 20, True, INK, 0),
-        ("미실행은 미실행이라고 적는다", 16, False, GRAY, 14),
+        ("품질 비교 · 검색 점수는 아직 '안 함'으로 적는다", 16, False, GRAY, 14),
         ("•  출입증은 서비스마다 따로", 20, True, INK, 0),
-        ("열쇠 복사본(키 · 비밀번호)은 없앤다", 16, False, GRAY, 0),
+        ("비밀번호 없이 DB · 검색 연결을 실제로 확인", 16, False, GRAY, 0),
     ])
     rect(s, 6.8, 1.45, 5.85, 4.3, TEAL_LIGHT, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
     text_box(s, n, "next-h", 7.05, 1.6, 5.4, 0.6, [("다음 단계", 24, True, TEAL, 0)])
     bullets(s, n, "next", 7.05, 2.3, 5.45, 3.35, [
-        "기관 로그인 승인 → 배포 · 측정",
-        "발표 후 1주 안에 정리 (teardown)",
-        "창고를 인터넷에서 숨기는 사설 연결",
-        "남은 비밀 1개 → 0개 (APIM)",
+        "수업 직후 통째로 삭제",
+        "2주차 20문항으로 품질 비교",
+        "띄어쓰기 · 보류 문장 줄이기",
+        "사설 연결 · 남은 비밀 1 → 0",
     ], size=20, gap=14)
     text_box(s, n, "thanks", 0.7, 6.05, 12.0, 0.65, [("감사합니다", 26, True, NAVY, 0)], align=PP_ALIGN.CENTER,
              anchor=MSO_ANCHOR.MIDDLE)
