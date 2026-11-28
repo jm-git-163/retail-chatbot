@@ -22,3 +22,5 @@ rg-dsv20733	microsoft.insights/actiongroups	Application Insights Smart Detection
 retail 이름 리소스 수=0
 실제 비용(Cost Management, KRW, UTC 일자, 수집 지연 있음): 2026-11-27 rg-retail-w3 6,632 + MC_ 4,239 = 10,871 / 2026-11-28(부분) 1,920 + 1,064 = 2,984 → 약 1,000원/시간(13:18 UTC~)
 운영 기간: 2026-11-27 22:18 KST(배포 시작) ~ 2026-11-28 약 23:20 KST(삭제) ≈ 25시간 → 예상 총액 약 2.5만 원(시간당 약 1,000원 × 25시간, 청구 기록 수집 지연 때문에 이 파일 작성 시점 기록은 부분값)
+
+추가 정리(2026-11-28 23:47): 일시 삭제 상태였던 Log Analytics 작업 영역 log-retail-6l4yijcohyu24 를 공식 절차(복구 → --force 영구 삭제)로 영구 삭제, 복구용으로 다시 만든 rg-retail-w3 도 삭제. 구독 최종 상태: 리소스 그룹 0 · 리소스 0 · 일시 삭제 Key Vault 0 · AI 계정 0 · Log Analytics 0 · 예산 0 · 역할 할당은 구독 소유자(사람) 1개뿐 · 지출 한도 On
